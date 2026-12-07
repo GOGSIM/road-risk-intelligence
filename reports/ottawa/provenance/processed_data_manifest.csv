@@ -1,0 +1,6 @@
+local_path,dataset_role,rows,columns,unique_intersections,positive_observations,prevalence,size_bytes,size_mib,sha256,publication_status
+data/processed/ottawa/ottawa_historical_cohort.csv,Fixed historical cohort,666,1,666,,,6011,0.005732536315917969,c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59,Derived data licence review required
+data/processed/ottawa/ottawa_development_2017_2018.csv,Original development dataset,485514,23,666,4825.0,0.009937921460555206,47487357,45.28747272491455,3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b,Derived data licence review required
+data/processed/ottawa/ottawa_development_2017_2018_extended.csv,Extended development dataset,485514,31,666,4825.0,0.009937921460555206,82365193,78.54956912994385,daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129,Derived data licence review required
+data/processed/ottawa/ottawa_test_2019.csv,Independent test dataset,242424,24,666,2521.0,0.010399135399135399,32745634,31.228670120239258,e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1,Derived data licence review required
+data/processed/ottawa/ottawa_stress_2020.csv,Temporal stress dataset,243090,24,666,1560.0,0.006417376280389979,32866660,31.34408950805664,748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e,Derived data licence review required

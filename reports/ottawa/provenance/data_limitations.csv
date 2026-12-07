@@ -1,0 +1,17 @@
+limitation_id,category,description
+LIM-001,Target definition,Predicts at least one reported eligible collision at an intersection on the next target date.
+LIM-002,Spatial coverage,The fixed cohort of 666 intersections does not represent all Ottawa intersections.
+LIM-003,Historical registry continuity,Contemporary identifiers do not prove unchanged historical intersection identity.
+LIM-004,Reporting availability,"Historical event dates are known, but operational publication delays have not been verified."
+LIM-005,Traffic measurement age,Traffic measurements from 2015-2016 do not capture real-time traffic changes.
+LIM-006,Weather coverage,Weather observations come from a single station.
+LIM-007,Weather availability,A two-day lag is used as an availability assumption rather than a verified publication SLA.
+LIM-008,Calibration drift,Absolute probability calibration deteriorates in the 2020 stress period.
+LIM-009,Ranking concentration,Daily TOP-20 prioritization is concentrated on a small subset of intersections.
+LIM-010,Daily ranking invariance,Common calendar and weather contributions do not change within-day ordering.
+LIM-011,Geographic generalization,Performance on unseen intersections or other cities has not been independently established.
+LIM-012,Causality,Model predictions and coefficients do not establish causal accident risk factors.
+LIM-013,Historical replay,Data coverage ends in 2020; live prediction requires updated and validated inputs.
+LIM-014,Data redistribution,Dataset-specific licensing and privacy review must precede public redistribution.
+LIM-015,End-to-end reproducibility,Clean-environment retraining was verified from processed datasets. Full raw-to-report execution remains to be verified.
+LIM-016,Platform compatibility,"Clean-environment reproducibility has been verified on Windows, not macOS or Linux."

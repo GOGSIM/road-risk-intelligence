@@ -1,0 +1,21 @@
+feature_position,feature_name,feature_group,description,unit,feature_type,temporal_availability_rule,preprocessing,training_missing_values,training_missing_fraction,test_missing_fraction,stress_missing_fraction
+1,day_of_week,Calendar,Day of week of the target date,0-6,Categorical,Known at prediction time,Most frequent imputation and OneHotEncoder,0,0.0,0.0,0.0
+2,month,Calendar,Month of the target date,1-12,Categorical,Known at prediction time,Most frequent imputation and OneHotEncoder,0,0.0,0.0,0.0
+3,is_weekend,Calendar,Target date falls on Saturday or Sunday,Binary,Binary,Known at prediction time,Most frequent imputation,0,0.0,0.0,0.0
+4,historical_collision_count,Collision History,Cumulative eligible collisions since history start,Collision count,Numerical,Event dates strictly before prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+5,collisions_7d,Collision History,Eligible collisions during preceding 7 days,Collision count,Numerical,Window ends before prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+6,collisions_30d,Collision History,Eligible collisions during preceding 30 days,Collision count,Numerical,Window ends before prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+7,collisions_90d,Collision History,Eligible collisions during preceding 90 days,Collision count,Numerical,Window ends before prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+8,collisions_365d,Collision History,Eligible collisions during preceding 365 days,Collision count,Numerical,Window ends before prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+9,aadt,Traffic,Historical average annual daily traffic,Vehicles per day,Numerical,2015-2016 measurement snapshot,Median imputation and StandardScaler,0,0.0,0.0,0.0
+10,truck_percentage,Traffic,Historical truck share,Percent,Numerical,2015-2016 measurement snapshot,Median imputation and StandardScaler,0,0.0,0.0,0.0
+11,pedestrian_volume,Traffic,Historical measured pedestrian volume,Measurement-period count,Numerical,2015-2016 measurement snapshot,Median imputation and StandardScaler,0,0.0,0.0,0.0
+12,bicycle_volume,Traffic,Historical measured bicycle volume,Measurement-period count,Numerical,2015-2016 measurement snapshot,Median imputation and StandardScaler,0,0.0,0.0,0.0
+13,traffic_measurement_age,Traffic,Days since selected historical traffic measurement,Days,Numerical,Measurement date precedes prediction date,Median imputation and StandardScaler,0,0.0,0.0,0.0
+14,temperature_lag_2d,Weather,Mean daily air temperature,Degrees Celsius,Numerical,Prediction date minus 2 days,Median imputation and StandardScaler,1332,0.005494505494505495,0.013736263736263736,0.010958904109589041
+15,precipitation_lag_2d,Weather,Total daily precipitation,Millimetres,Numerical,Prediction date minus 2 days,Median imputation and StandardScaler,666,0.0027472527472527475,0.0027472527472527475,0.0027397260273972603
+16,snowfall_lag_2d,Weather,Total daily snowfall,Centimetres,Numerical,Prediction date minus 2 days,Median imputation and StandardScaler,666,0.0027472527472527475,0.0,0.0027397260273972603
+17,is_freezing,Weather,Lagged mean temperature at or below zero,Binary,Binary,Derived from lagged temperature,Most frequent imputation,1332,0.005494505494505495,0.013736263736263736,0.010958904109589041
+18,weather_missing,Weather,At least one required weather measurement is missing,Binary,Binary,Derived from lagged weather inputs,Most frequent imputation,0,0.0,0.0,0.0
+19,log_aadt,Traffic,Natural logarithm of one plus AADT,Log-transformed value,Numerical,Derived from historical traffic snapshot,Median imputation and StandardScaler,0,0.0,0.0,0.0
+20,log_historical_collision_count,Collision History,Natural logarithm of one plus historical count,Log-transformed value,Numerical,Derived from historical collision features,Median imputation and StandardScaler,0,0.0,0.0,0.0

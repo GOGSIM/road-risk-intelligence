@@ -1,0 +1,275 @@
+{
+    "model_version": "ottawa_v2_lr_01",
+    "python": "3.11.7",
+    "python_implementation": "CPython",
+    "verified_platform": "Windows-10-10.0.26300-SP0",
+    "verified_platform_tag": "win32",
+    "requirements_file": "requirements-ottawa.txt",
+    "requirements_sha256": "c6e0473a740bec07d96bd094a94386dd2165c32f1daf963edd033e05709bbe14",
+    "dependency_lock_file": "requirements-ottawa-lock-win32-py311.txt",
+    "dependency_lock_sha256": "2b5bba6c99897b4ef0d2e25e3fa711df5eb41120daf9dd72b9fea94908860d55",
+    "artifact_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+    "configuration_sha256": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+    "training_dataset_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+    "audited_notebooks": [
+        "17_ottawa_dataset_feasibility.ipynb",
+        "18_ottawa_dataset_construction.ipynb",
+        "19_ottawa_baseline_modelling.ipynb",
+        "20_ottawa_ensemble_modelling.ipynb",
+        "21_ottawa_model_optimization.ipynb",
+        "22_ottawa_feature_engineering.ipynb",
+        "23_ottawa_extended_model_evaluation.ipynb",
+        "24_ottawa_probability_calibration.ipynb",
+        "25_ottawa_independent_dataset_construction.ipynb",
+        "26_ottawa_final_model_evaluation.ipynb",
+        "27_ottawa_error_analysis.ipynb",
+        "28_ottawa_final_experiment_table.ipynb",
+        "29_ottawa_final_model_artifact.ipynb"
+    ],
+    "direct_dependencies": [
+        {
+            "package": "ipykernel",
+            "version": "7.4.0"
+        },
+        {
+            "package": "ipython",
+            "version": "9.17.1"
+        },
+        {
+            "package": "joblib",
+            "version": "1.6.0"
+        },
+        {
+            "package": "matplotlib",
+            "version": "3.11.2"
+        },
+        {
+            "package": "numpy",
+            "version": "2.4.6"
+        },
+        {
+            "package": "pandas",
+            "version": "3.0.6"
+        },
+        {
+            "package": "scikit-learn",
+            "version": "1.9.1"
+        },
+        {
+            "package": "scipy",
+            "version": "1.17.1"
+        },
+        {
+            "package": "threadpoolctl",
+            "version": "3.7.0"
+        }
+    ],
+    "installed_clean_environment_packages": [
+        {
+            "name": "asttokens",
+            "version": "3.0.2"
+        },
+        {
+            "name": "cloudpickle",
+            "version": "3.1.3"
+        },
+        {
+            "name": "colorama",
+            "version": "0.4.6"
+        },
+        {
+            "name": "comm",
+            "version": "0.2.3"
+        },
+        {
+            "name": "contourpy",
+            "version": "1.3.3"
+        },
+        {
+            "name": "cycler",
+            "version": "0.12.1"
+        },
+        {
+            "name": "debugpy",
+            "version": "1.8.22"
+        },
+        {
+            "name": "executing",
+            "version": "2.3.0"
+        },
+        {
+            "name": "fonttools",
+            "version": "4.69.1"
+        },
+        {
+            "name": "ipykernel",
+            "version": "7.4.0"
+        },
+        {
+            "name": "ipython",
+            "version": "9.17.1"
+        },
+        {
+            "name": "ipython_pygments_lexers",
+            "version": "1.2.0"
+        },
+        {
+            "name": "jedi",
+            "version": "0.20.1"
+        },
+        {
+            "name": "joblib",
+            "version": "1.6.0"
+        },
+        {
+            "name": "jupyter_client",
+            "version": "8.10.0"
+        },
+        {
+            "name": "jupyter_core",
+            "version": "5.9.1"
+        },
+        {
+            "name": "kiwisolver",
+            "version": "1.5.1"
+        },
+        {
+            "name": "matplotlib",
+            "version": "3.11.2"
+        },
+        {
+            "name": "matplotlib-inline",
+            "version": "0.2.2"
+        },
+        {
+            "name": "narwhals",
+            "version": "2.30.0"
+        },
+        {
+            "name": "nest-asyncio2",
+            "version": "1.7.4"
+        },
+        {
+            "name": "numpy",
+            "version": "2.4.6"
+        },
+        {
+            "name": "packaging",
+            "version": "26.4"
+        },
+        {
+            "name": "pandas",
+            "version": "3.0.6"
+        },
+        {
+            "name": "parso",
+            "version": "0.8.7"
+        },
+        {
+            "name": "pillow",
+            "version": "13.0.0"
+        },
+        {
+            "name": "pip",
+            "version": "23.2.1"
+        },
+        {
+            "name": "platformdirs",
+            "version": "4.14.9"
+        },
+        {
+            "name": "prompt_toolkit",
+            "version": "3.0.53"
+        },
+        {
+            "name": "psutil",
+            "version": "7.2.2"
+        },
+        {
+            "name": "pure_eval",
+            "version": "0.2.4"
+        },
+        {
+            "name": "Pygments",
+            "version": "2.21.0"
+        },
+        {
+            "name": "pyparsing",
+            "version": "3.3.3"
+        },
+        {
+            "name": "python-dateutil",
+            "version": "4.0.0"
+        },
+        {
+            "name": "pyzmq",
+            "version": "27.3.0"
+        },
+        {
+            "name": "scikit-learn",
+            "version": "1.9.1"
+        },
+        {
+            "name": "scipy",
+            "version": "1.17.1"
+        },
+        {
+            "name": "setuptools",
+            "version": "65.5.0"
+        },
+        {
+            "name": "stack-data",
+            "version": "0.6.3"
+        },
+        {
+            "name": "threadpoolctl",
+            "version": "3.7.0"
+        },
+        {
+            "name": "tornado",
+            "version": "6.6.2"
+        },
+        {
+            "name": "traitlets",
+            "version": "5.16.1"
+        },
+        {
+            "name": "typing_extensions",
+            "version": "4.16.0"
+        },
+        {
+            "name": "tzdata",
+            "version": "2026.6"
+        },
+        {
+            "name": "wcwidth",
+            "version": "0.9.6"
+        }
+    ],
+    "verification": {
+        "isolated_environment_created": true,
+        "dependency_check_passed": true,
+        "artifact_inference_passed": true,
+        "frozen_model_retraining_passed": true,
+        "daily_top_20_ranking_passed": true,
+        "training_year": 2017,
+        "calibration_year": 2018,
+        "evaluation_years": [
+            2018,
+            2019,
+            2020
+        ],
+        "unique_reference_observations": 727938,
+        "prediction_comparisons": 1455876,
+        "additional_holdout_tuning": false
+    },
+    "limitations": [
+        "Verified on the recorded operating system only.",
+        "Cross-platform compatibility requires separate testing.",
+        "The dependency lock is platform-specific.",
+        "Static notebook import analysis does not detect every dynamic dependency.",
+        "Feature construction from raw data has not been rerun by this notebook.",
+        "Calibration parameters are restored, not refitted.",
+        "Only trusted project model artifacts should be loaded."
+    ]
+}

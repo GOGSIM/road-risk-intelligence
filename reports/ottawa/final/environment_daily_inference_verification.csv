@@ -1,0 +1,3 @@
+verification_mode,daily_batch_size,top_20_ranking_verified
+Loaded artifact,666,True
+Retrained frozen pipeline,666,True

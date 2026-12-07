@@ -1,0 +1,2 @@
+cohort_intersections,matched_registry_intersections,coordinate_fields_present,finite_coordinate_pairs,coordinate_crs_verified,geometry_downloaded_for_app,map_ready,next_action
+666,666,True,666,False,False,False,Verify coordinate CRS or retrieve official point geometry in WGS84 for the fixed cohort

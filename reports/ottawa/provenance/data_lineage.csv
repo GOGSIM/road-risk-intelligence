@@ -1,0 +1,13 @@
+stage,inputs,transformation,output,notebook,temporal_policy
+Historical cohort construction,Intersection registry; traffic measurements 2015-2016,Identifier and road-name matching; exclude ambiguous matches; freeze cohort,ottawa_historical_cohort.csv,17-18,Cohort selected independently of evaluation events
+Development dataset construction,Historical cohort; collision data 2013-2018; traffic snapshot; daily weather,Intersection-day grid; historical features; lagged weather; next-day binary target,ottawa_development_2017_2018.csv,18,History before prediction date; target on following day
+Model development,Development dataset,"Baseline comparison, temporal CV, hyperparameter tuning and ablation",Development experiment reports,19-21,Model fitting and tuning exclude holdout years
+Extended feature engineering,Original development dataset and historical collision records,Additional history and nonlinear features; preserve original feature values,ottawa_development_2017_2018_extended.csv,22,Historical-only feature construction
+Final model selection,Extended development dataset,"Temporal CV, final ablation and model family comparison",selected_model_config_v2.json,23,Select model using development periods only
+Probability calibration,2018 development predictions and targets,Fit sigmoid calibrator on raw logits,frozen_model_config_v2.json,24,Calibration uses 2018; 2019-2020 untouched
+Independent dataset construction,Frozen feature contract; historical cohort; collision and weather records through 2020,Reconstruct final feature set and next-day targets,ottawa_test_2019.csv; ottawa_stress_2020.csv,25,Chronological feature availability rules
+Final evaluation,Frozen model configuration; independent evaluation datasets,"Ranking, probability metrics, TOP-K, calibration diagnostics",Independent and stress prediction reports,26,No holdout tuning
+Error analysis,Evaluation datasets and saved predictions,"Segment diagnostics, intersection analysis and coefficient interpretation",Error analysis reports,27,Diagnostic analysis only
+Experiment consolidation,Saved experiment and evaluation reports,Preserve report provenance and construct final scorecard,Final experiment archive and scorecard,28,Separate development and independent evaluation
+Model serialization,2017 training data and frozen configuration,Restore and serialize fitted pipeline; verify saved reference predictions,ottawa_v2_lr_01.joblib,29,Fit exclusively on 2017 observations
+Environment verification,"Frozen artifact, dependencies and reference predictions",Clean environment installation and retraining verification,environment_v2.json and dependency lock,30,No holdout tuning or recalibration

@@ -1,0 +1,10 @@
+file_group,path,decision,reason
+Raw collision datasets,data/raw/ottawa/collisions/,Hold until reviewed,Verify annual dataset licences and screen unnecessary sensitive fields.
+Raw intersection registry,data/raw/ottawa/intersections/,Hold until reviewed,Confirm layer-specific redistribution rights.
+Raw traffic measurements,data/raw/ottawa/traffic/,Hold until reviewed,Confirm source attribution and licence applicability.
+Raw climate data,data/raw/ottawa/weather/,Prefer download on setup,ECCC redistribution conditions require specific downstream obligations.
+Processed datasets,data/processed/ottawa/,Hold until reviewed,Contains derived source data; verify licensing and distribution strategy.
+Prediction and analysis reports,reports/ottawa/,Review before commit,Separate aggregate reports from detailed intersection-level source-derived records.
+Model artifacts,artifacts/ottawa/,Candidate for publication,"Review source-derived information, metadata and applicable licence conditions."
+Notebooks and source code,notebooks/ and src/,Candidate for publication,"Review embedded outputs, secrets, local paths and project code licence."
+Environment and provenance manifests,configs/ and requirements files,Candidate for publication,Required for reproducibility; review paths and sensitive metadata.

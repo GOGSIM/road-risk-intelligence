@@ -1,0 +1,6 @@
+period,role,prediction_date_start,prediction_date_end,target_date_start,target_date_end,observations,positive_observations,prevalence,cohort_size
+Training 2017,Fit preprocessing and Logistic Regression,2017-01-01,2017-12-30,2017-01-02,2017-12-31,242424,2470,0.01018876018876019,666
+Development 2018,Model selection and sigmoid calibration,2018-01-01,2018-12-30,2018-01-02,2018-12-31,242424,2354,0.009710259710259711,666
+Independent test 2019,Frozen model evaluation,2019-01-01,2019-12-30,2019-01-02,2019-12-31,242424,2521,0.010399135399135399,666
+Temporal stress 2020,Frozen model distribution shift diagnostics,2020-01-01,2020-12-30,2020-01-02,2020-12-31,243090,1560,0.006417376280389979,666
+Boundary gap,Excluded from training and validation,2017-12-31,2017-12-31,2018-01-01,2018-01-01,666,1,0.0015015015015015015,666

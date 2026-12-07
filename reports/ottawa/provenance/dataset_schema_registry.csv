@@ -1,0 +1,512 @@
+dataset_type,local_path,column_position,column_name,loaded_dtype,missing_values,missing_fraction
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,12,Traffic_Control,str,6,0.000395882818685669
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,13,Traffic_Control_Condition,str,7906,0.5216415940881499
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,18,Max_Injury,str,12361,0.8155845869622592
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,20,No__of_Minimal,str,13968,0.9216152019002375
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,21,No__of_Minor,str,13465,0.8884270256004223
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,22,No__of_Major,str,15027,0.9914885193982581
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,23,No__of_Fatal,str,15135,0.9986144101346002
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2013.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,13,Traffic_Control_Condition,str,7379,0.4971366974331335
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,18,Max_Injury,str,12174,0.8201845988007815
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,20,No__of_Minimal,str,13573,0.9144377821195177
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,21,No__of_Minor,str,13345,0.8990770059960924
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,22,No__of_Major,str,14732,0.9925217274135957
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,23,No__of_Fatal,str,14815,0.9981135888971232
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2014.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,13,Traffic_Control_Condition,str,7122,0.47237514094315847
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,18,Max_Injury,str,12197,0.8089805664256815
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,20,No__of_Minimal,str,13654,0.9056178284804669
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,21,No__of_Minor,str,13536,0.897791337799297
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,22,No__of_Major,str,14947,0.9913775950122703
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,23,No__of_Fatal,str,15057,0.9986734761557339
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2015.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,13,Traffic_Control_Condition,str,6855,0.4886655260906758
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,18,Max_Injury,str,11258,0.8025377815796978
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,20,No__of_Minimal,str,12666,0.9029084687767323
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,21,No__of_Minor,str,12567,0.8958511548331908
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,22,No__of_Major,str,13888,0.9900199600798403
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,23,No__of_Fatal,str,14004,0.998289136013687
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2016.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,13,Traffic_Control_Condition,str,6466,0.44909015140991804
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,18,Max_Injury,str,11626,0.8074732601750243
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,20,No__of_Minimal,str,13190,0.9160994582580914
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,21,No__of_Minor,str,12818,0.8902625364633977
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,22,No__of_Major,str,14265,0.9907626059174885
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,23,No__of_Fatal,str,14370,0.9980552854563134
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2017.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,13,Traffic_Control_Condition,str,6909,0.4755316952302292
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,18,Max_Injury,str,11828,0.8140959460389565
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,20,No__of_Minimal,str,13277,0.913827517379035
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,21,No__of_Minor,str,13038,0.8973776584761511
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,22,No__of_Major,str,14396,0.9908458944180605
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,23,No__of_Fatal,str,14503,0.9982104756005231
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2018.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,13,Traffic_Control_Condition,str,7664,0.46734556985182024
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,18,Max_Injury,str,13678,0.8340752484907616
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,20,No__of_Minimal,str,15201,0.9269467650466492
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,21,No__of_Minor,str,14824,0.9039575583877065
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,22,No__of_Major,str,16291,0.993414232575157
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,23,No__of_Fatal,str,16374,0.9984755167998048
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2019.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,1,Anom_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,2,Accident_Date,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,3,Accident_Time,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,4,Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,5,Geo_ID,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,6,Accident_Location,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,7,Classification_of_Accident,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,8,Initial_Impact_Type,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,9,Environment_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,10,Light,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,11,Road_Surface_Condition,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,12,Traffic_Control,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,13,Traffic_Control_Condition,str,4977,0.4953717527620185
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,14,No__of_Vehicles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,15,No__of_Bicycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,16,No__of_Motorcycles,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,17,No__of_Pedestrians,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,18,Max_Injury,str,8280,0.8241266049567035
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,19,No__of_Injuries,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,20,No__of_Minimal,str,9365,0.9321190405096048
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,21,No__of_Minor,str,8951,0.8909127102617697
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,22,No__of_Major,str,9951,0.9904449089280383
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,23,No__of_Fatal,str,10029,0.9982084204240071
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,24,X,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,25,Y,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,26,Latitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,27,Longitude,str,0,0.0
+Raw,data/raw/ottawa/collisions/collisions_2020.csv,28,ObjectId,str,0,0.0
+Raw,data/raw/ottawa/intersections/intersections.csv,1,OBJECTID,str,0,0.0
+Raw,data/raw/ottawa/intersections/intersections.csv,2,GEO_ID,str,0,0.0
+Raw,data/raw/ottawa/intersections/intersections.csv,3,CONTROLTYPE,str,252,0.014116065426842931
+Raw,data/raw/ottawa/intersections/intersections.csv,4,LOCATION_DESCRIPTION,str,293,0.016412726865337218
+Raw,data/raw/ottawa/intersections/intersections.csv,5,INT_RDNAMEID,str,607,0.03400179251624468
+Raw,data/raw/ottawa/intersections/intersections.csv,6,INT_RDNAME,str,576,0.032265292404212415
+Raw,data/raw/ottawa/intersections/intersections.csv,7,INT_RDSEGID,str,601,0.03366569572036746
+Raw,data/raw/ottawa/intersections/intersections.csv,8,INT_TYPE,str,315,0.017645081783553663
+Raw,data/raw/ottawa/intersections/intersections.csv,9,GLOBALID,str,0,0.0
+Raw,data/raw/ottawa/intersections/intersections.csv,10,X_COORDINATE,str,0,0.0
+Raw,data/raw/ottawa/intersections/intersections.csv,11,Y_COORDINATE,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,1,X,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,2,Y,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,3,FID,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,4,OBJECTID,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,5,Intersecti,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,6,All_Motori,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,7,F__Trucks,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,8,Pedestrian,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,9,Bicycles_N,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2015.csv,10,Data_Colle,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,1,FID,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,2,OBJECTID,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,3,Intersecti,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,4,All_Motori,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,5,F__Truck,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,6,Pedestrian,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,7,Cyclist_No,str,0,0.0
+Raw,data/raw/ottawa/traffic/traffic_2016.csv,8,Data_Colle,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,1,Longitude (x),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,2,Latitude (y),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,3,Station Name,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,4,Climate ID,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,5,Date/Time,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,6,Year,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,7,Month,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,8,Day,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,9,Data Quality,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,10,Max Temp (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,11,Max Temp Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,12,Min Temp (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,13,Min Temp Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,14,Mean Temp (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,15,Mean Temp Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,16,Heat Deg Days (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,17,Heat Deg Days Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,18,Cool Deg Days (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,19,Cool Deg Days Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,20,Total Rain (mm),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2016.csv,21,Total Rain Flag,str,335,0.9153005464480874
+Raw,data/raw/ottawa/weather/weather_2016.csv,22,Total Snow (cm),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,23,Total Snow Flag,str,338,0.9234972677595629
+Raw,data/raw/ottawa/weather/weather_2016.csv,24,Total Precip (mm),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,25,Total Precip Flag,str,312,0.8524590163934426
+Raw,data/raw/ottawa/weather/weather_2016.csv,26,Snow on Grnd (cm),str,231,0.6311475409836066
+Raw,data/raw/ottawa/weather/weather_2016.csv,27,Snow on Grnd Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2016.csv,28,Dir of Max Gust (10s deg),str,76,0.20765027322404372
+Raw,data/raw/ottawa/weather/weather_2016.csv,29,Dir of Max Gust Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,30,Spd of Max Gust (km/h),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2016.csv,31,Spd of Max Gust Flag,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,1,Longitude (x),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,2,Latitude (y),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,3,Station Name,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,4,Climate ID,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,5,Date/Time,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,6,Year,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,7,Month,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,8,Day,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,9,Data Quality,str,365,1.0
+Raw,data/raw/ottawa/weather/weather_2017.csv,10,Max Temp (°C),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2017.csv,11,Max Temp Flag,str,362,0.9917808219178083
+Raw,data/raw/ottawa/weather/weather_2017.csv,12,Min Temp (°C),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2017.csv,13,Min Temp Flag,str,362,0.9917808219178083
+Raw,data/raw/ottawa/weather/weather_2017.csv,14,Mean Temp (°C),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2017.csv,15,Mean Temp Flag,str,362,0.9917808219178083
+Raw,data/raw/ottawa/weather/weather_2017.csv,16,Heat Deg Days (°C),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2017.csv,17,Heat Deg Days Flag,str,362,0.9917808219178083
+Raw,data/raw/ottawa/weather/weather_2017.csv,18,Cool Deg Days (°C),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2017.csv,19,Cool Deg Days Flag,str,362,0.9917808219178083
+Raw,data/raw/ottawa/weather/weather_2017.csv,20,Total Rain (mm),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2017.csv,21,Total Rain Flag,str,349,0.9561643835616438
+Raw,data/raw/ottawa/weather/weather_2017.csv,22,Total Snow (cm),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2017.csv,23,Total Snow Flag,str,330,0.9041095890410958
+Raw,data/raw/ottawa/weather/weather_2017.csv,24,Total Precip (mm),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2017.csv,25,Total Precip Flag,str,324,0.8876712328767123
+Raw,data/raw/ottawa/weather/weather_2017.csv,26,Snow on Grnd (cm),str,231,0.6328767123287671
+Raw,data/raw/ottawa/weather/weather_2017.csv,27,Snow on Grnd Flag,str,349,0.9561643835616438
+Raw,data/raw/ottawa/weather/weather_2017.csv,28,Dir of Max Gust (10s deg),str,87,0.23835616438356164
+Raw,data/raw/ottawa/weather/weather_2017.csv,29,Dir of Max Gust Flag,str,364,0.9972602739726028
+Raw,data/raw/ottawa/weather/weather_2017.csv,30,Spd of Max Gust (km/h),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2017.csv,31,Spd of Max Gust Flag,str,364,0.9972602739726028
+Raw,data/raw/ottawa/weather/weather_2018.csv,1,Longitude (x),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,2,Latitude (y),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,3,Station Name,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,4,Climate ID,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,5,Date/Time,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,6,Year,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,7,Month,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,8,Day,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,9,Data Quality,str,365,1.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,10,Max Temp (°C),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2018.csv,11,Max Temp Flag,str,361,0.989041095890411
+Raw,data/raw/ottawa/weather/weather_2018.csv,12,Min Temp (°C),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2018.csv,13,Min Temp Flag,str,361,0.989041095890411
+Raw,data/raw/ottawa/weather/weather_2018.csv,14,Mean Temp (°C),str,3,0.00821917808219178
+Raw,data/raw/ottawa/weather/weather_2018.csv,15,Mean Temp Flag,str,359,0.9835616438356164
+Raw,data/raw/ottawa/weather/weather_2018.csv,16,Heat Deg Days (°C),str,3,0.00821917808219178
+Raw,data/raw/ottawa/weather/weather_2018.csv,17,Heat Deg Days Flag,str,359,0.9835616438356164
+Raw,data/raw/ottawa/weather/weather_2018.csv,18,Cool Deg Days (°C),str,3,0.00821917808219178
+Raw,data/raw/ottawa/weather/weather_2018.csv,19,Cool Deg Days Flag,str,359,0.9835616438356164
+Raw,data/raw/ottawa/weather/weather_2018.csv,20,Total Rain (mm),str,4,0.010958904109589041
+Raw,data/raw/ottawa/weather/weather_2018.csv,21,Total Rain Flag,str,342,0.936986301369863
+Raw,data/raw/ottawa/weather/weather_2018.csv,22,Total Snow (cm),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2018.csv,23,Total Snow Flag,str,327,0.8958904109589041
+Raw,data/raw/ottawa/weather/weather_2018.csv,24,Total Precip (mm),str,2,0.005479452054794521
+Raw,data/raw/ottawa/weather/weather_2018.csv,25,Total Precip Flag,str,312,0.8547945205479452
+Raw,data/raw/ottawa/weather/weather_2018.csv,26,Snow on Grnd (cm),str,212,0.5808219178082191
+Raw,data/raw/ottawa/weather/weather_2018.csv,27,Snow on Grnd Flag,str,348,0.9534246575342465
+Raw,data/raw/ottawa/weather/weather_2018.csv,28,Dir of Max Gust (10s deg),str,73,0.2
+Raw,data/raw/ottawa/weather/weather_2018.csv,29,Dir of Max Gust Flag,str,348,0.9534246575342465
+Raw,data/raw/ottawa/weather/weather_2018.csv,30,Spd of Max Gust (km/h),str,18,0.049315068493150684
+Raw,data/raw/ottawa/weather/weather_2018.csv,31,Spd of Max Gust Flag,str,347,0.9506849315068493
+Raw,data/raw/ottawa/weather/weather_2019.csv,1,Longitude (x),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,2,Latitude (y),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,3,Station Name,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,4,Climate ID,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,5,Date/Time,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,6,Year,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,7,Month,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,8,Day,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,9,Data Quality,str,365,1.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,10,Max Temp (°C),str,5,0.0136986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,11,Max Temp Flag,str,360,0.9863013698630136
+Raw,data/raw/ottawa/weather/weather_2019.csv,12,Min Temp (°C),str,5,0.0136986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,13,Min Temp Flag,str,360,0.9863013698630136
+Raw,data/raw/ottawa/weather/weather_2019.csv,14,Mean Temp (°C),str,5,0.0136986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,15,Mean Temp Flag,str,360,0.9863013698630136
+Raw,data/raw/ottawa/weather/weather_2019.csv,16,Heat Deg Days (°C),str,5,0.0136986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,17,Heat Deg Days Flag,str,360,0.9863013698630136
+Raw,data/raw/ottawa/weather/weather_2019.csv,18,Cool Deg Days (°C),str,5,0.0136986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,19,Cool Deg Days Flag,str,360,0.9863013698630136
+Raw,data/raw/ottawa/weather/weather_2019.csv,20,Total Rain (mm),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2019.csv,21,Total Rain Flag,str,339,0.9287671232876712
+Raw,data/raw/ottawa/weather/weather_2019.csv,22,Total Snow (cm),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2019.csv,23,Total Snow Flag,str,328,0.8986301369863013
+Raw,data/raw/ottawa/weather/weather_2019.csv,24,Total Precip (mm),str,1,0.0027397260273972603
+Raw,data/raw/ottawa/weather/weather_2019.csv,25,Total Precip Flag,str,307,0.8410958904109589
+Raw,data/raw/ottawa/weather/weather_2019.csv,26,Snow on Grnd (cm),str,217,0.5945205479452055
+Raw,data/raw/ottawa/weather/weather_2019.csv,27,Snow on Grnd Flag,str,342,0.936986301369863
+Raw,data/raw/ottawa/weather/weather_2019.csv,28,Dir of Max Gust (10s deg),str,87,0.23835616438356164
+Raw,data/raw/ottawa/weather/weather_2019.csv,29,Dir of Max Gust Flag,str,298,0.8164383561643835
+Raw,data/raw/ottawa/weather/weather_2019.csv,30,Spd of Max Gust (km/h),str,87,0.23835616438356164
+Raw,data/raw/ottawa/weather/weather_2019.csv,31,Spd of Max Gust Flag,str,278,0.7616438356164383
+Raw,data/raw/ottawa/weather/weather_2020.csv,1,Longitude (x),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,2,Latitude (y),str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,3,Station Name,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,4,Climate ID,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,5,Date/Time,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,6,Year,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,7,Month,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,8,Day,str,0,0.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,9,Data Quality,str,366,1.0
+Raw,data/raw/ottawa/weather/weather_2020.csv,10,Max Temp (°C),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2020.csv,11,Max Temp Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2020.csv,12,Min Temp (°C),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2020.csv,13,Min Temp Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2020.csv,14,Mean Temp (°C),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2020.csv,15,Mean Temp Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2020.csv,16,Heat Deg Days (°C),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2020.csv,17,Heat Deg Days Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2020.csv,18,Cool Deg Days (°C),str,4,0.01092896174863388
+Raw,data/raw/ottawa/weather/weather_2020.csv,19,Cool Deg Days Flag,str,362,0.9890710382513661
+Raw,data/raw/ottawa/weather/weather_2020.csv,20,Total Rain (mm),str,1,0.00273224043715847
+Raw,data/raw/ottawa/weather/weather_2020.csv,21,Total Rain Flag,str,333,0.9098360655737705
+Raw,data/raw/ottawa/weather/weather_2020.csv,22,Total Snow (cm),str,1,0.00273224043715847
+Raw,data/raw/ottawa/weather/weather_2020.csv,23,Total Snow Flag,str,326,0.8907103825136612
+Raw,data/raw/ottawa/weather/weather_2020.csv,24,Total Precip (mm),str,1,0.00273224043715847
+Raw,data/raw/ottawa/weather/weather_2020.csv,25,Total Precip Flag,str,299,0.8169398907103825
+Raw,data/raw/ottawa/weather/weather_2020.csv,26,Snow on Grnd (cm),str,238,0.6502732240437158
+Raw,data/raw/ottawa/weather/weather_2020.csv,27,Snow on Grnd Flag,str,337,0.9207650273224044
+Raw,data/raw/ottawa/weather/weather_2020.csv,28,Dir of Max Gust (10s deg),str,83,0.226775956284153
+Raw,data/raw/ottawa/weather/weather_2020.csv,29,Dir of Max Gust Flag,str,309,0.8442622950819673
+Raw,data/raw/ottawa/weather/weather_2020.csv,30,Spd of Max Gust (km/h),str,83,0.226775956284153
+Raw,data/raw/ottawa/weather/weather_2020.csv,31,Spd of Max Gust Flag,str,283,0.773224043715847
+Processed,data/processed/ottawa/ottawa_historical_cohort.csv,1,intersection_id,string,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,1,intersection_id,string,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,2,prediction_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,3,target_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,4,target,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,5,day_of_week,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,6,month,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,7,is_weekend,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,8,historical_collision_count,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,9,collisions_7d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,10,collisions_30d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,11,collisions_90d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,12,collisions_365d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,13,aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,14,truck_percentage,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,15,pedestrian_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,16,bicycle_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,17,traffic_measurement_age,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,18,temperature_lag_2d,float64,3330,0.006858710562414266
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,19,precipitation_lag_2d,float64,1998,0.00411522633744856
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,20,snowfall_lag_2d,float64,1998,0.00411522633744856
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,21,is_freezing,float64,3330,0.006858710562414266
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,22,weather_missing,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018.csv,23,traffic_missing,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,1,intersection_id,string,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,2,prediction_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,3,target_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,4,target,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,5,day_of_week,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,6,month,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,7,is_weekend,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,8,historical_collision_count,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,9,collisions_7d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,10,collisions_30d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,11,collisions_90d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,12,collisions_365d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,13,aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,14,truck_percentage,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,15,pedestrian_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,16,bicycle_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,17,traffic_measurement_age,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,18,temperature_lag_2d,float64,3330,0.006858710562414266
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,19,precipitation_lag_2d,float64,1998,0.00411522633744856
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,20,snowfall_lag_2d,float64,1998,0.00411522633744856
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,21,is_freezing,float64,3330,0.006858710562414266
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,22,weather_missing,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,23,traffic_missing,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,24,days_since_last_collision,float64,85605,0.1763182936022442
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,25,collisions_14d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,26,collisions_180d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,27,collisions_same_weekday_90d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,28,collision_rate_trend,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,29,truck_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,30,log_aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_development_2017_2018_extended.csv,31,log_historical_collision_count,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,1,intersection_id,string,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,2,prediction_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,3,target_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,4,day_of_week,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,5,month,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,6,is_weekend,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,7,historical_collision_count,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,8,collisions_7d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,9,collisions_30d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,10,collisions_90d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,11,collisions_365d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,12,aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,13,truck_percentage,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,14,pedestrian_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,15,bicycle_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,16,traffic_measurement_age,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,17,temperature_lag_2d,float64,3330,0.013736263736263736
+Processed,data/processed/ottawa/ottawa_test_2019.csv,18,precipitation_lag_2d,float64,666,0.0027472527472527475
+Processed,data/processed/ottawa/ottawa_test_2019.csv,19,snowfall_lag_2d,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,20,is_freezing,float64,3330,0.013736263736263736
+Processed,data/processed/ottawa/ottawa_test_2019.csv,21,weather_missing,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,22,log_aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,23,log_historical_collision_count,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_test_2019.csv,24,target,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,1,intersection_id,string,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,2,prediction_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,3,target_date,datetime64[us],0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,4,day_of_week,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,5,month,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,6,is_weekend,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,7,historical_collision_count,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,8,collisions_7d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,9,collisions_30d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,10,collisions_90d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,11,collisions_365d,int64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,12,aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,13,truck_percentage,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,14,pedestrian_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,15,bicycle_volume,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,16,traffic_measurement_age,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,17,temperature_lag_2d,float64,2664,0.010958904109589041
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,18,precipitation_lag_2d,float64,666,0.0027397260273972603
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,19,snowfall_lag_2d,float64,666,0.0027397260273972603
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,20,is_freezing,float64,2664,0.010958904109589041
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,21,weather_missing,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,22,log_aadt,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,23,log_historical_collision_count,float64,0,0.0
+Processed,data/processed/ottawa/ottawa_stress_2020.csv,24,target,int64,0,0.0
