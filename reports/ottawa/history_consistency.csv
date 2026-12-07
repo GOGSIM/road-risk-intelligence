@@ -1,0 +1,5 @@
+feature,matching_rows,mismatching_rows,match_rate,max_absolute_difference
+collisions_7d,485514,0,1.0,0
+collisions_30d,485514,0,1.0,0
+collisions_90d,485514,0,1.0,0
+collisions_365d,485514,0,1.0,0

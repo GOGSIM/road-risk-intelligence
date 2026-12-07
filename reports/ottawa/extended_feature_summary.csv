@@ -1,0 +1,9 @@
+feature,dtype,missing_count,missing_pct,unique_values,min,median,max
+days_since_last_collision,float64,85605,17.631829360224422,2178,1.0,109.0,2178.0
+collisions_14d,int64,0,0.0,9,0.0,0.0,8.0
+collisions_180d,int64,0,0.0,37,0.0,1.0,36.0
+collisions_same_weekday_90d,int64,0,0.0,10,0.0,0.0,9.0
+collision_rate_trend,float64,0,0.0,425,-0.1761194029850746,0.0,0.32189054726368155
+truck_volume,float64,0,0.0,666,0.0,464.19915000000003,6252.3658
+log_aadt,float64,0,0.0,659,4.59511985013459,9.492280171598434,11.161593365441991
+log_historical_collision_count,float64,0,0.0,337,0.0,2.0794415416798357,5.840641657373398
