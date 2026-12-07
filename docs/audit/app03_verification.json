@@ -1,0 +1,1482 @@
+{
+  "stage": "APP-03",
+  "status": "VERIFIED",
+  "verified_at": "2026-12-07T20:34:27.050628+00:00",
+  "baseline_commit": "79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6",
+  "environment": {
+    "python": "3.11.7",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "new_dependencies_installed": false,
+    "original_ml_pins_and_lock_preserved": true,
+    "pip_check": "No broken requirements found.",
+    "dependency_history": "See APP-02 evidence: nine direct pins match; 15 existing transitive/tool versions differ from historical lock; no fresh lock installation certified"
+  },
+  "research_integrity": {
+    "before_files": 224,
+    "unchanged_files": 223,
+    "intentional_adapter_changes": [
+      "src/road_risk/ottawa/data.py"
+    ],
+    "foundation_inputs": {
+      "docs/APPLICATION_SPEC.md": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+      "docs/IMPLEMENTATION_ROADMAP.md": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+      "docs/design/risk_explorer.png": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+      "docs/design/model_lab.png": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21"
+    },
+    "official_model_before_after": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+    "frozen_config_before_after": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+    "data_manifest_before_after": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d",
+    "all_research_snapshots_notebooks_reports_original_dependencies_unchanged": true
+  },
+  "reconstruction": {
+    "verified_at": "2026-12-07T20:21:28.227925+00:00",
+    "status": "VERIFIED_EQUIVALENT",
+    "raw_to_processed_rebuild": true,
+    "datasets": [
+      {
+        "dataset": "ottawa_historical_cohort.csv",
+        "expected_rows": 666,
+        "actual_rows": 666,
+        "schema_status": "MATCH",
+        "actual_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "expected_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "byte_identity": true,
+        "comparison_method": "LOCAL_REFERENCE_TABLE",
+        "semantic_comparison": {
+          "rows": 666,
+          "columns": 1,
+          "structure_equal": true,
+          "integer_and_identity_values_exact": true,
+          "missing_locations_equal": true,
+          "floating_max_abs_differences": {},
+          "rtol": 1e-12,
+          "atol": 1e-12
+        }
+      },
+      {
+        "dataset": "ottawa_development_2017_2018.csv",
+        "expected_rows": 485514,
+        "actual_rows": 485514,
+        "schema_status": "MATCH",
+        "actual_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "expected_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "byte_identity": true,
+        "comparison_method": "LOCAL_REFERENCE_TABLE",
+        "semantic_comparison": {
+          "rows": 485514,
+          "columns": 23,
+          "structure_equal": true,
+          "integer_and_identity_values_exact": true,
+          "missing_locations_equal": true,
+          "floating_max_abs_differences": {
+            "aadt": 0.0,
+            "truck_percentage": 0.0,
+            "pedestrian_volume": 0.0,
+            "bicycle_volume": 0.0,
+            "temperature_lag_2d": 0.0,
+            "precipitation_lag_2d": 0.0,
+            "snowfall_lag_2d": 0.0,
+            "is_freezing": 0.0
+          },
+          "rtol": 1e-12,
+          "atol": 1e-12
+        }
+      },
+      {
+        "dataset": "ottawa_development_2017_2018_extended.csv",
+        "expected_rows": 485514,
+        "actual_rows": 485514,
+        "schema_status": "MATCH",
+        "actual_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "expected_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "byte_identity": true,
+        "comparison_method": "LOCAL_REFERENCE_TABLE",
+        "semantic_comparison": {
+          "rows": 485514,
+          "columns": 31,
+          "structure_equal": true,
+          "integer_and_identity_values_exact": true,
+          "missing_locations_equal": true,
+          "floating_max_abs_differences": {
+            "aadt": 0.0,
+            "truck_percentage": 0.0,
+            "pedestrian_volume": 0.0,
+            "bicycle_volume": 0.0,
+            "temperature_lag_2d": 0.0,
+            "precipitation_lag_2d": 0.0,
+            "snowfall_lag_2d": 0.0,
+            "is_freezing": 0.0,
+            "days_since_last_collision": 0.0,
+            "collision_rate_trend": 0.0,
+            "truck_volume": 0.0,
+            "log_aadt": 0.0,
+            "log_historical_collision_count": 0.0
+          },
+          "rtol": 1e-12,
+          "atol": 1e-12
+        }
+      },
+      {
+        "dataset": "ottawa_test_2019.csv",
+        "expected_rows": 242424,
+        "actual_rows": 242424,
+        "schema_status": "MATCH",
+        "actual_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "expected_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "byte_identity": true,
+        "comparison_method": "LOCAL_REFERENCE_TABLE",
+        "semantic_comparison": {
+          "rows": 242424,
+          "columns": 24,
+          "structure_equal": true,
+          "integer_and_identity_values_exact": true,
+          "missing_locations_equal": true,
+          "floating_max_abs_differences": {
+            "aadt": 0.0,
+            "truck_percentage": 0.0,
+            "pedestrian_volume": 0.0,
+            "bicycle_volume": 0.0,
+            "traffic_measurement_age": 0.0,
+            "temperature_lag_2d": 0.0,
+            "precipitation_lag_2d": 0.0,
+            "snowfall_lag_2d": 0.0,
+            "is_freezing": 0.0,
+            "weather_missing": 0.0,
+            "log_aadt": 0.0,
+            "log_historical_collision_count": 0.0
+          },
+          "rtol": 1e-12,
+          "atol": 1e-12
+        }
+      },
+      {
+        "dataset": "ottawa_stress_2020.csv",
+        "expected_rows": 243090,
+        "actual_rows": 243090,
+        "schema_status": "MATCH",
+        "actual_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "expected_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "byte_identity": true,
+        "comparison_method": "LOCAL_REFERENCE_TABLE",
+        "semantic_comparison": {
+          "rows": 243090,
+          "columns": 24,
+          "structure_equal": true,
+          "integer_and_identity_values_exact": true,
+          "missing_locations_equal": true,
+          "floating_max_abs_differences": {
+            "aadt": 0.0,
+            "truck_percentage": 0.0,
+            "pedestrian_volume": 0.0,
+            "bicycle_volume": 0.0,
+            "traffic_measurement_age": 0.0,
+            "temperature_lag_2d": 0.0,
+            "precipitation_lag_2d": 0.0,
+            "snowfall_lag_2d": 0.0,
+            "is_freezing": 0.0,
+            "weather_missing": 0.0,
+            "log_aadt": 0.0,
+            "log_historical_collision_count": 0.0
+          },
+          "rtol": 1e-12,
+          "atol": 1e-12
+        }
+      }
+    ],
+    "training_rows": 242424,
+    "training_positives": 2470,
+    "development_rows": 242424,
+    "boundary_gap_rows": 666,
+    "prediction_verification": [
+      {
+        "year": 2018,
+        "observations": 242424,
+        "positives": 2354,
+        "max_abs_difference_raw_logit": 1.3322676295501878e-15,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 2.220446049250313e-16,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 1.0408340855860843e-17,
+          "average_precision": 5.551115123125783e-17,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 7.632783294297951e-17,
+          "brier_score": 6.765421556309548e-17,
+          "log_loss": 3.469446951953614e-17,
+          "calibration_bias": 6.591949208711867e-17,
+          "expected_to_observed_ratio": 6.772360450213455e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": null,
+        "reference_rows_compared": 242424,
+        "reference_prediction_status": "VERIFIED_EQUIVALENT"
+      },
+      {
+        "year": 2019,
+        "observations": 242424,
+        "positives": 2521,
+        "max_abs_difference_raw_logit": 8.881784197001252e-16,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 9.999054535747565e-17,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 9.8879238130678e-17,
+          "average_precision": 2.7755575615628914e-17,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 2.949029909160572e-17,
+          "brier_score": 7.28583859910259e-17,
+          "log_loss": 6.938893903907228e-17,
+          "calibration_bias": 6.938893903907228e-17,
+          "expected_to_observed_ratio": 7.327471962526033e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": null,
+        "reference_rows_compared": 242424,
+        "reference_prediction_status": "VERIFIED_EQUIVALENT"
+      },
+      {
+        "year": 2020,
+        "observations": 243090,
+        "positives": 1560,
+        "max_abs_difference_raw_logit": 8.881784197001252e-16,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 9.999054535747565e-17,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 7.892991815694472e-17,
+          "average_precision": 0.0,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 9.71445146547012e-17,
+          "brier_score": 2.5153490401663703e-17,
+          "log_loss": 2.7755575615628914e-17,
+          "calibration_bias": 1.1796119636642288e-16,
+          "expected_to_observed_ratio": 7.105427357601002e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": null,
+        "reference_rows_compared": 243090,
+        "reference_prediction_status": "VERIFIED_EQUIVALENT"
+      }
+    ],
+    "reference_observations_compared": 727938,
+    "observations_inferred": 727938,
+    "reference_input_hashes": {
+      "reports/ottawa/calibrated_predictions_2018.csv": "40ad2a52cb551f5f3857ebe5da6a138ad280ffec42aaebecf7320da1633ca64f",
+      "reports/ottawa/final_test_predictions_2019.csv": "9bb3e5151bf15f3ff8e2159bb959e2815eeb583cf571d2aa8b2485bd197696e7",
+      "reports/ottawa/stress_test_predictions_2020.csv": "d1876def7fdcd12f19910e7247f92da6087d1d9b0537d6aca132efbea4b68add"
+    },
+    "official_model_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+    "verification_recipe_sha256": "2088c8cf7836f3bbd2bc3a57f20c44cdaf280c03b55bbd4e5bdd70f4f9e341c2"
+  },
+  "readiness_inventory": {
+    "raw_datasets": [
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2013.csv",
+        "expected_sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69",
+        "actual_sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 15156,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2013",
+        "provider": "City of Ottawa",
+        "coverage": "2013",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2013-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/5a483bb4d30346288ab87b4d1a601f67/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2014.csv",
+        "expected_sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68",
+        "actual_sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 14843,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2014",
+        "provider": "City of Ottawa",
+        "coverage": "2014",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2014-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/de535453a18b4bd8817ba81845e062c2/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2015.csv",
+        "expected_sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c",
+        "actual_sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 15077,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2015",
+        "provider": "City of Ottawa",
+        "coverage": "2015",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2015-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/ef1d33db23b64b6db74df200a055b4f5/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2016.csv",
+        "expected_sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585",
+        "actual_sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 14028,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2016",
+        "provider": "City of Ottawa",
+        "coverage": "2016",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2016-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/cdf702dbb5814372b52a6a0490b8a1c6/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2017.csv",
+        "expected_sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460",
+        "actual_sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 14398,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2017",
+        "provider": "City of Ottawa",
+        "coverage": "2017",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2017-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/510ecc3378d74cae95c7ca0ae14d880f/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2018.csv",
+        "expected_sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56",
+        "actual_sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 14529,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2018",
+        "provider": "City of Ottawa",
+        "coverage": "2018",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2018-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/a152535b638f45a086cc309f519ebcae/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2019.csv",
+        "expected_sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c",
+        "actual_sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 16399,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2019",
+        "provider": "City of Ottawa",
+        "coverage": "2019",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2019-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/9a91a607e0854bb68371980d29835574/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/collisions/collisions_2020.csv",
+        "expected_sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4",
+        "actual_sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 10047,
+          "columns": 28
+        },
+        "next_action": null,
+        "dataset_id": "OTT-COLL-2020",
+        "provider": "City of Ottawa",
+        "coverage": "2020",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-2020-tabular-transportation-collision-data",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/bf701649829642d28fa2e400a7136bdd/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/intersections/intersections.csv",
+        "expected_sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25",
+        "actual_sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 17852,
+          "columns": 11
+        },
+        "next_action": null,
+        "dataset_id": "OTT-INTERSECTIONS",
+        "provider": "City of Ottawa",
+        "coverage": "Saved registry snapshot",
+        "source_url": "https://maps.ottawa.ca/arcgis/rest/services/Intersections/MapServer/0",
+        "download_url": null,
+        "acquisition_method": "arcgis_attributes_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "City of Ottawa, Intersections",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/traffic/traffic_2015.csv",
+        "expected_sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8",
+        "actual_sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 519,
+          "columns": 10
+        },
+        "next_action": null,
+        "dataset_id": "OTT-TRAFFIC-2015",
+        "provider": "City of Ottawa",
+        "coverage": "2015",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-transportation-intersection-volumes-2015",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/454ec24c86a843aca7bd07a7c30bc51c/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/traffic/traffic_2016.csv",
+        "expected_sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8",
+        "actual_sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 687,
+          "columns": 8
+        },
+        "next_action": null,
+        "dataset_id": "OTT-TRAFFIC-2016",
+        "provider": "City of Ottawa",
+        "coverage": "2016",
+        "source_url": "https://data.urbandatacentre.ca/en/catalogue/open-ottawa-9de005-transportation-intersection-volumes-2016",
+        "download_url": "https://hub.arcgis.com/api/download/v1/items/8c3e0e3abaa74fc8a5330c762bca2f0d/csv?layers=0",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+        "licence_url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/weather/weather_2016.csv",
+        "expected_sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e",
+        "actual_sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 366,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ECCC-WEATHER-2016",
+        "provider": "Environment and Climate Change Canada",
+        "coverage": "2016",
+        "source_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2016&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2016&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+        "licence_url": "https://climate.weather.gc.ca/prods_servs/attachment1_e.html",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Based on Environment and Climate Change Canada data.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/weather/weather_2017.csv",
+        "expected_sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97",
+        "actual_sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 365,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ECCC-WEATHER-2017",
+        "provider": "Environment and Climate Change Canada",
+        "coverage": "2017",
+        "source_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2017&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2017&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+        "licence_url": "https://climate.weather.gc.ca/prods_servs/attachment1_e.html",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Based on Environment and Climate Change Canada data.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/weather/weather_2018.csv",
+        "expected_sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55",
+        "actual_sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 365,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ECCC-WEATHER-2018",
+        "provider": "Environment and Climate Change Canada",
+        "coverage": "2018",
+        "source_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2018&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2018&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+        "licence_url": "https://climate.weather.gc.ca/prods_servs/attachment1_e.html",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Based on Environment and Climate Change Canada data.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/weather/weather_2019.csv",
+        "expected_sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608",
+        "actual_sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 365,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ECCC-WEATHER-2019",
+        "provider": "Environment and Climate Change Canada",
+        "coverage": "2019",
+        "source_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2019&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2019&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+        "licence_url": "https://climate.weather.gc.ca/prods_servs/attachment1_e.html",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Based on Environment and Climate Change Canada data.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      },
+      {
+        "local_path": "data/raw/ottawa/weather/weather_2020.csv",
+        "expected_sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e",
+        "actual_sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 366,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ECCC-WEATHER-2020",
+        "provider": "Environment and Climate Change Canada",
+        "coverage": "2020",
+        "source_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2020&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2020&Month=1&Day=1&timeframe=2&submit=Download+Data",
+        "acquisition_method": "direct_csv",
+        "source_availability": "AVAILABLE",
+        "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+        "licence_url": "https://climate.weather.gc.ca/prods_servs/attachment1_e.html",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "attribution": "Based on Environment and Climate Change Canada data.",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "raw_to_processed_reconstruction"
+        ]
+      }
+    ],
+    "processed_datasets": [
+      {
+        "local_path": "data/processed/ottawa/ottawa_historical_cohort.csv",
+        "expected_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "actual_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 666,
+          "columns": 1
+        },
+        "next_action": null,
+        "dataset_id": "ottawa_historical_cohort",
+        "dataset_role": "Fixed historical cohort",
+        "generated_candidate": null,
+        "licence_status": "DERIVED_DATA_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "official_inference",
+          "official_retraining",
+          "custom_experiments"
+        ]
+      },
+      {
+        "local_path": "data/processed/ottawa/ottawa_development_2017_2018.csv",
+        "expected_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "actual_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 485514,
+          "columns": 23
+        },
+        "next_action": null,
+        "dataset_id": "ottawa_development_2017_2018",
+        "dataset_role": "Original development dataset",
+        "generated_candidate": null,
+        "licence_status": "DERIVED_DATA_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs"
+        ]
+      },
+      {
+        "local_path": "data/processed/ottawa/ottawa_development_2017_2018_extended.csv",
+        "expected_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "actual_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 485514,
+          "columns": 31
+        },
+        "next_action": null,
+        "dataset_id": "ottawa_development_2017_2018_extended",
+        "dataset_role": "Extended development dataset",
+        "generated_candidate": null,
+        "licence_status": "DERIVED_DATA_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "official_retraining",
+          "custom_experiments"
+        ]
+      },
+      {
+        "local_path": "data/processed/ottawa/ottawa_test_2019.csv",
+        "expected_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "actual_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 242424,
+          "columns": 24
+        },
+        "next_action": null,
+        "dataset_id": "ottawa_test_2019",
+        "dataset_role": "Independent test dataset",
+        "generated_candidate": null,
+        "licence_status": "DERIVED_DATA_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "official_inference"
+        ]
+      },
+      {
+        "local_path": "data/processed/ottawa/ottawa_stress_2020.csv",
+        "expected_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "actual_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "status": "READY",
+        "schema": {
+          "valid": true,
+          "rows": 243090,
+          "columns": 24
+        },
+        "next_action": null,
+        "dataset_id": "ottawa_stress_2020",
+        "dataset_role": "Temporal stress dataset",
+        "generated_candidate": null,
+        "licence_status": "DERIVED_DATA_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "git_tracked": false,
+        "available_in_git_head": false,
+        "required_workflows": [
+          "full_research_reproduction_inputs",
+          "official_inference"
+        ]
+      }
+    ],
+    "workflows": {
+      "official_inference_2019": {
+        "status": "READY",
+        "scope": "Data prerequisites for the frozen 2019 replay; artifact status reported separately",
+        "required_datasets": [
+          "data/processed/ottawa/ottawa_historical_cohort.csv",
+          "data/processed/ottawa/ottawa_test_2019.csv"
+        ],
+        "reasons": []
+      },
+      "official_inference_2020": {
+        "status": "READY",
+        "scope": "Data prerequisites for frozen 2020 replay",
+        "required_datasets": [
+          "data/processed/ottawa/ottawa_historical_cohort.csv",
+          "data/processed/ottawa/ottawa_stress_2020.csv"
+        ],
+        "reasons": []
+      },
+      "model_lab_analytics": {
+        "status": "READY",
+        "scope": "Existing aggregate metrics, coefficient and reliability reports; no raw datasets required",
+        "required_datasets": [
+          "reports/ottawa/final/final_model_scorecard.csv",
+          "reports/ottawa/error_analysis/final_model_coefficients.csv",
+          "reports/ottawa/calibration_reliability_2018.csv",
+          "reports/ottawa/final_test_reliability_2019.csv",
+          "reports/ottawa/stress_test_reliability_2020.csv"
+        ],
+        "reasons": [],
+        "report_statuses": [
+          {
+            "local_path": "reports/ottawa/final/final_model_scorecard.csv",
+            "status": "READY",
+            "expected_sha256": "20b75e100f57600c98aa6303969a3adc14cb430a2305323589c6c90a681b452f",
+            "actual_sha256": "20b75e100f57600c98aa6303969a3adc14cb430a2305323589c6c90a681b452f",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/error_analysis/final_model_coefficients.csv",
+            "status": "READY",
+            "expected_sha256": "6052c79199bdfcd6ffc3a911b43caf1a3a980d5da9fb330a72fc711125f51f23",
+            "actual_sha256": "6052c79199bdfcd6ffc3a911b43caf1a3a980d5da9fb330a72fc711125f51f23",
+            "fingerprint_authority": "APP-01 preserved research inventory",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/calibration_reliability_2018.csv",
+            "status": "READY",
+            "expected_sha256": "02f7a30828f1b5c640c97aaeaec8ab785a9c87f9495fbec69f4509cf1ebb032a",
+            "actual_sha256": "02f7a30828f1b5c640c97aaeaec8ab785a9c87f9495fbec69f4509cf1ebb032a",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/final_test_reliability_2019.csv",
+            "status": "READY",
+            "expected_sha256": "802113d46a81f95547e2005ae3c63b8a94bc768e1239847db580c43d2b00b0f8",
+            "actual_sha256": "802113d46a81f95547e2005ae3c63b8a94bc768e1239847db580c43d2b00b0f8",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/stress_test_reliability_2020.csv",
+            "status": "READY",
+            "expected_sha256": "49ebab27b04137b922853ba2c6a7ead100f074a7a36bd737658418042413b311",
+            "actual_sha256": "49ebab27b04137b922853ba2c6a7ead100f074a7a36bd737658418042413b311",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          }
+        ],
+        "full_prediction_curves": "READY",
+        "reference_prediction_statuses": [
+          {
+            "local_path": "reports/ottawa/calibrated_predictions_2018.csv",
+            "status": "READY",
+            "expected_sha256": "40ad2a52cb551f5f3857ebe5da6a138ad280ffec42aaebecf7320da1633ca64f",
+            "actual_sha256": "40ad2a52cb551f5f3857ebe5da6a138ad280ffec42aaebecf7320da1633ca64f",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/final_test_predictions_2019.csv",
+            "status": "READY",
+            "expected_sha256": "9bb3e5151bf15f3ff8e2159bb959e2815eeb583cf571d2aa8b2485bd197696e7",
+            "actual_sha256": "9bb3e5151bf15f3ff8e2159bb959e2815eeb583cf571d2aa8b2485bd197696e7",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          },
+          {
+            "local_path": "reports/ottawa/stress_test_predictions_2020.csv",
+            "status": "READY",
+            "expected_sha256": "d1876def7fdcd12f19910e7247f92da6087d1d9b0537d6aca132efbea4b68add",
+            "actual_sha256": "d1876def7fdcd12f19910e7247f92da6087d1d9b0537d6aca132efbea4b68add",
+            "fingerprint_authority": "Ottawa integrity registry",
+            "next_action": null
+          }
+        ]
+      },
+      "official_retraining": {
+        "status": "READY",
+        "scope": "Original classifier-training/calibration data prerequisites",
+        "required_datasets": [
+          "data/processed/ottawa/ottawa_historical_cohort.csv",
+          "data/processed/ottawa/ottawa_development_2017_2018_extended.csv"
+        ],
+        "reasons": []
+      },
+      "custom_experiments": {
+        "status": "READY",
+        "scope": "2017/2018 development inputs; no holdout tuning",
+        "required_datasets": [
+          "data/processed/ottawa/ottawa_historical_cohort.csv",
+          "data/processed/ottawa/ottawa_development_2017_2018_extended.csv"
+        ],
+        "reasons": []
+      },
+      "full_research_reproduction_inputs": {
+        "status": "READY",
+        "scope": "Raw input prerequisites only; full calibration/report reproduction orchestration is outside APP-03",
+        "required_datasets": [
+          "data/raw/ottawa/collisions/collisions_2013.csv",
+          "data/raw/ottawa/collisions/collisions_2014.csv",
+          "data/raw/ottawa/collisions/collisions_2015.csv",
+          "data/raw/ottawa/collisions/collisions_2016.csv",
+          "data/raw/ottawa/collisions/collisions_2017.csv",
+          "data/raw/ottawa/collisions/collisions_2018.csv",
+          "data/raw/ottawa/collisions/collisions_2019.csv",
+          "data/raw/ottawa/collisions/collisions_2020.csv",
+          "data/raw/ottawa/intersections/intersections.csv",
+          "data/raw/ottawa/traffic/traffic_2015.csv",
+          "data/raw/ottawa/traffic/traffic_2016.csv",
+          "data/raw/ottawa/weather/weather_2016.csv",
+          "data/raw/ottawa/weather/weather_2017.csv",
+          "data/raw/ottawa/weather/weather_2018.csv",
+          "data/raw/ottawa/weather/weather_2019.csv",
+          "data/raw/ottawa/weather/weather_2020.csv"
+        ],
+        "reasons": []
+      },
+      "geographic_visualization": {
+        "status": "READY",
+        "path": ".runtime/geography/ottawa/intersections.geojson",
+        "actual_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+        "crs": "EPSG:4326",
+        "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+        "redistribution_status": "REVIEW_REQUIRED",
+        "feature_count": 666,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "duplicate_ids": 0,
+        "bounds": [
+          -76.26820622335269,
+          45.0373280225936,
+          -75.30977109452036,
+          45.52470204008876
+        ]
+      }
+    },
+    "geography": {
+      "status": "READY",
+      "path": ".runtime/geography/ottawa/intersections.geojson",
+      "actual_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+      "crs": "EPSG:4326",
+      "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "feature_count": 666,
+      "missing_ids": [],
+      "unexpected_ids": [],
+      "duplicate_ids": 0,
+      "bounds": [
+        -76.26820622335269,
+        45.0373280225936,
+        -75.30977109452036,
+        45.52470204008876
+      ]
+    },
+    "model_artifact_available": true,
+    "model_artifact": {
+      "local_path": "artifacts/ottawa/ottawa_v2_lr_01.joblib",
+      "status": "READY",
+      "expected_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "actual_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "fingerprint_authority": "Ottawa integrity registry",
+      "next_action": null
+    },
+    "publication_note": "Local technical readiness does not grant redistribution rights; datasets/geography remain ignored"
+  },
+  "clean_checkout": {
+    "method": "Actual local Git clone of main HEAD plus APP-03 source/config/script overlay; no local datasets copied",
+    "head": "79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6",
+    "initial_raw_csvs": 0,
+    "initial_processed_csvs": 0,
+    "acquired_external_sources": 16,
+    "source_inventory": "app03_sources.csv",
+    "build": {
+      "generation_version": 1,
+      "created_at": "2026-12-07T20:32:16.530551+00:00",
+      "recipe_sha256": "a0555e55416ec16631406a6bca9458839b3dcf559b944e99d34e4f9e20f568d5",
+      "raw_signature": "403ef2dfabedc63c4a18d5770e69948b7cba65f67958959920697faf1846402e",
+      "raw_inputs": [
+        {
+          "source_id": "OTT-COLL-2013",
+          "sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69"
+        },
+        {
+          "source_id": "OTT-COLL-2014",
+          "sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68"
+        },
+        {
+          "source_id": "OTT-COLL-2015",
+          "sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c"
+        },
+        {
+          "source_id": "OTT-COLL-2016",
+          "sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585"
+        },
+        {
+          "source_id": "OTT-COLL-2017",
+          "sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460"
+        },
+        {
+          "source_id": "OTT-COLL-2018",
+          "sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56"
+        },
+        {
+          "source_id": "OTT-COLL-2019",
+          "sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c"
+        },
+        {
+          "source_id": "OTT-COLL-2020",
+          "sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4"
+        },
+        {
+          "source_id": "OTT-INTERSECTIONS",
+          "sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25"
+        },
+        {
+          "source_id": "OTT-TRAFFIC-2015",
+          "sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8"
+        },
+        {
+          "source_id": "OTT-TRAFFIC-2016",
+          "sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8"
+        },
+        {
+          "source_id": "ECCC-WEATHER-2016",
+          "sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e"
+        },
+        {
+          "source_id": "ECCC-WEATHER-2017",
+          "sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97"
+        },
+        {
+          "source_id": "ECCC-WEATHER-2018",
+          "sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55"
+        },
+        {
+          "source_id": "ECCC-WEATHER-2019",
+          "sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608"
+        },
+        {
+          "source_id": "ECCC-WEATHER-2020",
+          "sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e"
+        }
+      ],
+      "cohort_size": 666,
+      "datasets": [
+        {
+          "filename": "ottawa_historical_cohort.csv",
+          "reference_path": "data/processed/ottawa/ottawa_historical_cohort.csv",
+          "rows": 666,
+          "columns": 1,
+          "sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+          "expected_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+          "byte_identity": true
+        },
+        {
+          "filename": "ottawa_development_2017_2018.csv",
+          "reference_path": "data/processed/ottawa/ottawa_development_2017_2018.csv",
+          "rows": 485514,
+          "columns": 23,
+          "sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+          "expected_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+          "byte_identity": true
+        },
+        {
+          "filename": "ottawa_development_2017_2018_extended.csv",
+          "reference_path": "data/processed/ottawa/ottawa_development_2017_2018_extended.csv",
+          "rows": 485514,
+          "columns": 31,
+          "sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+          "expected_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+          "byte_identity": true
+        },
+        {
+          "filename": "ottawa_test_2019.csv",
+          "reference_path": "data/processed/ottawa/ottawa_test_2019.csv",
+          "rows": 242424,
+          "columns": 24,
+          "sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+          "expected_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+          "byte_identity": true
+        },
+        {
+          "filename": "ottawa_stress_2020.csv",
+          "reference_path": "data/processed/ottawa/ottawa_stress_2020.csv",
+          "rows": 243090,
+          "columns": 24,
+          "sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+          "expected_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+          "byte_identity": true
+        }
+      ],
+      "reused": false,
+      "status": "GENERATED_UNVERIFIED",
+      "note": "Construction succeeded; compare semantics and predictions before claiming equivalence"
+    },
+    "verification": {
+      "verified_at": "2026-12-07T20:32:44.259590+00:00",
+      "status": "VERIFIED_EQUIVALENT",
+      "raw_to_processed_rebuild": true,
+      "datasets": [
+        {
+          "dataset": "ottawa_historical_cohort.csv",
+          "expected_rows": 666,
+          "actual_rows": 666,
+          "schema_status": "MATCH",
+          "actual_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+          "expected_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+          "byte_identity": true,
+          "comparison_method": "REGISTERED_BYTE_IDENTITY_REFERENCE_FILE_ABSENT",
+          "semantic_comparison": {
+            "rows": 666,
+            "columns": 1,
+            "structure_equal": true,
+            "semantic_identity_implied_by_registered_byte_identity": true
+          }
+        },
+        {
+          "dataset": "ottawa_development_2017_2018.csv",
+          "expected_rows": 485514,
+          "actual_rows": 485514,
+          "schema_status": "MATCH",
+          "actual_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+          "expected_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+          "byte_identity": true,
+          "comparison_method": "REGISTERED_BYTE_IDENTITY_REFERENCE_FILE_ABSENT",
+          "semantic_comparison": {
+            "rows": 485514,
+            "columns": 23,
+            "structure_equal": true,
+            "semantic_identity_implied_by_registered_byte_identity": true
+          }
+        },
+        {
+          "dataset": "ottawa_development_2017_2018_extended.csv",
+          "expected_rows": 485514,
+          "actual_rows": 485514,
+          "schema_status": "MATCH",
+          "actual_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+          "expected_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+          "byte_identity": true,
+          "comparison_method": "REGISTERED_BYTE_IDENTITY_REFERENCE_FILE_ABSENT",
+          "semantic_comparison": {
+            "rows": 485514,
+            "columns": 31,
+            "structure_equal": true,
+            "semantic_identity_implied_by_registered_byte_identity": true
+          }
+        },
+        {
+          "dataset": "ottawa_test_2019.csv",
+          "expected_rows": 242424,
+          "actual_rows": 242424,
+          "schema_status": "MATCH",
+          "actual_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+          "expected_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+          "byte_identity": true,
+          "comparison_method": "REGISTERED_BYTE_IDENTITY_REFERENCE_FILE_ABSENT",
+          "semantic_comparison": {
+            "rows": 242424,
+            "columns": 24,
+            "structure_equal": true,
+            "semantic_identity_implied_by_registered_byte_identity": true
+          }
+        },
+        {
+          "dataset": "ottawa_stress_2020.csv",
+          "expected_rows": 243090,
+          "actual_rows": 243090,
+          "schema_status": "MATCH",
+          "actual_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+          "expected_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+          "byte_identity": true,
+          "comparison_method": "REGISTERED_BYTE_IDENTITY_REFERENCE_FILE_ABSENT",
+          "semantic_comparison": {
+            "rows": 243090,
+            "columns": 24,
+            "structure_equal": true,
+            "semantic_identity_implied_by_registered_byte_identity": true
+          }
+        }
+      ],
+      "training_rows": 242424,
+      "training_positives": 2470,
+      "development_rows": 242424,
+      "boundary_gap_rows": 666,
+      "prediction_verification": [
+        {
+          "year": 2018,
+          "observations": 242424,
+          "reference_rows_compared": 0,
+          "reference_prediction_status": "MISSING_REFERENCE_PREDICTIONS",
+          "real_inference_performed": true,
+          "tracked_scorecard_metrics_equal": true,
+          "top_k_counts_valid": [
+            1820,
+            3640,
+            7280,
+            18200,
+            36400
+          ],
+          "daily_reference_ranking_comparison": "NOT_AVAILABLE"
+        },
+        {
+          "year": 2019,
+          "observations": 242424,
+          "reference_rows_compared": 0,
+          "reference_prediction_status": "MISSING_REFERENCE_PREDICTIONS",
+          "real_inference_performed": true,
+          "tracked_scorecard_metrics_equal": true,
+          "top_k_counts_valid": [
+            1820,
+            3640,
+            7280,
+            18200,
+            36400
+          ],
+          "daily_reference_ranking_comparison": "NOT_AVAILABLE"
+        },
+        {
+          "year": 2020,
+          "observations": 243090,
+          "reference_rows_compared": 0,
+          "reference_prediction_status": "MISSING_REFERENCE_PREDICTIONS",
+          "real_inference_performed": true,
+          "tracked_scorecard_metrics_equal": true,
+          "top_k_counts_valid": [
+            1825,
+            3650,
+            7300,
+            18250,
+            36500
+          ],
+          "daily_reference_ranking_comparison": "NOT_AVAILABLE"
+        }
+      ],
+      "reference_observations_compared": 0,
+      "observations_inferred": 727938,
+      "reference_input_hashes": {
+        "reports/ottawa/calibrated_predictions_2018.csv": null,
+        "reports/ottawa/final_test_predictions_2019.csv": null,
+        "reports/ottawa/stress_test_predictions_2020.csv": null
+      },
+      "official_model_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "verification_recipe_sha256": "2088c8cf7836f3bbd2bc3a57f20c44cdaf280c03b55bbd4e5bdd70f4f9e341c2"
+    },
+    "geography": {
+      "status": "READY",
+      "path": ".runtime/geography/ottawa/intersections.geojson",
+      "actual_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+      "crs": "EPSG:4326",
+      "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "feature_count": 666,
+      "missing_ids": [],
+      "unexpected_ids": [],
+      "duplicate_ids": 0,
+      "bounds": [
+        -76.26820622335269,
+        45.0373280225936,
+        -75.30977109452036,
+        45.52470204008876
+      ],
+      "reused": false,
+      "network_requested": true
+    },
+    "missing_data_check": {
+      "method": "Actual git clone from local main; overlay APP-03 source/config/script only; separate empty checkout for missing-data/UTF-8 check",
+      "head": "79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6",
+      "raw_csv_count": 0,
+      "processed_csv_count": 0,
+      "check_exit_code": 2,
+      "aggregate_analytics_status": "READY",
+      "copied_local_datasets": false
+    },
+    "prior_one_shot_head_archive_also_passed": true,
+    "interrupted_run": "One additional clone transfer stalled; interrupted after eight completed collision downloads, strengthened transfer deadline, resumed without overwriting existing files",
+    "scope_limit": "Existing Windows interpreter reused; no fresh dependency install, API/frontend/server launch or other-platform certification; ignored per-row reference predictions absent",
+    "repeated_all": {
+      "exit_status": "COMPLETED",
+      "raw_sources_reused_without_http": 16,
+      "build_reused": true,
+      "geography_reused": true,
+      "inference_proof_reused": true
+    }
+  },
+  "geography": {
+    "source_url": "https://maps.ottawa.ca/arcgis/rest/services/Intersections/MapServer/0",
+    "source_geometry_crs": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    },
+    "output_crs": "EPSG:4326",
+    "actual_acquisition_started_at": "2026-12-07T19:52:28.858298+00:00",
+    "actual_acquisition_completed_at": "2026-12-07T19:52:39.602638+00:00",
+    "geojson_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+    "independent_clone_geojson_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+    "matching": {
+      "feature_count": 666,
+      "missing_ids": [],
+      "unexpected_ids": [],
+      "duplicate_ids": 0,
+      "bounds": [
+        -76.26820622335269,
+        45.0373280225936,
+        -75.30977109452036,
+        45.52470204008876
+      ]
+    },
+    "saved_attribute_crs": "UNVERIFIED; not used",
+    "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+    "redistribution_status": "REVIEW_REQUIRED",
+    "limitations": [
+      "Contemporary geometry; identifier equality does not prove historical road-network continuity.",
+      "The CRS of saved X_COORDINATE/Y_COORDINATE attributes remains unverified; those attributes were not transformed or used.",
+      "Geometry is visualization metadata, never an ML feature.",
+      "Layer-specific redistribution clearance is not inferred from an empty copyright field; keep this artifact outside Git."
+    ]
+  },
+  "idempotence": {
+    "raw_sources_reused_without_http": 16,
+    "generated_datasets_reused": 5,
+    "verification_cache_reused": true,
+    "geography_reused_without_http": true,
+    "generated_mtimes_preserved_in_integration_test": true
+  },
+  "tests": {
+    "runs": [
+      {
+        "command": "python -m pytest -q -s --junitxml=.runtime/verification/app03_pytest.xml",
+        "tests": 132,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 232.023
+      },
+      {
+        "command": "python -m pytest -q tests/test_ottawa_bootstrap.py --junitxml=.runtime/verification/app03_unit_final.xml",
+        "tests": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 37.69
+      }
+    ],
+    "unique_cases_verified": 134,
+    "required_skips": 0,
+    "network_test_policy": "Mocked failures in default tests; genuine external acquisition verified separately in clean checkout"
+  },
+  "git_review": {
+    "no_source_or_generated_datasets_to_stage": true,
+    "no_geojson_to_stage": true,
+    "no_secrets_detected": true,
+    "large_new_files": false,
+    "git_diff_check": "PASS",
+    "stages": 11,
+    "acceptance_criteria": 24
+  },
+  "remaining_limits": [
+    "Layer-specific geographic redistribution review and existing publication/source-code licence issues",
+    "Contemporary geometry does not establish historical continuity",
+    "Provider availability/terms may change; public basemap needs network and has no SLA",
+    "No backend/frontend/map rendering/full application launch or macOS/Apple Silicon validation"
+  ],
+  "next_stage": "APP-04 may start separately; not started by APP-03"
+}

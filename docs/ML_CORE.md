@@ -2,7 +2,9 @@
 
 Implemented in APP-02 under `src/road_risk/ottawa/`. The package extends the
 existing `road_risk` distribution and preserves Toronto V1. It uses no FastAPI,
-Pydantic, frontend, network service or persistence layer. Imports do not load
+Pydantic or frontend in its computations. APP-03 adds separate explicit network/
+preparation adapters described in [DATA_BOOTSTRAP.md](DATA_BOOTSTRAP.md); they
+do not change the ML mathematics. Imports do not load
 project data/artifacts or fit models. See [architecture](ARCHITECTURE.md),
 [status](IMPLEMENTATION_STATUS.md) and [verification evidence](audit/app02_verification.json).
 
@@ -279,8 +281,17 @@ This is actual equivalence on the observed environment, not a claim that the
 entire historical lock was freshly installed. macOS/Apple Silicon/Linux and fresh
 package/lock installation remain unverified.
 
-No notebooks, data snapshots, frozen settings, reference predictions or official
-reports were changed. No dataset was downloaded. A clean clone still lacks local
-datasets and detailed predictions. CRS/WGS84 geometry, source rights/history
-publication issues and a source-code licence decision remain open. No backend,
-frontend, map, bootstrap or persistent experiment manager was implemented.
+APP-02 preserved notebooks, data snapshots, frozen settings, reference predictions
+and official reports. APP-03 preserves those same files while implementing the
+separate data bootstrap and official WGS84 geometry. A fresh checkout contains no
+datasets or detailed prediction references; bootstrap now reacquires all 16 raw
+inputs and generates all five exact-hash prepared datasets. Publication review and
+a source-code licence decision remain open. No backend, frontend, map UI or
+persistent experiment manager exists.
+
+APP-03 extends `load_cohort(context, *, directory=None)` and
+`load_dataset(context, name, *, directory=None)` with an optional trusted directory
+for generated copies. The original manifest filenames/hashes and all validation
+remain mandatory. `data_readiness.load_prepared` supplies canonical/generated
+resolution without masking a damaged existing reference. There are no changes to
+calibration, feature order, preprocessing, training, ranking or inference formulas.

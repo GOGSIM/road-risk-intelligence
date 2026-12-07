@@ -6,17 +6,18 @@ Last verification date: 2026-12-07.
 | --- | --- |
 | Application version | V1.0 target; no executable application released. Existing Python package metadata is 0.1.0. |
 | Official model version | `ottawa_v2_lr_01` |
-| Current stage | APP-02 — VERIFIED; stopped before APP-03 |
-| Current stage baseline | `main`, `e163c39e26384f7225c8ba74b367914ffe70e8d6`; clean tracked/staged/untracked state before APP-02. APP-01 original baseline is recorded in its audit. |
-| Current repository state | APP-01 is committed as `e163c39e26384f7225c8ba74b367914ffe70e8d6`. APP-02 source/tests/docs are verified; no API/frontend/bootstrap. The subsequent chat-wide user instruction authorizes commit and push after completed work, superseding the task's automatic-commit restriction. |
-| Current stage commit identity | APP-02 is delivered by the commit containing this record; resolve it with `git log -1 --format=%H -- src/road_risk/ottawa`. APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
+| Current stage | APP-03 — VERIFIED; stopped before APP-04 |
+| Current stage baseline | `main`, `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; clean tracked/staged/untracked state before APP-03. Earlier baselines remain in their audits. |
+| Current repository state | APP-01 and APP-02 are committed/pushed. APP-03 acquisition, reconstruction, readiness and WGS84 geometry are verified; no API/frontend. The subsequent chat-wide user instruction authorizes commit and push after completed work, superseding the task's automatic-commit restriction. |
+| Current stage commit identity | APP-03 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- scripts/prepare_data.py`. APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
 
 Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [repository audit](REPOSITORY_AUDIT.md), [architecture](ARCHITECTURE.md),
 [verification evidence](audit/app01_verification.json),
 [fingerprints](audit/app01_fingerprints.csv),
 [data availability](audit/app01_data_availability.csv), [ML Core](ML_CORE.md),
-[APP-02 evidence](audit/app02_verification.json).
+[APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
+[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json).
 
 ## Stage register
 
@@ -27,8 +28,8 @@ work. The issue column records concrete constraints for that work.
 | Stage ID | Stage | Status | Dependencies | Verification evidence | Remaining issues | Git commit |
 | --- | --- | --- | --- | --- | --- | --- |
 | APP-01 | Repository Audit & Application Foundation | VERIFIED | Completed Ottawa V2 research | Historical APP-01 audit/evidence; 62 hash checks and daily smoke | Release/geometry/platform limits recorded | `e163c39e26384f7225c8ba74b367914ffe70e8d6` |
-| APP-02 | Reusable ML Core | VERIFIED | APP-01 | 62 passing Pytest cases; 727,938 loaded-artifact and 727,938 retrained rows; exact ranking/TOP-K; all 20 features on 971,028 rows; real temporal CV and four custom families | No APP-02 blocker. Local data required; raw orchestration/geometry and cross-platform work remain future stages | Enclosing core implementation commit; locator above |
-| APP-03 | Data Bootstrap & Geographic Data | NOT_STARTED | APP-01, APP-02 | Local 21 snapshot hashes match; registry/cohort join inspected | Permitted acquisition and reconstruction, source rights, historical snapshots, authoritative CRS/WGS84 geometry and basemap selection | — |
+| APP-02 | Reusable ML Core | VERIFIED | APP-01 | 62 passing Pytest cases; 727,938 loaded-artifact and 727,938 retrained rows; exact ranking/TOP-K; all 20 features on 971,028 rows; real temporal CV and four custom families | No APP-02 blocker; APP-03 now supplies data preparation/geometry. Cross-platform application checks remain future work | `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6` |
+| APP-03 | Data Bootstrap & Geographic Data | VERIFIED | APP-01, APP-02 | Clean checkout: 16 official raw acquisitions, five byte-identical reconstructions, 666 WGS84 points; 727,938 row-reference comparisons in original workspace; CLI/idempotence/error tests | No local technical blocker. Layer-specific redistribution, current geometry continuity, provider availability and platform/application checks remain limited | Enclosing data-bootstrap commit; locator above |
 | APP-04 | Backend & REST API | NOT_STARTED | APP-02, APP-03 | Architecture decisions only | Typed contracts, real endpoints, readiness, trusted loading, safe paths and backend tests | — |
 | APP-05 | Frontend Foundation & Design System | NOT_STARTED | APP-01, APP-04 API contracts | Both design references visually inspected | Compatible package versions/Node engine, React/Vite project, typed client, adapted design system | — |
 | APP-06 | Risk Explorer | NOT_STARTED | APP-03, APP-04, APP-05 | Requirements and layout sources identified | Real map, historical prediction state, ranking synchronization, baseline, details, outcomes and export | — |
@@ -50,9 +51,9 @@ remain partial or unverified.
 | --- | --- | --- | --- | --- | --- |
 | AC-01 | Research Integrity | APP-01, APP-02, APP-10 | PASSED | Original hashes/notebooks/reference reports preserved; loaded and retrained core match all 727,938 references; core has no research write API | Recheck integrity when subsequent application stages add runtime writes |
 | AC-02 | Prediction Equivalence | APP-02, APP-10 | PASSED | All 727,938 aligned reference rows compared, plus the same 727,938 rows from actual frozen retraining; original tolerances; exact daily order and all five K values | Reverify if ML implementation, environment or reference identity changes; cross-platform execution belongs to AC-21 |
-| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PARTIAL | Real feature equivalence; strict boundary gap and temporal folds; future-event, lag/calendar/traffic tests; core rejects holdout tuning | APP-03 source orchestration and APP-04/08 request/job integration must preserve these core guarantees |
-| AC-04 | Data Bootstrap | APP-03, APP-09, APP-10 | NOT_VERIFIED | Local/clone availability and fingerprint inventories exist; no bootstrap | Implement permitted acquisition, schema/hash checks and missing/changed snapshot handling without source edits |
-| AC-05 | Geographic Data | APP-03, APP-10 | BLOCKED | 666 unique IDs matched, finite coordinate pairs; saved attributes lack verified CRS; no WGS84 GeoJSON | Authoritative CRS or official WGS84 geometry, exact ID matching, valid geographic ranges and attribution |
+| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PARTIAL | Real feature equivalence; strict boundary gap and temporal folds; future-event, lag/calendar/traffic tests; core rejects holdout tuning | APP-03 raw reconstruction also matches all original values/splits; APP-04/08 request/job integration remains to verify |
+| AC-04 | Data Bootstrap | APP-03, APP-09, APP-10 | PASSED | Standalone CLI; external acquisition of all 16 raw snapshots in clean HEAD archive plus APP-03 changes; all five exact-hash reconstructions; retries/quarantine/missing-data/idempotence tests | Recheck future launcher integration, upstream availability and other platforms |
+| AC-05 | Geographic Data | APP-03, APP-10 | PASSED | Official geometry outSR=4326 explicitly returned; 666 exact IDs, zero missing/duplicates/unexpected; GeoJSON/ranges/names/provenance validation | Layer-specific redistribution remains under review; contemporary geometry is not proof of historical continuity; future UI integration |
 | AC-06 | Risk Explorer | APP-04, APP-06, APP-10 | NOT_VERIFIED | Approved layout inspected; page/API absent | Working historical date flow, 666 real scores without fit, map and backend agreement |
 | AC-07 | TOP-K | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Core independently verifies K=5/10/20/50/100 for every reference day; exact counts/coverage and separate selection | Backend/UI TOP-K behavior without inference and synchronized page state |
 | AC-08 | Ranking Synchronization | APP-04, APP-06, APP-10 | NOT_VERIFIED | Requested/applied state conventions documented | Real map/list/details synchronization, search ranks and stale-response handling |
@@ -66,17 +67,18 @@ remain partial or unverified.
 | AC-16 | Training Job Management | APP-08, APP-10 | NOT_VERIFIED | Planned subprocess/storage conventions | One active job, responsiveness, actual cancellation, errors, restart recovery and durable history |
 | AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | NOT_VERIFIED | Export requirements retained | Actual CSV content, leading zeros, applied date/method, exact K and explicit outcomes opt-in |
 | AC-18 | Visual Acceptance | APP-05 through APP-10 | NOT_VERIFIED | Both 1280×720 reference images inspected; no application screenshots | Working UI at 1280×720, 1440×900, 1920×1080; keyboard/status accessibility, overflow and real actions |
-| AC-19 | Error States | APP-04 through APP-10 | NOT_VERIFIED | Future failure boundaries documented | Missing data/model/basemap, invalid inputs, training failure and empty states through real API/UI |
-| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | HEAD file inventory proves datasets/references are absent after clone | Actual clean setup/build/launch/prediction/analytics/training; investigate original snapshot reacquisition and record any unavailable source as blocker |
+| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | CLI/readiness tests cover missing/hash/schema/source failures, partial/HTML transfers, unsafe archives and invalid geometry; independent analytics readiness | Actual API/UI model/basemap/training/empty states remain future work |
+| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Actual data-only clean checkout acquisition/build/geography/inference works; full application does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
 | AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Current Windows CPython 3.11.7 smoke and recorded ML environment only | Actual application training/load/inference on Windows and macOS/Apple Silicon with Python/Node versions recorded |
-| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | 58 fast unit cases plus four real-data integration cases pass, including equivalence/retraining, features and CV/custom fitting | API tests, Vitest/Playwright and full application integration/visual/platform testing |
+| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-02 regressions plus APP-03 acquisition/temporal/readiness/geometry unit cases and real reconstruction/inference/idempotence integrations pass; exact totals in APP-03 evidence | API tests, Vitest/Playwright and full application integration/visual/platform testing |
 | AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation documentation plus actual ML_CORE interfaces/examples, test commands, limitations and APP-02 evidence | Actual application README/Quick Start/screenshots, ethics/privacy, backlog and resume bullets |
 | AC-24 | Final Repository Integrity | APP-01, APP-11 | PARTIAL | APP-02 scope/secret/link checks; no datasets or official results changed; separate pinned test dependencies; Git state inspected | Final release dependency/publication review; historical source-data permissions and source-code licence decision remain open |
 
-Totals: 11 `PARTIAL`, 10 `NOT_VERIFIED`, 1 `BLOCKED`, 2 `PASSED`.
-AC-05's block is a geographic integration prerequisite, not a blocker to completing
-APP-01 or beginning local APP-02 work. AC-20 is unverified rather than declared
-impossible: original snapshot reacquisition has not yet been attempted.
+Totals: 12 `PARTIAL`, 8 `NOT_VERIFIED`, 0 `BLOCKED`, 4 `PASSED`.
+AC-04/05 certify the standalone APP-03 data/geography contracts. AC-20 remains
+unverified because data-only clean-checkout success does not certify a full
+application launch. Historical acquisition dates and redistribution review stay
+separate from observed local technical readiness.
 
 ## APP-01 completion record
 
@@ -121,7 +123,8 @@ Actual checks: `python -m pytest -q -m "not integration"`, full `python -m pytes
 -q -s --junitxml=.runtime/verification/app02_pytest.xml`, standalone core verifier,
 registered/before-after fingerprints, source imports, `pip check`, local links,
 stage/criterion registers, framework/write-boundary and secret/path scans.
-Detailed results/timing/environment are in [APP-02 evidence](audit/app02_verification.json).
+Detailed results/timing/environment are in [APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
+[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json).
 All required local datasets/references are present. No required check is skipped.
 
 The initial archived-day percentile check exposed the default CSV parser's 1-ULP
@@ -155,3 +158,44 @@ source-derived prediction reports. Dataset-rights and historical-content review
 remain open; this delivery introduces no new such records and rewrites no history.
 The verification JSON records the pre-delivery test snapshot; actual delivery
 commit/ref state is verified separately after commit/push.
+
+
+## APP-03 completion record
+
+APP-03 is **VERIFIED**. All 16 raw snapshots were actually reacquired from official
+endpoints in an isolated HEAD archive plus APP-03 changes, without copying local
+raw/processed datasets. All five datasets were reconstructed from those inputs
+with original hashes/schema/semantics: cohort 666; development and extended
+485,514 each (23/31 columns); test 242,424; stress 243,090 (24 columns each).
+The original-workspace reconstruction independently matches all 727,938 reference
+observations, daily rankings and TOP-K values. Clean-checkout real inference
+matches tracked metrics but correctly reports absent per-row reference files.
+
+Official point geometry was independently obtained in both workspaces with
+explicit returned WGS84; exactly 666 IDs match, without missing/unexpected or
+duplicate IDs. Static source names, hashes, actual UTC timestamps and attribution
+are recorded in ignored geographic metadata. Saved X/Y attribute CRS remains
+unverified and those attributes were not used. OpenFreeMap Positron is selected
+for the future frontend; no tile downloads, map UI or offline renderer exist.
+
+Implemented: explicit bounded acquisition, safe ZIP handling, atomic missing-file
+installation, quarantine without reference overwrite, exact raw-to-processed
+reconstruction, generated-copy loading, workflow readiness, WGS84 acquisition/
+validation and data-only CLI. Full regression and APP-03 checks are recorded in
+[audit/app03_verification.json](audit/app03_verification.json); no required test
+was skipped. Documentation covers actual commands, rights, repeatability and
+error handling. No new dependencies, backend/frontend or model changes occurred.
+The original 224-file engineering/research inventory has 223 identical files;
+only the deliberate `data.py` generated-directory adapter changed. All scientific
+inputs, notebooks, manifests, official artifacts/reports and original dependencies
+retain their recorded bytes. The separate four supplied foundation inputs remain
+unchanged as well.
+
+Local data/geography interfaces are ready for APP-04. Remaining limits are source
+service availability, layer-specific redistribution review, contemporary geometry
+versus historical continuity, missing ignored row references in a fresh checkout,
+full application/dependency/platform validation and existing publication/licence
+release issues. No technical APP-03 data recovery blocker remains. All source and
+generated datasets, detailed predictions, GeoJSON, caches and private evidence stay
+outside Git. The standing user instruction authorizes commit/push for this stage.
+Stop before APP-04 until separately assigned.

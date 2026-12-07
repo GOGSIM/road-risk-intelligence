@@ -3,7 +3,8 @@
 Decision date: 2026-12-07. Target: Application V1.0, local modular monolith.
 Official model: `ottawa_v2_lr_01`. This document specifies future implementation;
 APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
-Ottawa ML Core; there is still no executable web application.
+Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
+official WGS84 geometry; there is still no executable web application.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -15,7 +16,11 @@ extracts the reusable Ottawa computations from notebooks 17–31 without modifyi
 them. Public contracts and examples are in [ML_CORE.md](ML_CORE.md).
 `scripts/verify_ottawa_artifact.py` remains the independent read-only reference;
 `scripts/verify_ottawa_core.py` verifies the extracted core and frozen retraining.
-No backend, frontend, experiment manager or application configuration loader exists.
+`scripts/prepare_data.py` and the separate acquisition/preparation/readiness/
+geography modules implement APP-03. Application data/basemap settings live under
+`configs/application/`, with original manifests authoritative. See
+[Data Bootstrap](DATA_BOOTSTRAP.md) and [Geographic Data](GEOGRAPHIC_DATA.md).
+No backend, frontend, experiment manager or general application settings loader exists.
 
 ## Layers and dependency direction
 
@@ -31,7 +36,7 @@ flowchart LR
     Worker --> Runtime
 ```
 
-The ML Core, research storage and verification scripts exist. Frontend, backend,
+The ML Core, data bootstrap, geographic metadata, research storage and verification scripts exist. Frontend, backend,
 application runtime management and the worker are planned. The worker will be a
 local child process within one product;
 no queue service, database, container or public hosting is required.
@@ -73,6 +78,8 @@ experiments/user/         future ignored persistent experiments and reproduction
 
 APP-01 added only `docs/` and ignore rules. APP-02 extends the existing source
 package, adds Python tests and a core verifier, and uses `.runtime/verification/`.
+APP-03 adds `configs/application/`, `scripts/prepare_data.py`, preparation tests
+and isolated acquisition/generated/geography storage under `.runtime/`.
 Other proposed paths remain unscaffolded. Reusing `src` avoids a second ML package.
 The Ottawa namespace distinguishes its collision target and string identifiers
 from Toronto KSI logic without relocating historical code. Root `experiments/`
@@ -105,13 +112,22 @@ portable metadata; avoid user-home paths in committed reports.
 
 ## Data preparation and inference flows
 
-APP-03 preparation will inspect the source registry, rights and data manifest;
-acquire permitted official files into `.runtime/preparation/<run-id>/`; validate
-schema, identifiers and hashes; and construct datasets with the extracted core.
-Promote a missing snapshot to its designated reference path only after validation.
-An existing reference snapshot is never replaced automatically. A changed upstream
-snapshot remains separately identified; it cannot be called exact reproduction.
-Coordinates are metadata, excluded from the official feature vector.
+APP-03 inspects original source/schema/hash registries and minimal endpoint/rights
+overrides. Explicit acquisition stages files in `.runtime/acquisition/`; only
+complete original-hash/schema matches are atomically installed at missing raw
+paths. Existing raw snapshots are never replaced. Changes go to quarantine.
+All five raw-derived processed datasets are generated separately under
+`.runtime/preparation/generated/ottawa/`; original processed snapshots remain
+read-only. `load_prepared` selects original or exact-hash generated data, preserving
+core validation. Workflow readiness separates inference periods, aggregate reports,
+training/custom inputs, raw reproduction inputs and geography.
+
+Official geometry queries request `outSR=4326`, join exactly 666 IDs and write
+static GeoJSON plus source/CRS/hash/rights metadata under `.runtime/geography/`.
+Saved coordinate attributes are not transformed or assigned an inferred CRS.
+Coordinates remain visualization metadata outside the feature vector. The selected
+future basemap is OpenFreeMap Positron; offline fallback is a documented frontend
+contract, not an implemented map. No generated/source dataset is committed.
 
 Daily inference will follow this sequence:
 
@@ -219,13 +235,15 @@ actual independent tests before support is claimed.
 APP-02 demonstrates full 727,938-row equivalence for both the loaded artifact and
 the separately retrained frozen classifier, exact daily rankings, percentiles,
 metrics, reliability bins and contributions. Pure feature computations match
-971,028 local prepared rows. A clean clone still lacks those data. APP-03 must
-integrate source adapters/eligibility normalization and preparation orchestration,
-and settle coordinate
-attribute CRS or obtain official WGS84 geometry, join exactly 666 IDs, preserve
-attribution and review source-specific redistribution/acquisition conditions.
-Basemap provider and permitted usage remain open. No geometry conversion, GIS
-dependency or map is introduced in APP-01.
+971,028 local prepared rows. APP-03 additionally reacquired all 16 raw snapshots
+from official endpoints in an isolated clean checkout and rebuilt all five
+processed snapshots byte-identically. Full inference on generated data matches
+727,938 local reference rows; clean-checkout inference matches tracked aggregate
+metrics but lacks ignored row references. All 666 official WGS84 points match.
+Current geometry is not proof of historical network continuity. Saved attribute
+CRS, layer-specific redistribution and wider publication review remain open;
+local geometry preparation has no technical blocker. OpenFreeMap public service
+requires network and provides no SLA. No GIS dependency or map UI was added.
 
 Keep the existing historical notebook publication warning and missing source-code
 licence decision visible. They affect release, not local core extraction. The

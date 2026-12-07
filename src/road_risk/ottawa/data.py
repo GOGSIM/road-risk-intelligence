@@ -93,9 +93,10 @@ def _read_table(path) -> pd.DataFrame:
     return table
 
 
-def load_cohort(context: ResearchContext) -> tuple[str, ...]:
+def load_cohort(context: ResearchContext, *, directory=None) -> tuple[str, ...]:
     record = next(r for r in context.manifest["processed_data"] if r["dataset_role"] == "Fixed historical cohort")
-    path = context.path(record["local_path"])
+    from pathlib import Path
+    path = context.path(record["local_path"]) if directory is None else Path(directory) / Path(record["local_path"]).name
     verify_hash(path, record["sha256"])
     table = _read_table(path)
     require_columns(table, ["intersection_id"])
@@ -105,7 +106,7 @@ def load_cohort(context: ResearchContext) -> tuple[str, ...]:
     return tuple(table["intersection_id"])
 
 
-def load_dataset(context: ResearchContext, name: str) -> pd.DataFrame:
+def load_dataset(context: ResearchContext, name: str, *, directory=None) -> pd.DataFrame:
     """Load cohort/development/extended/test/stress by role alias or exact filename.
 
     Always checks the registered snapshot hash, schema, size and daily membership.
@@ -118,7 +119,8 @@ def load_dataset(context: ResearchContext, name: str) -> pd.DataFrame:
     if len(records) != 1 or records[0]["dataset_role"] == "Fixed historical cohort":
         raise ContractError(f"Unknown prepared dataset: {name}; use load_cohort for cohort IDs")
     record = records[0]
-    path = context.path(record["local_path"])
+    from pathlib import Path
+    path = context.path(record["local_path"]) if directory is None else Path(directory) / Path(record["local_path"]).name
     verify_hash(path, record["sha256"])
     table = _read_table(path)
     schema = pd.read_csv(context.root / "reports/ottawa/provenance/dataset_schema_registry.csv")
@@ -126,7 +128,7 @@ def load_dataset(context: ResearchContext, name: str) -> pd.DataFrame:
     if table.columns.tolist() != expected_columns or len(table) != record["rows"]:
         raise ContractError(f"Snapshot schema/row count mismatch: {path.name}")
     features = [f for f in context.features if f in expected_columns]
-    validate_dataset(table, features, cohort=load_cohort(context), require_target=True, complete_days=True)
+    validate_dataset(table, features, cohort=load_cohort(context, directory=directory), require_target=True, complete_days=True)
     if "positive_observations" in record and int(table["target"].sum()) != int(record["positive_observations"]):
         raise ContractError("Snapshot positive observation count mismatch")
     return table

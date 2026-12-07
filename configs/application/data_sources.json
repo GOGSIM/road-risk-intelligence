@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "review_date": "2026-12-07",
+  "sources": [
+    {
+      "source_id": "OTT-COLL-2013",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/5a483bb4d30346288ab87b4d1a601f67/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2013_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "5a483bb4d30346288ab87b4d1a601f67",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2014",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/de535453a18b4bd8817ba81845e062c2/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2014_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "de535453a18b4bd8817ba81845e062c2",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2015",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/ef1d33db23b64b6db74df200a055b4f5/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2015_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "ef1d33db23b64b6db74df200a055b4f5",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2016",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/cdf702dbb5814372b52a6a0490b8a1c6/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2016_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "cdf702dbb5814372b52a6a0490b8a1c6",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2017",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/510ecc3378d74cae95c7ca0ae14d880f/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2017_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "510ecc3378d74cae95c7ca0ae14d880f",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2018",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/a152535b638f45a086cc309f519ebcae/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2018_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "a152535b638f45a086cc309f519ebcae",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2019",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/9a91a607e0854bb68371980d29835574/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2019_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "9a91a607e0854bb68371980d29835574",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-COLL-2020",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/bf701649829642d28fa2e400a7136bdd/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/2020_Tabular_Transportation_Collision_Data/FeatureServer/0",
+      "arcgis_item_id": "bf701649829642d28fa2e400a7136bdd",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-INTERSECTIONS",
+      "method": "arcgis_attributes_csv",
+      "download_url": null,
+      "source_availability": "AVAILABLE",
+      "licence_status": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://maps.ottawa.ca/arcgis/rest/services/Intersections/MapServer/0"
+    },
+    {
+      "source_id": "OTT-TRAFFIC-2015",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/454ec24c86a843aca7bd07a7c30bc51c/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/Transportation_Intersection_Volumes_2015/FeatureServer/0",
+      "arcgis_item_id": "454ec24c86a843aca7bd07a7c30bc51c",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "OTT-TRAFFIC-2016",
+      "method": "direct_csv",
+      "download_url": "https://hub.arcgis.com/api/download/v1/items/8c3e0e3abaa74fc8a5330c762bca2f0d/csv?layers=0",
+      "source_availability": "AVAILABLE",
+      "licence_status": "MUNICIPAL_DATASET_LICENCE_LINK_CONFIRMED",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07",
+      "official_layer_url": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/Transportation_Intersection_Volumes_2016/FeatureServer/0",
+      "arcgis_item_id": "8c3e0e3abaa74fc8a5330c762bca2f0d",
+      "download_format": "CSV_OR_SINGLE_CSV_ZIP",
+      "download_api_documentation": "https://www.esri.com/arcgis-blog/products/arcgis-hub/sharing-collaboration/whats-new-for-quarter-three-for-arcgis-hub-2024"
+    },
+    {
+      "source_id": "ECCC-WEATHER-2016",
+      "method": "direct_csv",
+      "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2016&Month=1&Day=1&timeframe=2&submit=Download+Data",
+      "source_availability": "AVAILABLE",
+      "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "source_id": "ECCC-WEATHER-2017",
+      "method": "direct_csv",
+      "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2017&Month=1&Day=1&timeframe=2&submit=Download+Data",
+      "source_availability": "AVAILABLE",
+      "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "source_id": "ECCC-WEATHER-2018",
+      "method": "direct_csv",
+      "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2018&Month=1&Day=1&timeframe=2&submit=Download+Data",
+      "source_availability": "AVAILABLE",
+      "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "source_id": "ECCC-WEATHER-2019",
+      "method": "direct_csv",
+      "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2019&Month=1&Day=1&timeframe=2&submit=Download+Data",
+      "source_availability": "AVAILABLE",
+      "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "source_id": "ECCC-WEATHER-2020",
+      "method": "direct_csv",
+      "download_url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=49568&Year=2020&Month=1&Day=1&timeframe=2&submit=Download+Data",
+      "source_availability": "AVAILABLE",
+      "licence_status": "ECCC_CONDITIONAL_LOCAL_ACQUISITION",
+      "redistribution_status": "REVIEW_REQUIRED",
+      "checked_at": "2026-12-07"
+    }
+  ]
+}

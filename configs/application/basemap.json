@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "review_date": "2026-12-07",
+  "provider": "OpenFreeMap",
+  "style": "Positron",
+  "style_url": "https://tiles.openfreemap.org/styles/positron",
+  "provider_url": "https://openfreemap.org/",
+  "terms_url": "https://openfreemap.org/tos/",
+  "technical_documentation": "https://openfreemap.org/quick_start/",
+  "api_key_required": false,
+  "registration_required": false,
+  "mandatory_paid_plan": false,
+  "attribution": [
+    {"text": "OpenFreeMap", "url": "https://openfreemap.org/"},
+    {"text": "© OpenMapTiles", "url": "https://www.openmaptiles.org/"},
+    {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"}
+  ],
+  "external_requests": ["style JSON", "vector TileJSON and viewport tiles", "glyph fonts", "sprites", "style raster sources where applicable"],
+  "allowed_style_host": "tiles.openfreemap.org",
+  "sla_guaranteed": false,
+  "offline_basemap_implemented": false,
+  "tile_downloads_performed_by_bootstrap": false,
+  "future_frontend_contract": {
+    "neutral_background": "#F7F5F1",
+    "on_basemap_failure": "Keep local geographic points, daily ranking and Model Lab available; show basemap unavailable separately.",
+    "data_boundary": "Never send model predictions or research datasets to the basemap provider."
+  }
+}
