@@ -1,0 +1,196 @@
+{
+  "stage": "APP-01",
+  "status": "VERIFIED",
+  "verification_date": "2026-12-07",
+  "baseline_head": "6706e98a4327bf44bba3dbb6ba8d657ce44e552b",
+  "branch": "main",
+  "scope": "Documentation and ignore rules; no application implementation",
+  "registered_integrity_checks": 50,
+  "additional_provenance_hash_checks": 12,
+  "registered_hash_failures": [],
+  "overlapping_raw_processed_manifest_entries_checked": 21,
+  "protected_existing_files": 214,
+  "protected_file_changes": [],
+  "protected_notebooks": 31,
+  "protected_data_files": 41,
+  "protected_tracked_files_compared_to_head": 169,
+  "head_content_mismatches": [],
+  "existing_git_checkout_eol_only_differences": [
+    "src/road_risk/data/build_intersection_day.py",
+    "src/road_risk/data/events.py",
+    "data/README.md",
+    "reports/evaluation_w14/development_metrics.csv",
+    "reports/evaluation_w14/error_analysis.csv",
+    "reports/evaluation_w14/evaluation_summary.json",
+    "reports/evaluation_w14/final_test_metrics.csv",
+    "reports/evaluation_w14/generalization_comparison.csv",
+    "reports/evaluation_w14/model_comparison.csv",
+    "reports/evaluation_w14/model_selection.json",
+    "reports/evaluation_w14/outer_cv_summary.csv",
+    "reports/evaluation_w14/outer_fold_metrics.csv",
+    "reports/validation_w13/development_comparison.csv",
+    "reports/validation_w13/final_tuning_folds.csv",
+    "reports/validation_w13/group_assignments.csv",
+    "reports/validation_w13/group_results.csv",
+    "reports/validation_w13/historical_feature_changes.csv",
+    "reports/validation_w13/inner_folds.csv",
+    "reports/validation_w13/nested_results.csv",
+    "reports/validation_w13/outer_folds.csv",
+    "reports/validation_w13/split_summary.csv",
+    "reports/validation_w13/validation_comparison.csv",
+    "reports/validation_w13/validation_protocol.json",
+    "README.md",
+    "pyproject.toml"
+  ],
+  "original_requirement_design_files_preserved": {
+    "docs/APPLICATION_SPEC.md": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+    "docs/IMPLEMENTATION_ROADMAP.md": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+    "docs/design/risk_explorer.png": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+    "docs/design/model_lab.png": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21"
+  },
+  "data_availability": {
+    "important_files": 29,
+    "local": 29,
+    "git_tracked": 0,
+    "available_in_baseline_clone": 0,
+    "ignored": 29,
+    "registered_hash_matches": 24,
+    "no_preexisting_registered_hash": 5
+  },
+  "geographic_check": {
+    "registry_rows": 17852,
+    "cohort_unique_string_ids": 666,
+    "matched_one_to_one": 666,
+    "finite_coordinate_pairs": 666,
+    "location_descriptions_present": 666,
+    "road_names_present": 662,
+    "attribute_crs_verified": false,
+    "geojson_found": false
+  },
+  "model_contract": {
+    "model_version": "ottawa_v2_lr_01",
+    "input_features": 20,
+    "transformed_features": 37,
+    "cohort": 666,
+    "training_year": 2017,
+    "calibration_year": 2018,
+    "independent_year": 2019,
+    "stress_year": 2020,
+    "config_metadata_agreement": true
+  },
+  "actual_commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/verify_ottawa_artifact.py",
+      "exit_code": 0,
+      "result": {
+        "single_row_verified": true,
+        "daily_rows_verified": 666,
+        "top_20_ranking_verified": true,
+        "full_reference_rows_verified": 0,
+        "retrained": false
+      }
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pip check",
+      "exit_code": 0,
+      "result": "No broken requirements found."
+    },
+    {
+      "command": "node --version",
+      "exit_code": 0,
+      "result": "v26.13.0"
+    },
+    {
+      "command": "npm --version",
+      "exit_code": 0,
+      "result": "11.20.0"
+    }
+  ],
+  "environment": {
+    "python": "3.11.7",
+    "platform": "Windows",
+    "architecture": "AMD64",
+    "direct_dependency_versions_matched": 9,
+    "application_backend_and_pytest_installed": false,
+    "frontend_build_verified": false
+  },
+  "documents": {
+    "required_documents_present": true,
+    "local_markdown_links_checked": 29,
+    "broken_links": [],
+    "stage_ids": 11,
+    "criterion_ids_and_exact_names": 24,
+    "criterion_status_totals": {
+      "PARTIAL": 7,
+      "NOT_VERIFIED": 16,
+      "BLOCKED": 1
+    },
+    "design_images": {
+      "docs/design/risk_explorer.png": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          720
+        ],
+        "extension_mismatch": true
+      },
+      "docs/design/model_lab.png": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          720
+        ],
+        "extension_mismatch": true
+      }
+    }
+  },
+  "gitignore": {
+    "ignored_runtime_cases": 15,
+    "visible_research_example_cases": 6,
+    "all_passed": true
+  },
+  "new_text_scan": {
+    "files": 8,
+    "high_confidence_secret_matches": 0,
+    "user_home_path_matches": 0,
+    "patterns": [
+      "private_key",
+      "github_token",
+      "openai_token",
+      "aws_access_key",
+      "user_home_path"
+    ],
+    "limitation": "Pattern-based inspection of APP-01 text and evidence; no new whole-history clearance",
+    "additional_generated_json_and_staged_text_checked": true
+  },
+  "not_performed": [
+    "full 727938-row equivalence",
+    "notebook Run All",
+    "model retraining",
+    "calibration fitting",
+    "raw-to-report rebuild",
+    "downloads or historical snapshot reacquisition",
+    "live licence/source review",
+    "CRS conversion or geometry acquisition",
+    "clean installation",
+    "frontend/API/application tests",
+    "application performance/visual acceptance",
+    "macOS/Linux execution",
+    "push"
+  ],
+  "commit_note": "Local foundation commit explicitly requested; commit hash is reported after Git creates it. No self-referential hash is invented.",
+  "git_review": {
+    "expected_staged_files": 11,
+    "staged_scope_review_passed": true,
+    "index_contents_match_working_files_under_git_eol_rules": true,
+    "new_authored_files_whitespace_check": "PASS",
+    "unchanged_supplied_markdown_hard_break_warnings": 13,
+    "warnings_in": [
+      "docs/APPLICATION_SPEC.md",
+      "docs/IMPLEMENTATION_ROADMAP.md"
+    ],
+    "research_files_staged": false,
+    "datasets_staged": false,
+    "push_attempted": false
+  }
+}

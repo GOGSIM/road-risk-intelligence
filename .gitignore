@@ -92,3 +92,16 @@ Desktop.ini
 /reports/ottawa/error_analysis/missed_positive_observations.csv
 /reports/ottawa/final/model_inference_example.csv
 /reports/ottawa/final/model_daily_ranking_example.csv
+
+# Application runtime and user experiments; official research stays visible.
+/.runtime/
+/experiments/user/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+/frontend/coverage/
+/frontend/playwright-report/
+/frontend/test-results/
+/playwright-report/
+/test-results/
+.pytest_cache/
