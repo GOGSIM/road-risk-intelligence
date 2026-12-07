@@ -1,0 +1,7 @@
+year,selection_group,intersections,intersection_share,positive_observations,captured_positives,missed_positives,selected_observations
+2019,Never selected,639,0.9594594594594594,1811,0,1811,0
+2019,Sometimes selected,15,0.02252252252252252,331,175,156,2912
+2019,Always selected,12,0.018018018018018018,379,379,0,4368
+2020,Never selected,637,0.9564564564564565,1039,0,1039,0
+2020,Sometimes selected,18,0.02702702702702703,282,161,121,3285
+2020,Always selected,11,0.016516516516516516,239,239,0,4015

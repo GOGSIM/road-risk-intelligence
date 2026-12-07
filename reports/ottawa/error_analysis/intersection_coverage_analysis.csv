@@ -1,0 +1,3 @@
+year,total_intersections,ever_selected_intersections,never_selected_intersections,always_selected_intersections,never_selected_with_positives,positives_at_never_selected,positive_share_at_never_selected
+2019,666,27,639,12,380,1811,0.7183657278857596
+2020,666,29,637,11,348,1039,0.666025641025641
