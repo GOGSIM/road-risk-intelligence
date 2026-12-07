@@ -1,0 +1,2 @@
+model,average_precision,ap_lift,roc_auc,precision_at_20,recall_at_20
+DecisionTree_Temporal_Optimized,0.045117132950671206,4.646336379963261,0.8289410703243274,0.06126373626373627,0.1935338941007178
