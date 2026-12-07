@@ -1,0 +1,112 @@
+{
+    "model_version": "ottawa_v2_w15_candidate",
+    "status": "development_candidate",
+    "experiment_id": "OTT-W15-008",
+    "dataset_version": "ottawa_v2",
+    "model": {
+        "class": "HistGradientBoostingClassifier",
+        "parameters": {
+            "categorical_features": "from_dtype",
+            "class_weight": null,
+            "early_stopping": false,
+            "interaction_cst": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "loss": "log_loss",
+            "max_bins": 255,
+            "max_depth": null,
+            "max_features": 1.0,
+            "max_iter": 150,
+            "max_leaf_nodes": 7,
+            "min_samples_leaf": 50,
+            "monotonic_cst": null,
+            "n_iter_no_change": 10,
+            "random_state": 42,
+            "scoring": "loss",
+            "tol": 1e-07,
+            "validation_fraction": 0.1,
+            "verbose": 0,
+            "warm_start": false
+        }
+    },
+    "features": {
+        "columns": [
+            "historical_collision_count",
+            "collisions_7d",
+            "collisions_30d",
+            "collisions_90d",
+            "collisions_365d",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "aadt",
+            "truck_percentage",
+            "pedestrian_volume",
+            "bicycle_volume",
+            "traffic_measurement_age"
+        ],
+        "n_features": 13,
+        "groups": {
+            "numerical": [
+                "historical_collision_count",
+                "collisions_7d",
+                "collisions_30d",
+                "collisions_90d",
+                "collisions_365d",
+                "aadt",
+                "truck_percentage",
+                "pedestrian_volume",
+                "bicycle_volume",
+                "traffic_measurement_age"
+            ],
+            "categorical": [
+                "day_of_week",
+                "month"
+            ],
+            "binary": [
+                "is_weekend"
+            ]
+        }
+    },
+    "preprocessing": {
+        "numerical": {
+            "imputer": "median"
+        },
+        "categorical": {
+            "imputer": "most_frequent",
+            "encoder": "OneHotEncoder",
+            "handle_unknown": "ignore"
+        },
+        "binary": {
+            "imputer": "most_frequent"
+        },
+        "sparse_threshold": 0,
+        "remainder": "drop"
+    },
+    "target": {
+        "column": "target",
+        "definition": "Any matched reported intersection collision",
+        "prediction_horizon_days": 1,
+        "spatial_unit": "intersection",
+        "cohort_size": 666
+    },
+    "validation": {
+        "train_start": "2017-01-01",
+        "train_end": "2017-12-30",
+        "validation_start": "2018-01-01",
+        "validation_end": "2018-12-30",
+        "temporal_gap_days": 1,
+        "final_test_year": 2019,
+        "stress_test_year": 2020
+    },
+    "evaluation": {
+        "selection_metric": "average_precision",
+        "top_k": 20,
+        "average_precision": 0.051650354160799335,
+        "ap_lift": 5.319152700542743,
+        "roc_auc": 0.8344789048181536,
+        "precision_at_20": 0.06978021978021978,
+        "recall_at_20": 0.22417356153404672
+    },
+    "random_state": 42
+}
