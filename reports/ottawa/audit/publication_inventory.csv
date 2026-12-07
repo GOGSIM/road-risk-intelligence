@@ -1,0 +1,159 @@
+path,stage,category,git_decision,size_bytes,reason
+notebooks/19_ottawa_baseline_modelling.ipynb,1,safe_to_publish,include,27950,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/20_ottawa_ensemble_modelling.ipynb,1,safe_to_publish,include,53005,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/21_ottawa_model_optimization.ipynb,2,safe_to_publish,include,43268,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/22_ottawa_feature_engineering.ipynb,2,safe_to_publish,include,20767,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/23_ottawa_extended_model_evaluation.ipynb,3,safe_to_publish,include,71223,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/24_ottawa_probability_calibration.ipynb,3,safe_to_publish,include,17605,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/25_ottawa_independent_dataset_construction.ipynb,4,safe_to_publish,include,54306,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/26_ottawa_final_model_evaluation.ipynb,4,safe_to_publish,include,45668,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/27_ottawa_error_analysis.ipynb,5,safe_to_publish,include,72009,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/28_ottawa_final_experiment_table.ipynb,6,safe_to_publish,include,43955,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/29_ottawa_final_model_artifact.ipynb,6,safe_to_publish,include,38700,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/30_ottawa_reproducible_environment.ipynb,7,safe_to_publish,include,43713,"Research source code; embedded outputs cleared, originals kept locally."
+notebooks/31_ottawa_data_provenance.ipynb,7,safe_to_publish,include,81814,"Research source code; embedded outputs cleared, originals kept locally."
+configs/ottawa/data_manifest_v2.json,7,safe_to_publish,include,58153,Reproducibility metadata; no source rows.
+configs/ottawa/environment_v2.json,7,safe_to_publish,include,7515,Reproducibility metadata; no source rows.
+configs/ottawa/frozen_model_config_v2.json,3,safe_to_publish,include,4325,Reproducibility metadata; no source rows.
+configs/ottawa/selected_model_config.json,1,safe_to_publish,include,3381,Reproducibility metadata; no source rows.
+configs/ottawa/selected_model_config_v2.json,3,safe_to_publish,include,3046,Reproducibility metadata; no source rows.
+artifacts/ottawa/ottawa_v2_lr_01.joblib,6,safe_to_publish,include,3636,"Fitted linear model and preprocessing statistics; reviewed payload has no event records, intersection identifiers or coordinates."
+artifacts/ottawa/ottawa_v2_lr_01_metadata.json,6,safe_to_publish,include,9275,"Fitted linear model and preprocessing statistics; reviewed payload has no event records, intersection identifiers or coordinates."
+reports/ottawa/baseline_results.csv,1,safe_to_publish,include,839,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/calibrated_predictions_2018.csv,3,licence_privacy_review_required,exclude_local,22431393,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/calibration_metrics_2018.csv,3,safe_to_publish,include,522,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/calibration_predictions_2018.csv,3,licence_privacy_review_required,exclude_local,17474402,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/calibration_reliability_2018.csv,3,safe_to_publish,include,997,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/calibration_skill_2018.csv,3,safe_to_publish,include,212,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/candidate_model_comparison.csv,3,safe_to_publish,include,667,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/decision_tree_extended_cv.csv,3,safe_to_publish,include,1122,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/decision_tree_extended_validation.csv,3,safe_to_publish,include,200,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/decision_tree_tuning.csv,1,safe_to_publish,include,1521,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/ensemble_ablation_validation_v2.csv,3,safe_to_publish,include,439,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/ensemble_feature_ablation_v2.csv,3,safe_to_publish,include,3384,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/daily_ranking_invariance.csv,5,safe_to_publish,include,193,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/error_summary.csv,5,safe_to_publish,include,231,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/final_model_coefficients.csv,5,safe_to_publish,include,6381,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/final_model_feature_group_contributions.csv,5,safe_to_publish,include,973,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/historical_risk_error_analysis.csv,5,safe_to_publish,include,2606,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/intersection_coverage_analysis.csv,5,safe_to_publish,include,299,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/intersection_error_analysis.csv,5,licence_privacy_review_required,exclude_local,253091,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/error_analysis/intersection_selection_concentration.csv,5,safe_to_publish,include,503,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/missed_positive_observations.csv,5,licence_privacy_review_required,exclude_local,578280,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/error_analysis/missed_positive_rank_summary.csv,5,safe_to_publish,include,154,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/monthly_error_analysis.csv,5,safe_to_publish,include,4679,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/precipitation_error_analysis.csv,5,safe_to_publish,include,1402,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/recent_history_error_analysis.csv,5,safe_to_publish,include,2172,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/seasonal_error_analysis.csv,5,safe_to_publish,include,1793,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/snowfall_error_analysis.csv,5,safe_to_publish,include,1188,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/temperature_error_analysis.csv,5,safe_to_publish,include,2156,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/traffic_volume_error_analysis.csv,5,safe_to_publish,include,2224,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/truck_percentage_error_analysis.csv,5,safe_to_publish,include,2509,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/weather_completeness_analysis.csv,5,safe_to_publish,include,1008,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/error_analysis/weekday_error_analysis.csv,5,safe_to_publish,include,2949,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/experiment_log.csv,1,safe_to_publish,include,10454,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/extended_feature_summary.csv,2,safe_to_publish,include,617,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/extended_model_comparison.csv,1,safe_to_publish,include,1418,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/extended_optimization_results.csv,3,safe_to_publish,include,1767,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/extended_top_k_results.csv,3,safe_to_publish,include,4078,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/feature_ablation_results.csv,1,safe_to_publish,include,976,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/feature_group_contribution.csv,1,safe_to_publish,include,462,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/final_calibration_comparison.png,6,safe_to_publish,include,45934,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/final_development_model_comparison.png,6,safe_to_publish,include,80643,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/final_model_coefficients.png,5,safe_to_publish,include,128333,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/final_temporal_model_performance.png,6,safe_to_publish,include,121223,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/intersection_selection_concentration.png,5,safe_to_publish,include,50416,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/figures/missed_positive_rank_distribution.png,5,safe_to_publish,include,43162,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/environment_daily_inference_verification.csv,7,safe_to_publish,include,122,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/environment_dependency_audit.csv,7,safe_to_publish,include,5635,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/environment_direct_dependencies.csv,7,safe_to_publish,include,165,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/environment_installed_packages.csv,7,safe_to_publish,include,805,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/environment_verification.csv,7,safe_to_publish,include,853,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/experiment_archive.csv,6,safe_to_publish,include,104140,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/experiment_source_registry.csv,6,safe_to_publish,include,5424,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/final_development_model_comparison.csv,6,safe_to_publish,include,1612,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/final_experiment_table.csv,6,safe_to_publish,include,5406,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/final_independent_model_comparison.csv,6,safe_to_publish,include,2717,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/final_model_scorecard.csv,6,safe_to_publish,include,1759,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/model_artifact_verification.csv,6,safe_to_publish,include,872,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final/model_daily_ranking_example.csv,6,licence_privacy_review_required,exclude_local,80057,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/final/model_inference_example.csv,6,licence_privacy_review_required,exclude_local,186,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/final_model_family_comparison.csv,3,safe_to_publish,include,1168,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final_test_metrics_2019.csv,4,safe_to_publish,include,858,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final_test_predictions_2019.csv,4,licence_privacy_review_required,exclude_local,27984919,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/final_test_reliability_2019.csv,4,safe_to_publish,include,1038,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final_test_top_20_2019.csv,4,safe_to_publish,include,742,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/final_test_top_k_2019.csv,4,safe_to_publish,include,3073,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/gradient_boosting_extended_cv.csv,2,safe_to_publish,include,3336,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/gradient_boosting_optimization_results.csv,2,safe_to_publish,include,316,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/gradient_boosting_tuning.csv,1,safe_to_publish,include,384,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/history_consistency.csv,2,safe_to_publish,include,199,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/logistic_extended_cv.csv,3,safe_to_publish,include,1316,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/logistic_optimization_results.csv,3,safe_to_publish,include,317,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/model_comparison.csv,1,safe_to_publish,include,1189,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/optimization_results.csv,2,safe_to_publish,include,1649,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/provenance/data_limitations.csv,7,safe_to_publish,include,1851,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/data_lineage.csv,7,safe_to_publish,include,2676,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/data_source_registry.csv,7,safe_to_publish,include,11535,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/DATA_SOURCES_AND_ATTRIBUTION.md,7,safe_to_publish,include,6312,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/dataset_schema_registry.csv,7,safe_to_publish,include,43520,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/file_size_audit.csv,7,safe_to_publish,include,9941,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/final_feature_registry.csv,7,safe_to_publish,include,3898,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/integrity_verification.csv,7,safe_to_publish,include,11262,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/map_data_readiness.csv,7,safe_to_publish,include,299,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/processed_data_manifest.csv,7,safe_to_publish,include,1351,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/publication_review.csv,7,safe_to_publish,include,1299,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/raw_data_manifest.csv,7,safe_to_publish,include,3815,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/provenance/temporal_data_protocol.csv,7,safe_to_publish,include,820,"Source registry, fingerprints, schemas and publication caveats; contains no raw source rows."
+reports/ottawa/random_forest_extended_cv.csv,2,safe_to_publish,include,2783,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/random_forest_final_ablation_comparison.csv,3,safe_to_publish,include,502,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/random_forest_optimization_results.csv,2,safe_to_publish,include,301,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/random_forest_tuning.csv,1,safe_to_publish,include,286,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/stress_test_metrics_2020.csv,4,safe_to_publish,include,854,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/stress_test_predictions_2020.csv,4,licence_privacy_review_required,exclude_local,28043237,"Individual predictions, source-derived intersection histories or row-level inference examples; retain locally pending review."
+reports/ottawa/stress_test_reliability_2020.csv,4,safe_to_publish,include,1039,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/stress_test_top_20_2020.csv,4,safe_to_publish,include,733,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/stress_test_top_k_2020.csv,4,safe_to_publish,include,3030,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/temporal_calibration_bias.csv,4,safe_to_publish,include,416,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/temporal_generalization.csv,4,safe_to_publish,include,637,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+reports/ottawa/temporal_top_k_results.csv,4,safe_to_publish,include,6147,"Aggregate metrics, diagnostics or model interpretation; no individual intersection-day rows."
+data/interim/ksi_events.csv,7,local_generated,exclude_local,1792246,Redistribution pending dataset-specific licence and privacy review.
+data/processed/intersection_day_2018.csv,7,local_generated,exclude_local,27592343,Redistribution pending dataset-specific licence and privacy review.
+data/processed/intersection_day_2018_09.csv,7,local_generated,exclude_local,27592343,Redistribution pending dataset-specific licence and privacy review.
+data/processed/intersection_day_2018_features.csv,7,local_generated,exclude_local,58140891,Redistribution pending dataset-specific licence and privacy review.
+data/processed/intersection_day_2018_w5_features.csv,7,local_generated,exclude_local,33622463,Redistribution pending dataset-specific licence and privacy review.
+data/processed/intersection_day_2019_features.csv,7,local_generated,exclude_local,57947967,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ksi_matched_events.csv,7,local_generated,exclude_local,52640,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ksi_matching_exclusions.csv,7,local_generated,exclude_local,42315,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ksi_matching_report.csv,7,local_generated,exclude_local,139,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ottawa/ottawa_development_2017_2018.csv,7,local_generated,exclude_local,47487357,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ottawa/ottawa_development_2017_2018_extended.csv,7,local_generated,exclude_local,82365193,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ottawa/ottawa_historical_cohort.csv,7,local_generated,exclude_local,6011,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ottawa/ottawa_stress_2020.csv,7,local_generated,exclude_local,32866660,Redistribution pending dataset-specific licence and privacy review.
+data/processed/ottawa/ottawa_test_2019.csv,7,local_generated,exclude_local,32745634,Redistribution pending dataset-specific licence and privacy review.
+data/raw/en_climate_daily_ON_6158731_2017_P1D.csv,7,official_download,exclude_local,64517,Redistribution pending dataset-specific licence and privacy review.
+data/raw/en_climate_daily_ON_6158731_2018_P1D.csv,7,official_download,exclude_local,64530,Redistribution pending dataset-specific licence and privacy review.
+data/raw/en_climate_daily_ON_6158731_2019_P1D.csv,7,official_download,exclude_local,64561,Redistribution pending dataset-specific licence and privacy review.
+data/raw/Motor Vehicle Collisions with KSI Data - 4326.csv,7,official_download,exclude_local,10950641,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2013.csv,7,official_download,exclude_local,4131994,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2014.csv,7,official_download,exclude_local,4044101,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2015.csv,7,official_download,exclude_local,4111364,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2016.csv,7,official_download,exclude_local,3828127,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2017.csv,7,official_download,exclude_local,3927695,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2018.csv,7,official_download,exclude_local,3961527,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2019.csv,7,official_download,exclude_local,4467560,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/collisions/collisions_2020.csv,7,official_download,exclude_local,2733316,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/intersections/intersections.csv,7,official_download,exclude_local,3410110,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/traffic/traffic_2015.csv,7,official_download,exclude_local,52615,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/traffic/traffic_2016.csv,7,official_download,exclude_local,47067,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/weather/weather_2016.csv,7,official_download,exclude_local,64495,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/weather/weather_2017.csv,7,official_download,exclude_local,64360,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/weather/weather_2018.csv,7,official_download,exclude_local,64303,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/weather/weather_2019.csv,7,official_download,exclude_local,64238,Redistribution pending dataset-specific licence and privacy review.
+data/raw/ottawa/weather/weather_2020.csv,7,official_download,exclude_local,64294,Redistribution pending dataset-specific licence and privacy review.
+data/raw/tmc_summary_data.csv,7,official_download,exclude_local,7537486,Redistribution pending dataset-specific licence and privacy review.
+data/raw/traffic-signals.csv,7,official_download,exclude_local,462601,Redistribution pending dataset-specific licence and privacy review.
+data/raw/Traffic_Collisions_Open_Data_8128730402587031536.csv,7,official_download,exclude_local,155985764,Redistribution pending dataset-specific licence and privacy review.
+requirements-ottawa-lock-win32-py311.txt,7,safe_to_publish,include,803,Pinned dependencies; no credentials or private paths.
+requirements-ottawa.txt,7,safe_to_publish,include,262,Pinned dependencies; no credentials or private paths.
+scripts/verify_ottawa_artifact.py,6,safe_to_publish,include,6839,Read-only model verification using existing frozen inference calculation.

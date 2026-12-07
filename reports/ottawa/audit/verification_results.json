@@ -1,0 +1,51 @@
+{
+  "audit_date": "2026-12-07",
+  "initial_head": "0ba38ce79303028232c2307c143ed2ba303b99cd",
+  "model_version": "ottawa_v2_lr_01",
+  "registered_fingerprint_checks": 50,
+  "registered_fingerprint_failures": 0,
+  "additional_provenance_report_hash_checks": 12,
+  "additional_provenance_report_hash_failures": 0,
+  "raw_processed_manifest_entries_checked": 21,
+  "artifact_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+  "frozen_configuration_sha256": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+  "current_inference": {
+    "single_row_verified": true,
+    "daily_rows_verified": 666,
+    "top_20_ranking_verified": true,
+    "reference_rows_verified": 727938,
+    "maximum_absolute_prediction_difference": 1.3322676295501878e-15
+  },
+  "csv_export_checks": {
+    "notebook_27_report_tables_in_local_copies": 20,
+    "notebook_31_report_tables_in_local_copies": 12,
+    "original_reports_overwritten": false
+  },
+  "notebooks_syntax_checked": 31,
+  "duplicate_notebooks_found": 0,
+  "new_notebook_outputs_cleared": 13,
+  "initial_historical_git_blobs_secret_scanned": 188,
+  "high_confidence_secret_matches": 0,
+  "direct_dependency_versions_matched": 9,
+  "pip_check": "No broken requirements found.",
+  "saved_historical_environment_evidence": {
+    "unique_reference_observations": 727938,
+    "prediction_row_comparisons": 1455876,
+    "isolated_environment_and_fixed_retraining_reported": true,
+    "rerun_during_finalization": false
+  },
+  "model_retrained_during_finalization": false,
+  "full_raw_to_report_executed": false,
+  "cross_platform_verified": false,
+  "publication_blocked_by_historical_source_rows": true,
+  "remote_head_check": "Permission denied (publickey)",
+  "push_attempted": false,
+  "commits_sent": 0,
+  "changed_files_reviewed": 120,
+  "largest_added_file_bytes": 128333,
+  "local_markdown_links_verified": 23,
+  "excluded_inventory_files_retained_and_untracked": 45,
+  "new_commit_high_confidence_secret_matches": 0,
+  "fingerprinted_index_blobs_match_working_bytes": true,
+  "original_research_artifacts_preserved": true
+}
