@@ -1,0 +1,4 @@
+# Application tests only; install after the unchanged Ottawa ML lock.
+pytest==9.2.0
+iniconfig==2.3.1
+pluggy==1.7.0

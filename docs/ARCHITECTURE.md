@@ -1,17 +1,20 @@
-# Application architecture — APP-01
+# Application architecture
 
 Decision date: 2026-12-07. Target: Application V1.0, local modular monolith.
 Official model: `ottawa_v2_lr_01`. This document specifies future implementation;
-APP-01 introduces documentation and ignore rules, with no executable application.
+APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
+Ottawa ML Core; there is still no executable web application.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
 ## Existing implementation
 
 `src/road_risk/` is the installed package location declared by `pyproject.toml`.
-Its two substantive modules prepare Toronto data. Ottawa logic remains in
-notebooks 17–31. `scripts/verify_ottawa_artifact.py` provides read-only Ottawa
-verification, including a daily smoke check. These paths remain in place.
+Its two original data modules prepare Toronto data. `src/road_risk/ottawa/` now
+extracts the reusable Ottawa computations from notebooks 17–31 without modifying
+them. Public contracts and examples are in [ML_CORE.md](ML_CORE.md).
+`scripts/verify_ottawa_artifact.py` remains the independent read-only reference;
+`scripts/verify_ottawa_core.py` verifies the extracted core and frozen retraining.
 No backend, frontend, experiment manager or application configuration loader exists.
 
 ## Layers and dependency direction
@@ -28,8 +31,9 @@ flowchart LR
     Worker --> Runtime
 ```
 
-All components in this diagram are planned except existing research storage and
-the verification script. The worker is a local child process within one product;
+The ML Core, research storage and verification scripts exist. Frontend, backend,
+application runtime management and the worker are planned. The worker will be a
+local child process within one product;
 no queue service, database, container or public hosting is required.
 
 | Layer | Responsibility | Boundary |
@@ -42,8 +46,8 @@ no queue service, database, container or public hosting is required.
 Core errors should be domain errors that the backend translates into structured
 API errors. The backend owns HTTP serialization and resource caching. Core
 functions must be usable from Python and verification commands without a server.
-APP-02 will settle function signatures after equivalence tests; no empty interfaces
-are introduced here.
+APP-02 supplies functional interfaces and explicit context/model/result dataclasses
+after reference equivalence checks. There are no empty framework abstractions.
 
 ## Repository layout
 
@@ -51,11 +55,11 @@ Keep the research layout and extend it only when each stage needs working code:
 
 ```text
 src/road_risk/             existing package; preserve Toronto modules
-  ottawa/                 proposed APP-02 namespace for Ottawa components
+  ottawa/                 implemented framework-independent Ottawa ML Core
 backend/                  proposed APP-04 FastAPI layer and job integration
 frontend/                 proposed APP-05 React/TypeScript/Vite project
-scripts/                  existing verifier; future bootstrap/launcher
-tests/                    future Python tests, with frontend tests near frontend code
+scripts/                  existing artifact/core verifiers; future bootstrap/launcher
+tests/                    implemented Python unit/research integration tests
 docs/                     requirements, design references, architecture and status
 notebooks/                existing research, read-only from the application
 data/{raw,interim,processed}/  existing snapshots; retain registered paths
@@ -63,12 +67,13 @@ configs/ottawa/            existing official model/environment/data contracts
 configs/application/      future committed application defaults only
 artifacts/ottawa/          existing trusted official model and metadata
 reports/                  existing official research reports
-.runtime/                 future ignored cache, logs, jobs and preparation staging
+.runtime/                 ignored verification outputs; future app cache/logs/jobs
 experiments/user/         future ignored persistent experiments and reproductions
 ```
 
-Only `docs/` and ignore rules are added in APP-01. The other proposed paths are
-not scaffolded. Reusing the existing `src` package avoids a second ML package.
+APP-01 added only `docs/` and ignore rules. APP-02 extends the existing source
+package, adds Python tests and a core verifier, and uses `.runtime/verification/`.
+Other proposed paths remain unscaffolded. Reusing `src` avoids a second ML package.
 The Ottawa namespace distinguishes its collision target and string identifiers
 from Toronto KSI logic without relocating historical code. Root `experiments/`
 is reserved; only its `user/` subtree is ignored, leaving future reviewed research
@@ -120,7 +125,7 @@ Daily inference will follow this sequence:
    frozen calibration parameters.
 5. Sort descending by score, ascending by string ID for ties. Historical baseline
    instead uses `collisions_365d`, labelled as a count. Define percentile semantics
-   once in APP-02; they are not yet present in the verifier.
+   once in the core: `1 - (rank - 1)/(N - 1)`, with 1.0 for N=1.
 6. Apply K to the stored complete ranking. Changing K does not rerun inference.
 7. Return one coherent applied result, including model/dataset identity and dates.
    Outcomes are joined only for explicitly requested historical diagnostics/export;
@@ -175,17 +180,21 @@ repair hashes, overwrite files, retrain a replacement or silently accept new sou
 data. User artifacts remain explicitly distinct and never replace the official
 model. Verify registered bytes before loading Joblib; external Joblib uploads are
 outside the planned trusted artifact flow. These are architectural obligations;
-runtime enforcement and isolation tests arrive in APP-02/04/08/10.
+core trust/contract checks and preservation tests exist in APP-02; application
+runtime enforcement and job isolation arrive in APP-04/08/10.
 
 ## Dependency and local launch strategy
 
 Keep the nine direct Ottawa pins and the Windows/Python 3.11 lock unchanged.
 `pyproject.toml` currently contains package metadata without runtime dependencies;
-it is insufficient to install the ML environment by itself. APP-02 should reuse
-the verified environment and existing source packaging. Add separately pinned
+it is insufficient to install the ML environment by itself. APP-02 reuses the
+source package and original direct pins, with a separate `requirements-dev.txt`
+for Pytest/iniconfig/pluggy. The active environment differs in 15 transitive/tool
+versions from the historical lock; actual equivalence is verified without
+upgrading those packages. Add separately pinned
 backend requirements/constraints in APP-04, tested in a separate environment
 against the frozen ML pins; avoid inventing a second conflicting ML declaration.
-Keep development testing dependencies separately recorded. A new compatibility
+Keep application testing dependencies separately recorded. A new compatibility
 conflict requires investigation before changing the research environment.
 
 APP-05 selects compatible React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide,
@@ -207,9 +216,12 @@ actual independent tests before support is claimed.
 
 ## Open decisions and gates
 
-APP-02 must demonstrate full 727,938-row equivalence, deterministic ranking,
-percentiles, metrics and contribution reconstruction. It can start with the local
-verified data; a clean clone alone lacks that data. APP-03 must settle coordinate
+APP-02 demonstrates full 727,938-row equivalence for both the loaded artifact and
+the separately retrained frozen classifier, exact daily rankings, percentiles,
+metrics, reliability bins and contributions. Pure feature computations match
+971,028 local prepared rows. A clean clone still lacks those data. APP-03 must
+integrate source adapters/eligibility normalization and preparation orchestration,
+and settle coordinate
 attribute CRS or obtain official WGS84 geometry, join exactly 666 IDs, preserve
 attribution and review source-specific redistribution/acquisition conditions.
 Basemap provider and permitted usage remain open. No geometry conversion, GIS

@@ -10,3 +10,12 @@ requires-python = ">=3.11,<3.14"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "integration: requires local registered Ottawa snapshots (skips explicitly if absent)",
+    "slow: full research equivalence, real feature reconstruction or model training",
+]
