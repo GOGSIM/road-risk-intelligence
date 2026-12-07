@@ -1,0 +1,7 @@
+# Preserve the exact bytes recorded by the Ottawa reproducibility manifests.
+# In particular, core.autocrlf must not rewrite fingerprinted CSV/JSON/TXT files.
+reports/ottawa/** -text
+configs/ottawa/** -text
+artifacts/ottawa/** -text
+requirements-ottawa.txt -text
+requirements-ottawa-lock-win32-py311.txt -text

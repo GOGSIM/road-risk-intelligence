@@ -76,3 +76,19 @@ data/processed/*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local research backups and audit working files (never publish embedded data).
+.local-research/
+.vscode/
+.idea/
+.venv-*/
+
+# Row-level predictions and source-derived intersection reports await publication review.
+/reports/ottawa/calibration_predictions_2018.csv
+/reports/ottawa/calibrated_predictions_2018.csv
+/reports/ottawa/final_test_predictions_2019.csv
+/reports/ottawa/stress_test_predictions_2020.csv
+/reports/ottawa/error_analysis/intersection_error_analysis.csv
+/reports/ottawa/error_analysis/missed_positive_observations.csv
+/reports/ottawa/final/model_inference_example.csv
+/reports/ottawa/final/model_daily_ranking_example.csv
