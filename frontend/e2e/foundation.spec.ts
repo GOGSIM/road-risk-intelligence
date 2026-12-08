@@ -5,17 +5,19 @@ import { Services, evidence, emptyCheckout } from "./services"
 
 test.describe.configure({ mode: "serial" })
 const services = new Services()
-const allowed = new Set(["/health", "/api/v1/status", "/api/v1/models"])
+const allowed = new Set(["/health", "/api/v1/status", "/api/v1/models", "/api/v1/dates", "/api/v1/intersections"])
 const results: Record<string, unknown> = {}
 let fresh: Browser | undefined
 
 function observe(page: Page) {
   const requests: { method: string; path: string }[] = []
   const errors: string[] = []; const consoleErrors: string[] = []
+  const httpFailures: { path: string; status: number }[] = []
+  page.on("response", response => { const url = new URL(response.url()); if (url.pathname.startsWith("/api/") && response.status() >= 400) httpFailures.push({ path: url.pathname, status: response.status() }) })
   page.on("request", request => { const url = new URL(request.url()); if (url.pathname === "/health" || url.pathname.startsWith("/api/")) requests.push({ method: request.method(), path: url.pathname }) })
   page.on("pageerror", error => errors.push(error.message))
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()) })
-  return { requests, errors, consoleErrors }
+  return { requests, errors, consoleErrors, httpFailures }
 }
 function foundationOnly(requests: { method: string; path: string }[]) {
   expect(requests.length).toBeGreaterThan(2)
@@ -59,7 +61,7 @@ test("real backend: both pages, shared controls and three desktop layouts", asyn
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const) {
     await page.setViewportSize({ width, height }); await page.goto("/")
     await expect(page.getByRole("button", { name: "View readiness: Ready to load" })).toBeVisible()
-    await expect(page.getByRole("button", { name: "Run prediction" })).toBeDisabled()
+    await expect(page.getByRole("button", { name: "Run prediction" })).toBeEnabled()
     layouts.push({ page: "risk", ...await layout(page) })
     await page.screenshot({ path: join(evidence, `risk-${width}x${height}.png`), fullPage: true })
     await page.getByRole("link", { name: "Model Lab", exact: true }).click()
@@ -91,7 +93,7 @@ test("real backend: both pages, shared controls and three desktop layouts", asyn
   await expect(drawer.getByText(/Canonical hash mismatches/)).toBeVisible()
   await page.screenshot({ path: join(evidence, "readiness-controls.png"), fullPage: true })
   await page.keyboard.press("Escape"); await expect(opener).toBeFocused()
-  foundationOnly(events.requests); expect(events.errors).toEqual([]); expect(events.consoleErrors).toEqual([])
+  foundationOnly(events.requests); expect(events.errors).toEqual([]); expect(events.consoleErrors).toEqual([]); expect(events.httpFailures).toEqual([])
   expect((await (await page.request.get("/api/v1/status")).json()).model_load_state).toBe("NOT_LOADED")
   results.primary = { ...events, layouts, model_load_state: "NOT_LOADED", keyboard: "passed", dialogs: "focus trapped and restored", screenshots: 7 }
 })
@@ -135,7 +137,9 @@ test("real tracked-only checkout: partial readiness and missing model remain ind
   await page.screenshot({ path: join(evidence, "partial-readiness.png"), fullPage: true })
   await page.getByRole("link", { name: "Model Lab", exact: true }).click()
   await expect(page.getByRole("table", { name: "Local workflow readiness" })).toContainText("Inputs ready")
-  foundationOnly(events.requests); expect(events.errors).toEqual([]); expect(events.consoleErrors).toEqual([])
+  foundationOnly(events.requests); expect(events.errors).toEqual([])
+  expect(events.httpFailures).toEqual([{ path: "/api/v1/intersections", status: 503 }])
+  expect(events.consoleErrors).toHaveLength(1); expect(events.consoleErrors[0]).toContain("503")
   await context.close()
   await services.stopBackend(); unlinkSync(join(checkout, "artifacts", "ottawa", "ottawa_v2_lr_01.joblib")); await services.startBackend(checkout)
   const missingContext = await browser.newContext({ viewport: { width: 1280, height: 720 } })
@@ -145,7 +149,9 @@ test("real tracked-only checkout: partial readiness and missing model remain ind
   const missing = await (await missingPage.request.get("/api/v1/status")).json()
   expect(missing.readiness.model_artifact.status).toBe("MISSING"); expect(missing.readiness.workflows.model_lab_analytics.status).toBe("READY")
   await missingPage.screenshot({ path: join(evidence, "missing-model.png"), fullPage: true })
-  foundationOnly(missingEvents.requests); expect(missingEvents.errors).toEqual([]); expect(missingEvents.consoleErrors).toEqual([])
+  foundationOnly(missingEvents.requests); expect(missingEvents.errors).toEqual([])
+  expect(missingEvents.httpFailures).toEqual([{ path: "/api/v1/intersections", status: 503 }])
+  expect(missingEvents.consoleErrors).toHaveLength(1); expect(missingEvents.consoleErrors[0]).toContain("503")
   results.tracked_only = { ...events, missingModelEvents: missingEvents, ignoredDataAbsent: true, aggregateAnalytics: "READY", inference: status.readiness.workflows.official_inference_2019.status, geography: status.readiness.geography.status, initialModelLoad: status.model_load_state, missingArtifact: missing.readiness.model_artifact.status }
   await missingContext.close()
 })

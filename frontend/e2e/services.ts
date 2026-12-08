@@ -5,9 +5,10 @@ import { resolve, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 export const root = resolve(fileURLToPath(new URL("../..", import.meta.url)))
-export const evidence = join(root, ".runtime", "verification", "app05")
+export const evidence = join(root, ".runtime", "verification", "app06")
 const python = join(root, ".venv-backend", "Scripts", "python.exe")
 mkdirSync(evidence, { recursive: true })
+let logInstance = 0
 
 async function free(port: number) {
   await new Promise<void>((done, reject) => {
@@ -27,13 +28,14 @@ async function waitReady(url: string, process: ChildProcess) {
 }
 
 export class Services {
+  private readonly logId = `${process.pid}-${++logInstance}`
   private backend: ChildProcess | undefined
   private vite: ChildProcess | undefined
   private sequence = 0
   async startBackend(repo = root) {
     if (this.backend) throw new Error("An owned backend is already running")
     await free(8000)
-    const log = createWriteStream(join(evidence, `backend-${++this.sequence}.log`))
+    const log = createWriteStream(join(evidence, `backend-${this.logId}-${++this.sequence}.log`))
     this.backend = spawn(python, ["-m", "backend"], { cwd: root, windowsHide: true,
       env: { ...process.env, ROAD_RISK_REPO_ROOT: repo, ROAD_RISK_HOST: "127.0.0.1", ROAD_RISK_PORT: "8000", ROAD_RISK_RUNTIME_DIR: join(repo, ".runtime"), ROAD_RISK_EXPERIMENTS_DIR: join(repo, "experiments", "user") }, stdio: ["ignore", "pipe", "pipe"] })
     this.backend.stdout?.pipe(log); this.backend.stderr?.pipe(log)
@@ -42,7 +44,7 @@ export class Services {
   }
   async startVite() {
     await free(5173)
-    const log = createWriteStream(join(evidence, "vite.log"))
+    const log = createWriteStream(join(evidence, `vite-${this.logId}.log`))
     this.vite = spawn("npm run dev", { shell: true, cwd: join(root, "frontend"), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] })
     this.vite.stdout?.pipe(log); this.vite.stderr?.pipe(log); this.vite.on("close", () => log.end())
     await waitReady("http://127.0.0.1:5173", this.vite)
@@ -65,5 +67,26 @@ export function emptyCheckout(): string {
   const archive = `${destination}.zip`
   execFileSync("git", ["archive", "--format=zip", "--output", archive, "HEAD"], { cwd: root, windowsHide: true })
   execFileSync(python, ["-c", "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", archive, destination], { windowsHide: true })
+  return destination
+}
+
+export function preparedCheckout(layout: "canonical" | "generated", withGeography = true): string {
+  const destination = emptyCheckout()
+  const script = String.raw`
+from pathlib import Path
+import sys,shutil
+from road_risk.ottawa.configuration import load_context,verify_hash
+c=load_context(Path(sys.argv[1])); destination=Path(sys.argv[2]).resolve()
+assert destination.is_relative_to(c.root/'.runtime/verification/app06')
+for record in c.manifest['processed_data']:
+    source=c.path(record['local_path']);verify_hash(source,record['sha256'])
+    target=destination/record['local_path'] if sys.argv[3]=='canonical' else destination/'.runtime/preparation/generated/ottawa'/source.name
+    target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+if sys.argv[4]=='yes':
+    for name in ['intersections.geojson','metadata.json']:
+        target=destination/'.runtime/geography/ottawa'/name
+        target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(c.root/'.runtime/geography/ottawa'/name,target)
+`
+  execFileSync(python, ["-c", script, root, destination, layout, withGeography ? "yes" : "no"], { cwd: root, windowsHide: true })
   return destination
 }

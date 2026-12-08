@@ -1,11 +1,14 @@
 export const NA = "N/A"
 const finite = (value: number | null | undefined): value is number => typeof value === "number" && Number.isFinite(value)
+const probabilityFormat = new Intl.NumberFormat("en-US", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const countFormat = new Intl.NumberFormat("en-US")
+const ordinalRules = new Intl.PluralRules("en", { type: "ordinal" })
 
 export function formatProbability(value: number | null | undefined): string {
-  return finite(value) && value >= 0 && value <= 1 ? new Intl.NumberFormat("en-US", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value) : NA
+  return finite(value) && value >= 0 && value <= 1 ? probabilityFormat.format(value) : NA
 }
 export function formatCount(value: number | null | undefined): string {
-  return finite(value) && Number.isInteger(value) && value >= 0 ? new Intl.NumberFormat("en-US").format(value) : NA
+  return finite(value) && Number.isInteger(value) && value >= 0 ? countFormat.format(value) : NA
 }
 export function formatAP(value: number | null | undefined): string {
   return finite(value) && value >= 0 && value <= 1 ? value.toFixed(4) : NA
@@ -14,7 +17,7 @@ export function formatPercentile(value: number | null | undefined): string {
   if (!finite(value) || value < 0 || value > 1) return NA
   const ordinal = Math.round(value * 100)
   const endings: Record<string, string> = { one: "st", two: "nd", few: "rd", other: "th" }
-  return `${ordinal}${endings[new Intl.PluralRules("en", { type: "ordinal" }).select(ordinal)] ?? "th"} percentile`
+  return `${ordinal}${endings[ordinalRules.select(ordinal)] ?? "th"} percentile`
 }
 export function validIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false

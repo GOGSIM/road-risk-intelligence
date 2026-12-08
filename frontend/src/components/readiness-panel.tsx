@@ -24,7 +24,7 @@ export function ConnectionNotice() {
   if (state.phase === "offline" || state.phase === "error") return <ErrorState title={state.phase === "offline" ? "Backend unavailable" : "Readiness unavailable"} message={state.error?.message ?? "The local service could not be checked."} action={<RetryButton />}><p className="state-help">{state.error?.nextAction}</p></ErrorState>
   const summary = summarize(state)
   if (!summary.ready) return <ErrorState title="Repository contracts unavailable" message={state.snapshot?.status.reasons?.[0]?.message ?? "Required local contracts could not be verified."} action={<RetryButton />} />
-  if (!summary.allReady) return <div className="partial-notice" role="status"><ShieldCheck aria-hidden size={18} /><div><strong>Partial readiness</strong><p>{summary.analyticsReady ? "Aggregate analytics inputs are available. " : "Analytics inputs need attention. "}{!summary.inferenceReady ? "Historical replay inputs are not prepared." : !summary.artifactReady ? "The official model artifact needs attention." : "Some local workflows need preparation."}</p></div></div>
+  if (!summary.allReady) return <div className="partial-notice" role="status"><ShieldCheck aria-hidden size={18} /><div><strong>Partial readiness</strong><p>{summary.analyticsReady ? "Aggregate analytics inputs are available. " : "Analytics inputs need attention. "}{!summary.artifactReady ? "The official model artifact needs attention. Historical baseline does not require the classifier." : !summary.inferenceReady ? "Historical replay inputs are not prepared." : "Some local workflows need preparation."}</p></div></div>
   return null
 }
 

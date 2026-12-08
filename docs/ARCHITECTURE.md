@@ -6,7 +6,8 @@ APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
 Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
 official WGS84 geometry. APP-04 implements the local backend and REST API;
 APP-05 implements the React frontend foundation and actual local readiness.
-The full prediction/analytics/training application is not yet implemented.
+APP-06 implements historical Risk Explorer with a real MapLibre map and Plotly
+history. Model Lab dashboards/training and the integrated launcher remain planned.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -27,7 +28,8 @@ dependencies, validated settings, bounded resource ownership, applied prediction
 and verified report services. [BACKEND_API.md](BACKEND_API.md) records real
 contracts/commands and [APP-04 evidence](audit/app04_verification.json) records
 actual checks. `frontend/` now implements the APP-05 shell, adapted shared
-components and typed boundary; no experiment manager exists. See
+components and typed boundary; APP-06 extends it with applied Risk Explorer.
+No experiment manager exists. See
 [FRONTEND_FOUNDATION.md](FRONTEND_FOUNDATION.md).
 
 ## Layers and dependency direction
@@ -45,9 +47,9 @@ flowchart LR
 ```
 
 The ML Core, data bootstrap, geographic metadata, local backend, research storage
-and verification scripts exist. The frontend foundation exists; its map,
-prediction workflows and analytical dashboards, durable job/runtime management
-and the worker remain planned. The worker will be a
+and verification scripts exist. The frontend foundation and Risk Explorer map,
+applied replay, ranking/details/outcomes/CSV workflows exist. Analytical
+dashboards, durable job/runtime management and the worker remain planned. The worker will be a
 local child process within one product;
 no queue service, database, container or public hosting is required.
 
@@ -72,7 +74,7 @@ Keep the research layout and extend it only when each stage needs working code:
 src/road_risk/             existing package; preserve Toronto modules
   ottawa/                 implemented framework-independent Ottawa ML Core
 backend/                  implemented APP-04 FastAPI layer; no job endpoints
-frontend/                 implemented APP-05 React/TypeScript/Vite foundation
+frontend/                 implemented APP-05 foundation and APP-06 Risk Explorer
 scripts/                  existing artifact/core verifiers; future bootstrap/launcher
 tests/                    implemented Python unit/research integration tests
 docs/                     requirements, design references, architecture and status
@@ -252,11 +254,14 @@ conflict requires investigation before changing the research environment.
 
 APP-05 pins Node 26.13.0/npm 11.20.0 and compatible React, strict TypeScript,
 Vite, Tailwind, shadcn/Radix, Lucide, Vitest and Playwright in the frontend lockfile.
-MapLibre and Plotly remain future-stage dependencies. The verified development
+APP-06 adds only MapLibre 6.21.0, Plotly basic 4.3.1 and Plotly type declarations;
+previous direct/transitive dependency versions are preserved. The verified development
 setup runs Vite on 127.0.0.1:5173 and the unchanged FastAPI backend on :8000;
 Vite proxies only the API and health paths. There is no general launcher yet.
 The generated client covers all 24 Pydantic OpenAPI paths; the mounted foundation
-requests only health/status/models. Cancellation, generation checks, bounded
+requests only health/status/models; active Risk Explorer additionally requests
+validated dates and geography, with inference/outcomes/export only after explicit
+actions. Cancellation, generation checks, bounded
 request timeouts and independent workflow/model/artifact states live in the
 frontend readiness provider. Lightweight health polling cannot cause inference.
 No ML computation or data/model file access is duplicated in React. See the
@@ -293,3 +298,40 @@ Keep the existing historical notebook publication warning and missing source-cod
 licence decision visible. They affect release, not local core extraction. The
 [audit](REPOSITORY_AUDIT.md) records factual discrepancies and stage-specific
 blockers; the [status tracker](IMPLEMENTATION_STATUS.md) owns acceptance decisions.
+
+## Implemented Risk Explorer boundary — APP-06
+
+`frontend/src/features/explorer/` contains typed contract admission, the shared
+request gate/keyed resource lifecycle, applied replay controller, toolbar,
+ranking, MapLibre adapter, details/history/Plotly adapter and server-CSV dialog.
+The APP-05 API client/generated schema, shared controls, navigation, readiness
+provider and approved tokens remain the foundation. The backend and ML Core did
+not require compatibility changes.
+
+Requested settings and applied snapshots are separate. One validated 666-row
+snapshot binds rank/score/selection, date/method and model/data/config identity;
+K views use the existing server contract and no prediction POST. Independent
+resource keys/generations and AbortController prevent stale responses even if
+abort is ignored. The map has additional upload/render ownership and Plotly
+serializes rendering/cleanup for rapidly switched cached windows. Readiness
+refresh/recovery revalidates session IDs; 404/409 require explicit reapplication.
+
+Risk Explorer stays mounted under the hash-navigation shell while hidden in
+Model Lab, preserving its actual MapLibre instance, camera, applied result,
+requested settings, K and selection. Local GeoJSON/score uploads change only for
+new scientific/geographic identity. K, selected ID and observed-positive overlays
+use feature state. Promoted string IDs preserve leading zeros through vector
+tiling. The MapLibre worker is bundled locally; the approved external basemap
+has an independent failure boundary and cannot receive research feature tables.
+
+Raw features, history and explanation use bounded, frozen, short-lived memory
+caches with API revalidation and explicit identity keys. Raw details omit the
+K-dependent ranking copy: the current applied ranking remains the sole source
+of priority. Current K is sent to details/outcomes/export. Raw feature loading
+precedes cold history; K cannot change its history key. Scores/ranks/calibration
+are never recomputed by React. Outcomes and CSV targets have separate opt-ins.
+No frontend state, experiment or user result is persisted to research storage.
+
+See [RISK_EXPLORER.md](RISK_EXPLORER.md) and
+[APP-06 evidence](audit/app06_verification.json) for actual routes, lifecycle,
+timings, browser scenarios and remaining application/platform/release limits.

@@ -1,0 +1,1083 @@
+{
+  "stage": "APP-06",
+  "status": "VERIFIED",
+  "verification_date": "2026-12-09",
+  "timezone": "Europe/Moscow",
+  "recorded_at_utc": "2026-12-08T21:12:12.716278+00:00",
+  "status_qualification": "Functional Risk Explorer verification passed. Universal <=200 ms TOP-K UI latency is not verified: two of six trace-free all-row samples exceed the goal. Performance acceptance remains PARTIAL.",
+  "scope": "Risk Explorer only; no APP-07 analytics, APP-08 jobs, launcher or ML/backend changes",
+  "baseline": {
+    "branch": "main",
+    "head": "79f23ad82071e68d5c73b5e715d1736472dedc2a",
+    "upstream": "origin/main",
+    "initial_working_tree": "clean",
+    "remote_matched_baseline": true,
+    "prerequisites": "APP-01 through APP-05 VERIFIED; existing foundation/client/readiness reused"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logical_cpus": 12,
+    "physical_memory_bytes": 16849293312,
+    "python": "3.11.7",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "browser": "Chromium / Chrome for Testing 159.0.8154.6, Playwright build 1255",
+    "dependency_versions": {
+      "class-variance-authority": "0.7.1",
+      "clsx": "2.1.1",
+      "lucide-react": "1.89.0",
+      "maplibre-gl": "6.21.0",
+      "plotly.js-basic-dist-min": "4.3.1",
+      "radix-ui": "1.8.4",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwind-merge": "3.7.3",
+      "@eslint/js": "10.0.1",
+      "@playwright/test": "1.65.2",
+      "@tailwindcss/vite": "4.3.5",
+      "@testing-library/jest-dom": "8.0.0",
+      "@testing-library/react": "16.3.3",
+      "@testing-library/user-event": "14.6.14",
+      "@types/node": "26.6.11",
+      "@types/plotly.js": "3.0.15",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "@vitejs/plugin-react": "6.3.1",
+      "eslint": "10.16.0",
+      "eslint-plugin-react-hooks": "7.1.1",
+      "globals": "17.15.0",
+      "jsdom": "31.0.1",
+      "openapi-typescript": "7.13.0",
+      "shadcn": "4.24.1",
+      "tailwindcss": "4.3.5",
+      "typescript": "5.9.3",
+      "typescript-eslint": "8.75.0",
+      "vite": "8.4.2",
+      "vitest": "5.1.2"
+    },
+    "package_lock_sha256": "4637decceacde4deda121da2b5010c12d21d56fbe8859f29388d3d2a6b8b4956",
+    "new_direct_dependencies": {
+      "maplibre-gl": "6.21.0",
+      "plotly.js-basic-dist-min": "4.3.1",
+      "@types/plotly.js": "3.0.15"
+    },
+    "existing_direct_and_transitive_versions_preserved": true,
+    "new_lock_entries": 25,
+    "npm_ci": {
+      "installed": 529,
+      "audited": 536,
+      "vulnerabilities": 0,
+      "force_or_legacy_peer_dependencies": false
+    },
+    "backend_versions": {
+      "fastapi": "0.165.2",
+      "pydantic": "2.14.4",
+      "uvicorn": "0.56.0",
+      "httpx": "0.28.1",
+      "starlette": "1.10.0",
+      "scikit-learn": "1.9.1",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "joblib": "1.6.0"
+    },
+    "backend_environment": ".venv-backend; research .venv, original ML pins and historical lock unchanged",
+    "macos_verified": false
+  },
+  "implementation": {
+    "files_created_or_modified": [
+      "docs/ARCHITECTURE.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/RISK_EXPLORER.md",
+      "docs/audit/app06_verification.json",
+      "frontend/e2e/explorer-helpers.ts",
+      "frontend/e2e/foundation.spec.ts",
+      "frontend/e2e/performance.spec.ts",
+      "frontend/e2e/references.ts",
+      "frontend/e2e/risk-explorer.spec.ts",
+      "frontend/e2e/services.ts",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/playwright.config.ts",
+      "frontend/src/App.tsx",
+      "frontend/src/components/app-header.tsx",
+      "frontend/src/components/readiness-panel.tsx",
+      "frontend/src/features/explorer/contracts.test.ts",
+      "frontend/src/features/explorer/contracts.ts",
+      "frontend/src/features/explorer/details-panel.tsx",
+      "frontend/src/features/explorer/export-dialog.test.tsx",
+      "frontend/src/features/explorer/export-dialog.tsx",
+      "frontend/src/features/explorer/history-plot.tsx",
+      "frontend/src/features/explorer/memory-cache.test.tsx",
+      "frontend/src/features/explorer/memory-cache.ts",
+      "frontend/src/features/explorer/plotly.d.ts",
+      "frontend/src/features/explorer/ranking-panel.tsx",
+      "frontend/src/features/explorer/risk-map.tsx",
+      "frontend/src/features/explorer/test-fixtures.ts",
+      "frontend/src/features/explorer/toolbar.tsx",
+      "frontend/src/features/explorer/use-explorer.test.tsx",
+      "frontend/src/features/explorer/use-explorer.ts",
+      "frontend/src/features/explorer/use-resource.ts",
+      "frontend/src/lib/format.ts",
+      "frontend/src/main.tsx",
+      "frontend/src/pages/risk-explorer.tsx",
+      "frontend/src/styles/explorer.css"
+    ],
+    "routes_used": [
+      "/health",
+      "/api/v1/status",
+      "/api/v1/models",
+      "/api/v1/dates",
+      "/api/v1/intersections",
+      "/api/v1/predictions",
+      "/api/v1/predictions/{prediction_id}",
+      "/api/v1/predictions/{prediction_id}/top-k",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/history",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/explanation",
+      "/api/v1/predictions/{prediction_id}/outcomes",
+      "/api/v1/exports"
+    ],
+    "foundation_requests": "health/status/models; active Risk Explorer additionally dates/geography; no prediction/target/analytics/training on page open",
+    "state": "requested/applied separation; cancellable generation guards, atomic admitted snapshots; session-scoped IDs; explicit reapply after 404/409; retained mounted map/camera across navigation",
+    "cache": "64-entry, 30-second bounded frozen session-memory caches for raw details/history/explanation; API revalidation; readiness/error invalidation; current ranking is sole selection authority",
+    "map": "one persistent MapLibre instance, local v6 worker, promoted string IDs; score source changes only on identity; K/selection/outcomes feature state; neutral fallback; exact WGS84 GeoJSON; required attribution",
+    "history": "lazy local Plotly basic bars; real ISO date values; serialized render/cleanup ownership; no fabricated gap points",
+    "backend_compatibility_fixes": [],
+    "ml_adapter_changes": [],
+    "generated_schema_edited": false,
+    "scientific_math_duplicated_in_frontend": false,
+    "hidden_acquisition_or_training": false
+  },
+  "checks": {
+    "npm_ci": "PASS",
+    "npm_run_typecheck": "PASS",
+    "npm_run_lint": "PASS",
+    "npm_run_test": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0,
+      "test_files": 9,
+      "baseline_tests_preserved": 49
+    },
+    "npm_run_build": {
+      "status": "PASS",
+      "duration_seconds": 1.53,
+      "modules": 2360,
+      "warning": "Lazy MapLibre/Plotly vendor chunks exceed 500 kB; warning retained, not suppressed",
+      "map_js_kb": 1093.29,
+      "plotly_js_kb": 1150.97,
+      "main_js_kb": 465.97,
+      "worker_bytes": 524310
+    },
+    "npm_run_test_browser": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "duration_seconds": 279.747976,
+      "functional_tests_with_traces": 9,
+      "separate_trace_free_benchmark": 1,
+      "baseline_foundation_scenarios_preserved": 3
+    },
+    "backend_pip_check": "PASS: No broken requirements found",
+    "backend_pytest": {
+      "full": {
+        "tests": 188,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds": 231.306
+      },
+      "targeted": {
+        "tests": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds": 55.982
+      }
+    },
+    "backend_warning": "One existing HTTPX TestClient deprecation warning in each backend run; no new regression",
+    "commands": [
+      "cd frontend; npm ci",
+      "cd frontend; npm run typecheck",
+      "cd frontend; npm run lint",
+      "cd frontend; npm run test -- --reporter=default --reporter=json --outputFile=../.runtime/verification/app06/vitest-results.json",
+      "cd frontend; npm run build",
+      "cd frontend; npm run test:browser",
+      ".\\.venv-backend\\Scripts\\python.exe -m pip check",
+      ".\\.venv-backend\\Scripts\\python.exe -m pytest -q tests/test_backend_api.py tests/test_backend_boundaries.py --junitxml=.runtime/verification/app06_backend_targeted.xml",
+      ".\\.venv-backend\\Scripts\\python.exe -m pytest -q --junitxml=.runtime/verification/app06_backend_full.xml"
+    ],
+    "real_services": "Owned Uvicorn via python -m backend and Vite via npm run dev; browser HTTP on 127.0.0.1:8000/5173, controlled teardown; no foreign process stopped",
+    "owned_test_ports_8000_and_5173_closed": true,
+    "delivery_review": "PASS: explicit 36-file APP-06 allowlist, git diff --check, local documentation links, no detected credential/private-key/home-path patterns; no datasets/geometry/detailed predictions/runtime/build outputs; all 258 protected fingerprints unchanged",
+    "standalone_core_verifier_rerun": false,
+    "core_regression_scope": "No adapter/environment change: conditional standalone rerun not required. Existing full Pytest exercises the 727,938-reference loaded/retrained research regressions. HTTP comparisons below are separate and do not claim a new full-period standalone verifier run."
+  },
+  "real_data_equivalence": {
+    "rtol": 1e-09,
+    "atol": 1e-10,
+    "primary_browser_rows": 1332,
+    "primary_dates": [
+      {
+        "date": "2019-01-02",
+        "rows": 666,
+        "aligned_ids": true,
+        "exact_ranks": true,
+        "max_abs_differences": {
+          "raw_logit": 4.440892098500626e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.952975943416931e-17
+        }
+      },
+      {
+        "date": "2020-02-29",
+        "rows": 666,
+        "aligned_ids": true,
+        "exact_ranks": true,
+        "max_abs_differences": {
+          "raw_logit": 4.440892098500626e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.974659986866641e-17
+        }
+      }
+    ],
+    "additional_warm_date": {
+      "date": "2019-01-03",
+      "rows": 666,
+      "aligned_ids": true,
+      "exact_ranks": true,
+      "max_abs_differences": {
+        "raw_logit": 8.881784197001252e-16,
+        "raw_probability": 1.1102230246251565e-16,
+        "calibrated_probability": 9.974659986866641e-17
+      }
+    },
+    "unique_primary_and_warm_rows": 1998,
+    "aligned_ids_and_exact_ranks": true,
+    "all_five_k_memberships_exact": true,
+    "isolated_repeat_comparisons": [
+      {
+        "variant": "no-geography",
+        "comparisons": [
+          {
+            "date": "2019-01-02",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.952975943416931e-17
+            }
+          }
+        ]
+      },
+      {
+        "variant": "no-model",
+        "comparisons": []
+      },
+      {
+        "variant": "generated",
+        "comparisons": [
+          {
+            "date": "2019-01-02",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.952975943416931e-17
+            }
+          },
+          {
+            "date": "2020-02-29",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.974659986866641e-17
+            }
+          }
+        ]
+      }
+    ],
+    "details_reconstruction_absolute_difference": 0
+  },
+  "browser_scenarios": {
+    "predictions": {
+      "kValues": [
+        20,
+        5,
+        50,
+        20,
+        10,
+        100,
+        20,
+        5,
+        50
+      ],
+      "noPostForK": true,
+      "noHistoryInferenceForK": true,
+      "cachedDetailsMs": 48.79999998211861,
+      "keyboardRanking": true,
+      "searchByRoad": true,
+      "navigationPreserved": true,
+      "canvasPreserved": true,
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "cardFits": true,
+          "footerFits": true,
+          "mapWidth": 1040,
+          "mapHeight": 496
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "cardFits": true,
+          "footerFits": true,
+          "mapWidth": 1180,
+          "mapHeight": 676
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "cardFits": true,
+          "footerFits": true,
+          "mapWidth": 1660,
+          "mapHeight": 856
+        }
+      ],
+      "errors": []
+    },
+    "map_selection_outside_top_k_reveals_all_list": true,
+    "details_history_outcomes_exports": {
+      "weatherDate": "2020-02-26",
+      "trafficAgeUnit": "days",
+      "histories": [
+        {
+          "days": 7,
+          "actualStart": "2020-02-23",
+          "actualEnd": "2020-02-29",
+          "points": 7,
+          "partial": false
+        },
+        {
+          "days": 90,
+          "actualStart": "2019-12-02",
+          "actualEnd": "2020-02-29",
+          "points": 89,
+          "partial": true
+        },
+        {
+          "days": 365,
+          "actualStart": "2019-03-02",
+          "actualEnd": "2020-02-29",
+          "points": 364,
+          "partial": true
+        },
+        {
+          "days": 30,
+          "actualStart": "2020-01-31",
+          "actualEnd": "2020-02-29",
+          "points": 30,
+          "partial": false
+        }
+      ],
+      "rapidCachedHistoryRendering": true,
+      "reconstructionDifference": 0,
+      "outcomes": {
+        "target_date": "2020-02-29",
+        "top_k": 20,
+        "total_positives": 7,
+        "captured_positives": 2,
+        "missed_positives": 5,
+        "daily_precision": 0.1,
+        "daily_recall": 0.2857142857142857,
+        "unit": "intersection-days"
+      },
+      "exports": [
+        {
+          "scope": "top-k",
+          "rows": 20,
+          "outcomes": false
+        },
+        {
+          "scope": "all",
+          "rows": 666,
+          "outcomes": false
+        },
+        {
+          "scope": "selected",
+          "rows": 1,
+          "outcomes": false
+        }
+      ],
+      "csvScoresAndRanksMatch": true,
+      "blobUrlsCreatedAndRevoked": 4,
+      "explicitExportOptIn": true,
+      "errors": []
+    },
+    "late_response_guards": {
+      "prediction": true,
+      "topK": true,
+      "details": true,
+      "history": true,
+      "explanation": true,
+      "outcomes": true,
+      "transportIgnoredAbort": true,
+      "allDelayedBodiesFromRealServer": true,
+      "errors": []
+    },
+    "blocked_basemap_and_real_edge_days": {
+      "localPoints": 666,
+      "baselineWithoutProbabilities": true,
+      "baselineToModelRestored": true,
+      "exportRows": 20,
+      "fullscreen": true,
+      "edgeDays": [
+        {
+          "period": 2019,
+          "no_positive": "2019-05-20",
+          "missing_weather": "2019-03-06",
+          "no_positive_days": 4,
+          "missing_weather_days": 5
+        },
+        {
+          "period": 2020,
+          "no_positive": "2020-03-20",
+          "missing_weather": "2020-04-20",
+          "no_positive_days": 25,
+          "missing_weather_days": 4
+        }
+      ],
+      "expectedBlockedBasemapErrors": 1,
+      "errors": []
+    },
+    "backend_restart": {
+      "withoutReload": true,
+      "oldIdentityRejected": true,
+      "explicitReapply": true,
+      "identicalRankingAfterReapply": true,
+      "errors": []
+    },
+    "isolated_layouts": [
+      {
+        "variant": "no-geography",
+        "rows": 666,
+        "scoreKind": "probability",
+        "geographicAvailable": false,
+        "referenceComparisons": [
+          {
+            "date": "2019-01-02",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.952975943416931e-17
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "variant": "no-model",
+        "rows": 666,
+        "scoreKind": "count",
+        "geographicAvailable": true,
+        "referenceComparisons": [],
+        "errors": []
+      },
+      {
+        "variant": "generated",
+        "rows": 666,
+        "scoreKind": "probability",
+        "geographicAvailable": true,
+        "referenceComparisons": [
+          {
+            "date": "2019-01-02",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.952975943416931e-17
+            }
+          },
+          {
+            "date": "2020-02-29",
+            "rows": 666,
+            "aligned_ids": true,
+            "exact_ranks": true,
+            "max_abs_differences": {
+              "raw_logit": 4.440892098500626e-16,
+              "raw_probability": 1.1102230246251565e-16,
+              "calibrated_probability": 9.974659986866641e-17
+            }
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "foundation_regression": {
+      "primary": {
+        "errors": [],
+        "httpFailures": [],
+        "layouts": [
+          {
+            "page": "risk",
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720,
+            "headerFits": true,
+            "mainFits": true
+          },
+          {
+            "page": "lab",
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720,
+            "headerFits": true,
+            "mainFits": true
+          },
+          {
+            "page": "risk",
+            "width": 1440,
+            "height": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "headerFits": true,
+            "mainFits": true
+          },
+          {
+            "page": "lab",
+            "width": 1440,
+            "height": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "headerFits": true,
+            "mainFits": true
+          },
+          {
+            "page": "risk",
+            "width": 1920,
+            "height": 1080,
+            "scrollWidth": 1920,
+            "scrollHeight": 1080,
+            "headerFits": true,
+            "mainFits": true
+          },
+          {
+            "page": "lab",
+            "width": 1920,
+            "height": 1080,
+            "scrollWidth": 1920,
+            "scrollHeight": 1080,
+            "headerFits": true,
+            "mainFits": true
+          }
+        ],
+        "model_load_state": "NOT_LOADED",
+        "keyboard": "passed",
+        "dialogs": "focus trapped and restored",
+        "screenshots": 7
+      },
+      "fresh_session": {
+        "errors": [],
+        "httpFailures": [],
+        "detectionMs": 3563,
+        "newChromiumProcess": true,
+        "bothPages": true,
+        "keyboard": "passed",
+        "retryWithoutReload": true,
+        "model_load_state": "NOT_LOADED",
+        "expectedOutageConsoleErrors": 1
+      },
+      "tracked_only": {
+        "errors": [],
+        "httpFailures": [
+          {
+            "path": "/api/v1/intersections",
+            "status": 503
+          }
+        ],
+        "missingModelEvents": {
+          "errors": [],
+          "httpFailures": [
+            {
+              "path": "/api/v1/intersections",
+              "status": 503
+            }
+          ]
+        },
+        "ignoredDataAbsent": true,
+        "aggregateAnalytics": "READY",
+        "inference": "PREPARATION_REQUIRED",
+        "geography": "MISSING",
+        "initialModelLoad": "NOT_LOADED",
+        "missingArtifact": "MISSING"
+      }
+    },
+    "identity_errors": "Real 404 after owned backend restart; real 409 after fixture-only canonical fingerprint change, restored in finally",
+    "expected_network_console_errors": "Only deliberately induced basemap block, health/proxy outage, missing-geography 503 and fixture identity 409. Normal prediction/details scenarios have no page/console errors; every scenario has no page errors.",
+    "all_five_k_without_new_inference": true,
+    "default_outcomes_requests_or_targets": false,
+    "csv_object_urls_created_and_revoked": 4,
+    "default_csv_target_column": false
+  },
+  "performance": {
+    "status": "PARTIAL for universal TOP-K UI <=200 ms; measured warm inference/cached details and default TOP-K-list targets met",
+    "trace_free": {
+      "conditions": "Windows AMD64, 1440x900, real Positron basemap, all 666 ranking rows, warm datasets/model/extended history, no concurrent training, trace off",
+      "warmInferenceMs": 464,
+      "kUiMs": [
+        143.5,
+        226.69999998807907,
+        143.90000000596046,
+        151,
+        158.2000000178814,
+        214
+      ],
+      "kHttpMs": [
+        36.79999998211861,
+        38.5,
+        40.099999994039536,
+        43.5,
+        39.30000001192093,
+        39.5
+      ],
+      "cachedDetailsMs": 17.099999994039536,
+      "mapResponseMs": 125.69999998807907,
+      "kTargetMet": false,
+      "reference": {
+        "date": "2019-01-03",
+        "rows": 666,
+        "aligned_ids": true,
+        "exact_ranks": true,
+        "max_abs_differences": {
+          "raw_logit": 8.881784197001252e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.974659986866641e-17
+        }
+      },
+      "timings": {
+        "inference": [
+          521,
+          464
+        ],
+        "k_http": [
+          36.79999998211861,
+          38.5,
+          40.099999994039536,
+          43.5,
+          39.30000001192093,
+          39.5
+        ],
+        "k_ui": [
+          143.5,
+          226.69999998807907,
+          143.90000000596046,
+          151,
+          158.2000000178814,
+          214
+        ],
+        "details_http": [
+          120.69999998807907,
+          356,
+          77.5,
+          116.5
+        ],
+        "details_ui": [
+          187.40000000596046,
+          419.5,
+          102.09999999403954,
+          17.099999994039536
+        ],
+        "map_selection": [
+          125.69999998807907
+        ],
+        "frontend_ready": [
+          7484
+        ]
+      }
+    },
+    "traced_functional_series_ms": {
+      "inference": [
+        558,
+        638,
+        202,
+        214,
+        448,
+        531,
+        304,
+        534,
+        598,
+        460,
+        611,
+        319,
+        498,
+        440,
+        447,
+        1920
+      ],
+      "k_http": [
+        36,
+        47.19999998807907,
+        51.900000005960464,
+        58.5,
+        66.19999998807907,
+        36.5,
+        44,
+        50.900000005960464,
+        62.5,
+        120.5,
+        93.09999999403954
+      ],
+      "k_ui": [
+        152.40000000596046,
+        182.30000001192093,
+        156,
+        136.80000001192093,
+        187.40000000596046,
+        148.09999999403954,
+        278.69999998807907,
+        206.30000001192093,
+        183.19999998807907,
+        267,
+        233.19999998807907
+      ],
+      "details_http": [
+        195.5,
+        110.90000000596046,
+        94.80000001192093,
+        92.2999999821186,
+        101.90000000596046,
+        117.39999997615814,
+        112.80000001192093,
+        165.09999999403954,
+        390.90000000596046,
+        407.40000000596046,
+        453.69999998807907,
+        328,
+        422.5,
+        511.5
+      ],
+      "details_ui": [
+        235.90000000596046,
+        137.7999999821186,
+        34.80000001192093,
+        48.79999998211861,
+        50.099999994039536,
+        201,
+        186,
+        256,
+        465.2000000178814,
+        443.40000000596046,
+        518.6999999880791,
+        406.19999998807907,
+        506.90000000596046,
+        651.5
+      ],
+      "map_selection": [
+        252.69999998807907
+      ],
+      "frontend_ready": [
+        8739,
+        1384,
+        1614,
+        2189,
+        1792
+      ]
+    },
+    "default_top_k_list_first_six_changes_ms": [
+      152.40000000596046,
+      182.30000001192093,
+      156,
+      136.80000001192093,
+      187.40000000596046,
+      148.09999999403954
+    ],
+    "all_row_ui_over_200_ms_samples": 2,
+    "interpretation": "HTTP boundary is faster than complete React/map render. Six trace-free all-row changes include two misses (226.7 and 214 ms); retain these measurements. Cold details/history and controlled delayed/failure scenarios are not cached/warm latency claims. No performance threshold was relaxed."
+  },
+  "geography": {
+    "rows": 666,
+    "ids_exact": true,
+    "crs": "EPSG:4326",
+    "coordinates": "[longitude, latitude]",
+    "fingerprint_sha256": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+    "basemap": "https://tiles.openfreemap.org/styles/positron",
+    "attribution": [
+      "OpenStreetMap contributors",
+      "OpenMapTiles",
+      "OpenFreeMap",
+      "City of Ottawa"
+    ],
+    "unverified_xy_transformed": false,
+    "bulk_tile_downloads": false
+  },
+  "integrity": {
+    "protected_files": 258,
+    "unchanged": 258,
+    "missing": 0,
+    "changed": [],
+    "canonical_manifest_sha256_before": "1715b0dbd29b452050576b1e31bdde3c7d12cc85f1eb1c4dc7c67dbcd5ebfc2e",
+    "canonical_manifest_sha256_after": "1715b0dbd29b452050576b1e31bdde3c7d12cc85f1eb1c4dc7c67dbcd5ebfc2e",
+    "selected_sha256_before": {
+      "artifacts/ottawa/ottawa_v2_lr_01.joblib": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "artifacts/ottawa/ottawa_v2_lr_01_metadata.json": "90391dce7b42669ca6cb0e157acfdb42fd7e30142f66c7402a65dbc922b4272f",
+      "configs/application/basemap.json": "862703f4561b37ba529b5e3e16b70aba4b1d568d84f5d1da1b90c659f349f8ea",
+      "configs/application/data_sources.json": "a761b14d223c52af352ec9422f1faa0430391eb9ff32b4f377cfce5af82cc20f",
+      "configs/ottawa/data_manifest_v2.json": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d",
+      "configs/ottawa/environment_v2.json": "337be7fc84fd46bd5e3446c9f4da54c117213af97694b4cc0eb575f1bcce0529",
+      "configs/ottawa/frozen_model_config_v2.json": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+      "configs/ottawa/selected_model_config.json": "5bbb4632bebe1ba076da1f1dc54bf4130569194e908fcd536c1a8c06bd54368d",
+      "configs/ottawa/selected_model_config_v2.json": "14b6347e78b60a07750a4922f6afc36e37a0fb5d8e4b9e4a58025311911ae37c",
+      "docs/APPLICATION_SPEC.md": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+      "docs/design/model_lab.png": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21",
+      "docs/design/risk_explorer.png": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+      "docs/IMPLEMENTATION_ROADMAP.md": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+      "README.md": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03",
+      "requirements-backend-constraints.txt": "1f41e12b8a784d1fcb24de8f841ec8087e1be14283a2c74fe95bf206e27a2a09",
+      "requirements-backend.txt": "9b870e02f3154b4ba1a9dd9297ea7d9f9f18247657acbedf0b5a5fcf78c35fe8"
+    },
+    "selected_sha256_after": {
+      "artifacts/ottawa/ottawa_v2_lr_01.joblib": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "artifacts/ottawa/ottawa_v2_lr_01_metadata.json": "90391dce7b42669ca6cb0e157acfdb42fd7e30142f66c7402a65dbc922b4272f",
+      "configs/application/basemap.json": "862703f4561b37ba529b5e3e16b70aba4b1d568d84f5d1da1b90c659f349f8ea",
+      "configs/application/data_sources.json": "a761b14d223c52af352ec9422f1faa0430391eb9ff32b4f377cfce5af82cc20f",
+      "configs/ottawa/data_manifest_v2.json": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d",
+      "configs/ottawa/environment_v2.json": "337be7fc84fd46bd5e3446c9f4da54c117213af97694b4cc0eb575f1bcce0529",
+      "configs/ottawa/frozen_model_config_v2.json": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+      "configs/ottawa/selected_model_config.json": "5bbb4632bebe1ba076da1f1dc54bf4130569194e908fcd536c1a8c06bd54368d",
+      "configs/ottawa/selected_model_config_v2.json": "14b6347e78b60a07750a4922f6afc36e37a0fb5d8e4b9e4a58025311911ae37c",
+      "docs/APPLICATION_SPEC.md": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+      "docs/design/model_lab.png": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21",
+      "docs/design/risk_explorer.png": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+      "docs/IMPLEMENTATION_ROADMAP.md": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+      "README.md": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03",
+      "requirements-backend-constraints.txt": "1f41e12b8a784d1fcb24de8f841ec8087e1be14283a2c74fe95bf206e27a2a09",
+      "requirements-backend.txt": "9b870e02f3154b4ba1a9dd9297ea7d9f9f18247657acbedf0b5a5fcf78c35fe8"
+    },
+    "original_frontend_files": 55,
+    "original_frontend_unchanged": 44,
+    "original_frontend_changed": [
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/playwright.config.ts",
+      "frontend/e2e/foundation.spec.ts",
+      "frontend/e2e/services.ts",
+      "frontend/src/App.tsx",
+      "frontend/src/main.tsx",
+      "frontend/src/components/app-header.tsx",
+      "frontend/src/components/readiness-panel.tsx",
+      "frontend/src/lib/format.ts",
+      "frontend/src/pages/risk-explorer.tsx"
+    ],
+    "unchanged_foundation_files": [
+      "frontend/.env.example",
+      "frontend/.npmrc",
+      "frontend/.nvmrc",
+      "frontend/components.json",
+      "frontend/eslint.config.js",
+      "frontend/index.html",
+      "frontend/SHADCN_LICENSE.md",
+      "frontend/tsconfig.json",
+      "frontend/vite.config.ts",
+      "frontend/public/favicon.svg",
+      "frontend/scripts/generate-api.mjs",
+      "frontend/src/App.test.tsx",
+      "frontend/src/api/client.test.ts",
+      "frontend/src/api/client.ts",
+      "frontend/src/api/schema.generated.ts",
+      "frontend/src/api/types.ts",
+      "frontend/src/components/setup-dialog.tsx",
+      "frontend/src/components/shared.test.tsx",
+      "frontend/src/components/shared.tsx",
+      "frontend/src/components/ui/accordion.tsx",
+      "frontend/src/components/ui/badge.tsx",
+      "frontend/src/components/ui/button.tsx",
+      "frontend/src/components/ui/checkbox.tsx",
+      "frontend/src/components/ui/dialog.tsx",
+      "frontend/src/components/ui/input.tsx",
+      "frontend/src/components/ui/label.tsx",
+      "frontend/src/components/ui/select.tsx",
+      "frontend/src/components/ui/separator.tsx",
+      "frontend/src/components/ui/skeleton.tsx",
+      "frontend/src/components/ui/switch.tsx",
+      "frontend/src/components/ui/table.tsx",
+      "frontend/src/components/ui/tabs.tsx",
+      "frontend/src/components/ui/toggle-group.tsx",
+      "frontend/src/components/ui/toggle.tsx",
+      "frontend/src/components/ui/tooltip.tsx",
+      "frontend/src/hooks/navigation.ts",
+      "frontend/src/hooks/readiness.test.tsx",
+      "frontend/src/hooks/readiness.tsx",
+      "frontend/src/lib/format.test.ts",
+      "frontend/src/lib/utils.ts",
+      "frontend/src/pages/model-lab.tsx",
+      "frontend/src/styles/index.css",
+      "frontend/src/test/fixtures.ts",
+      "frontend/src/test/setup.ts"
+    ],
+    "private_full_manifest": ".runtime/verification/app06/protected-fingerprints.json"
+  },
+  "private_evidence": {
+    "directory": ".runtime/verification/app06/",
+    "screenshots": [
+      {
+        "path": ".runtime/verification/app06/backend-recovered.png",
+        "sha256": "24f0e9004f3a0a8305a73fdca8653fb833c847eeb294ab96e873798538fc866e"
+      },
+      {
+        "path": ".runtime/verification/app06/backend-unavailable.png",
+        "sha256": "01fbe971e73d977950f7760cacbe030f29ac6b404358a4d283d57a2146a78db8"
+      },
+      {
+        "path": ".runtime/verification/app06/basemap-blocked.png",
+        "sha256": "a84f6dde3e08cd2eb696c82b67ca979af8f0b33251d2443f1c9ef450b043ec7d"
+      },
+      {
+        "path": ".runtime/verification/app06/details-outcomes.png",
+        "sha256": "d9ef3438a015c72e7181bed596981511e03b32b80ec59128b5db6579753e1e26"
+      },
+      {
+        "path": ".runtime/verification/app06/explorer-applied-1280x720.png",
+        "sha256": "a8895ae5d71b2e535fc20768e3c9ee549b807ab7fd2e39943931d8d93036f115"
+      },
+      {
+        "path": ".runtime/verification/app06/explorer-applied-1440x900.png",
+        "sha256": "4a94fca3f1d81844e6c6ab2fe62edad99e1767b650559369499f3c863a79e3bd"
+      },
+      {
+        "path": ".runtime/verification/app06/explorer-applied-1920x1080.png",
+        "sha256": "7fa84b6f0062fba40b3e7be47b3e9306269bf014869b17457b9f183e0dc60f30"
+      },
+      {
+        "path": ".runtime/verification/app06/lab-1280x720.png",
+        "sha256": "2cc1814ec9e32dc9b0ed281b8567ea8db98511953a378607381dc6316059f295"
+      },
+      {
+        "path": ".runtime/verification/app06/lab-1440x900.png",
+        "sha256": "b771cea535c22630d58e1615e315a466cd18516381a6e527cf098c063ab4e283"
+      },
+      {
+        "path": ".runtime/verification/app06/lab-1920x1080.png",
+        "sha256": "7802437efcc3437a1ebf1030be6d979256cf7175c147298b7081807e06f6a2b3"
+      },
+      {
+        "path": ".runtime/verification/app06/layout-generated.png",
+        "sha256": "1ac238c9a61bf7266744fd3cfc287fc365a534388292f0e152f1a193500c1aa2"
+      },
+      {
+        "path": ".runtime/verification/app06/layout-no-geography.png",
+        "sha256": "8eb9265bda25c838a3750e85d60985f47fabab8962743b7df6d6f31d42c78a69"
+      },
+      {
+        "path": ".runtime/verification/app06/layout-no-model.png",
+        "sha256": "0605dc3ad12e5c4ac24c429bcbde64401801e702f196dbd960aa46b019bd9bef"
+      },
+      {
+        "path": ".runtime/verification/app06/missing-model.png",
+        "sha256": "cb77267892ef6dca867f19f6f464a8a33a6776f0ebc7cc9bd6574a4ccbcf9ee2"
+      },
+      {
+        "path": ".runtime/verification/app06/partial-readiness.png",
+        "sha256": "0b5104f9a8c66ffaefe20539f696fa350a1e185aa9bfe4eb98afcbeb644f9fc4"
+      },
+      {
+        "path": ".runtime/verification/app06/readiness-controls.png",
+        "sha256": "a1b8685f03fbf15f8e7dc728a36cab3e272b1d5139e771efd4be851fb2132e26"
+      },
+      {
+        "path": ".runtime/verification/app06/risk-1280x720.png",
+        "sha256": "65c6e62e26d5d8840854d63666d3f7b600f2a748d5301dc03b4cc72701f1f7e0"
+      },
+      {
+        "path": ".runtime/verification/app06/risk-1440x900.png",
+        "sha256": "3f32ef000ee4e52d18d54afc2ef027d1de50975c91452cfff282b73abd15c034"
+      },
+      {
+        "path": ".runtime/verification/app06/risk-1920x1080.png",
+        "sha256": "0b9eaab05caaa13432c40ebf28abc133a08e5a558928239e6d07a8300d74f0ca"
+      }
+    ],
+    "passing_trace_count": 9,
+    "browser_results": ".runtime/verification/app06/playwright-results.json",
+    "unit_results": ".runtime/verification/app06/vitest-results.json",
+    "functional_details": ".runtime/verification/app06/risk-explorer-evidence.json",
+    "trace_free_performance": ".runtime/verification/app06/performance-evidence.json",
+    "detailed_predictions_downloads_logs_committed": false
+  },
+  "acceptance": {
+    "criteria": {
+      "AC-01": "PASSED",
+      "AC-02": "PASSED",
+      "AC-03": "PARTIAL",
+      "AC-04": "PASSED",
+      "AC-05": "PASSED",
+      "AC-06": "PASSED",
+      "AC-07": "PASSED",
+      "AC-08": "PASSED",
+      "AC-09": "PASSED",
+      "AC-10": "PASSED",
+      "AC-11": "PASSED",
+      "AC-12": "PARTIAL",
+      "AC-13": "PARTIAL",
+      "AC-14": "PARTIAL",
+      "AC-15": "PARTIAL",
+      "AC-16": "NOT_VERIFIED",
+      "AC-17": "PARTIAL",
+      "AC-18": "PARTIAL",
+      "AC-19": "PARTIAL",
+      "AC-20": "NOT_VERIFIED",
+      "AC-21": "NOT_VERIFIED",
+      "AC-22": "PARTIAL",
+      "AC-23": "PARTIAL",
+      "AC-24": "PARTIAL"
+    },
+    "totals": {
+      "PASSED": 10,
+      "PARTIAL": 11,
+      "NOT_VERIFIED": 3
+    },
+    "scope": "AC-06 through AC-11 pass current Windows Risk Explorer checks. AC-17/18/19/22 remain PARTIAL overall; no APP-07/08/platform/release acceptance is inferred."
+  },
+  "limitations": [
+    "TOP-K all-row end-to-end UI goal <=200 ms is not uniformly met; two of six trace-free samples exceed it.",
+    "Cold details/history can exceed the warm cached-details goal; lazy MapLibre/Plotly bundles retain size warnings.",
+    "Data publication/redistribution and overall source-code licence review remain open; no excluded data is published by this change.",
+    "Contemporary geometry does not establish historical geometry continuity; source X/Y CRS is not assumed.",
+    "Excluded raw/processed snapshots, geometry and detailed reference predictions remain absent in a clean clone. Tracked-only readiness/generated fixtures do not establish AC-20 full clean-clone application launch.",
+    "Only observed Windows AMD64/Chromium verified; macOS/Apple Silicon unverified.",
+    "Fixed cohort, 2015–2016 traffic, single weather station, calibration drift, selection concentration and unproven geographic generalization remain.",
+    "OpenFreeMap has no availability SLA; neutral local points preserve independent replay workflows.",
+    "Model Lab analytics/training/experiment persistence, integrated launcher and final release are future stages."
+  ],
+  "delivery": {
+    "authorized": "Standing user instruction: commit and push completed verified work without another confirmation",
+    "branch": "main",
+    "message": "feat: implement interactive Ottawa risk explorer",
+    "commit_identity": "Enclosing commit; git log -1 --format=%H -- frontend/src/pages/risk-explorer.tsx",
+    "push_and_remote_sha": "Verify after commit; actual SHA/push/clean status recorded in final chat report and ignored delivery.json",
+    "app07": "Prerequisites ready; not started"
+  }
+}
