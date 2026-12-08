@@ -6,13 +6,13 @@ import subprocess
 import pandas as pd
 
 from .acquisition import load_sources
-from .bootstrap_storage import inspect_snapshot, runtime_path
+from .bootstrap_storage import inspect_snapshot, runtime_path, prepared_runtime
 from .configuration import ContractError, ResearchContext, sha256, verify_hash
 from .data import load_cohort, load_dataset
 from .geography import geography_status
 
 
-def load_prepared(context: ResearchContext, name: str):
+def load_prepared(context: ResearchContext, name: str, *, runtime_directory=None):
     """Use official files when present; otherwise read exact-hash generated copies.
 
     A bad existing reference is never silently masked by a generated fallback.
@@ -23,7 +23,7 @@ def load_prepared(context: ResearchContext, name: str):
     if len(matches) != 1:
         raise ContractError(f"Unknown prepared dataset: {name}")
     record = matches[0]
-    directory = None if context.path(record["local_path"]).exists() else runtime_path(context, "preparation/generated/ottawa")
+    directory = None if context.path(record["local_path"]).exists() else prepared_runtime(context, runtime_directory)/"preparation/generated/ottawa"
     if record["dataset_role"] == "Fixed historical cohort":
         return load_cohort(context, directory=directory)
     return load_dataset(context, name, directory=directory)
@@ -57,7 +57,7 @@ def resource_statuses(context: ResearchContext, paths: list[str]) -> list[dict]:
     return results
 
 
-def data_readiness(context: ResearchContext) -> dict:
+def data_readiness(context: ResearchContext, *, runtime_directory=None) -> dict:
     """Separate inference, analytics, training, reproduction and geographic readiness."""
     sources = load_sources(context)
     raw, processed = [], []
@@ -74,7 +74,7 @@ def data_readiness(context: ResearchContext) -> dict:
         status = inspect_snapshot(context, record)
         generated = None
         if status["status"] == "MISSING":
-            path = runtime_path(context, "preparation/generated/ottawa/"+Path(record["local_path"]).name)
+            path = prepared_runtime(context, runtime_directory)/"preparation/generated/ottawa"/Path(record["local_path"]).name
             generated = inspect_snapshot(context, record, path)
             if generated["status"] == "READY":
                 status = {**generated, "resolved_path": path.relative_to(context.root).as_posix(), "resolution": "EXACT_HASH_GENERATED_COPY"}
@@ -92,7 +92,7 @@ def data_readiness(context: ResearchContext) -> dict:
     references = ["reports/ottawa/calibrated_predictions_2018.csv", "reports/ottawa/final_test_predictions_2019.csv", "reports/ottawa/stress_test_predictions_2020.csv"]
     reference_status = resource_statuses(context, references)
     artifact = resource_statuses(context, [context.artifact_path.relative_to(context.root).as_posix()])[0]
-    geo = geography_status(context)
+    geo = geography_status(context, runtime_directory=runtime_directory)
     workflows = {
         "official_inference_2019": _workflow([cohort, roles["Independent test dataset"]], scope="Data prerequisites for the frozen 2019 replay; artifact status reported separately"),
         "official_inference_2020": _workflow([cohort, roles["Temporal stress dataset"]], scope="Data prerequisites for frozen 2020 replay"),

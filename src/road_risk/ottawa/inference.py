@@ -45,12 +45,14 @@ def predict(model: OfficialModel, table: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
-def predict_day(model: OfficialModel, dataset: pd.DataFrame, date: str | pd.Timestamp, *, date_kind: str = "prediction") -> pd.DataFrame:
+def predict_day(model: OfficialModel, dataset: pd.DataFrame, date: str | pd.Timestamp, *, date_kind: str = "prediction", cohort_directory=None) -> pd.DataFrame:
     """Official daily inference: select and validate all registered cohort members.
 
     Unlike generic predict, this explicit data-backed operation reads the small
     registered cohort snapshot and rejects an incomplete/foreign daily batch.
+    cohort_directory can select an original-hash generated cohort (APP-04);
+    it never changes the registered cohort identity or skips validation.
     """
-    cohort = load_cohort(model.context)
+    cohort = load_cohort(model.context, directory=cohort_directory)
     day = daily_batch(dataset, date, cohort=cohort, date_kind=date_kind)
     return predict(model, day)

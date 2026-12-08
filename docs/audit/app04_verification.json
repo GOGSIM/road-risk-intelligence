@@ -1,0 +1,864 @@
+{
+  "stage": "APP-04",
+  "status": "VERIFIED",
+  "verified_at": "2026-12-08T09:25:49.291760+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "f39f7e52b14bf10f3362a9b551f9a179f0e4ac30",
+    "upstream": "origin/main",
+    "initial_working_tree": "clean",
+    "remote_matched_baseline": true
+  },
+  "environment": {
+    "python": "3.11.7",
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "logical_cpus": 12,
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.26300-SP0"
+    },
+    "fresh_separate_backend_environment": true,
+    "research_environment_unchanged": true,
+    "original_ml_direct_pins": {
+      "ipykernel": "7.4.0",
+      "ipython": "9.17.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.7.0"
+    },
+    "framework_versions": {
+      "fastapi": "0.165.2",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "uvicorn": "0.56.0",
+      "httpx": "0.28.1",
+      "starlette": "1.10.0",
+      "anyio": "4.16.0",
+      "opentelemetry-api": "1.46.1"
+    },
+    "backend_constraints": "requirements-backend-constraints.txt",
+    "pip_check_backend": "PASS",
+    "pip_check_research": "PASS",
+    "historical_transitive_lock_freshly_recreated": false,
+    "telemetry_sdk_installed": false,
+    "new_ml_dependency_pins": false
+  },
+  "implementation": {
+    "openapi_paths": [
+      "/api/v1/dates",
+      "/api/v1/evaluation",
+      "/api/v1/evaluation/comparison",
+      "/api/v1/evaluation/curves",
+      "/api/v1/evaluation/errors",
+      "/api/v1/evaluation/experiments",
+      "/api/v1/evaluation/probability-metrics",
+      "/api/v1/evaluation/top-k",
+      "/api/v1/evaluation/validation",
+      "/api/v1/exports",
+      "/api/v1/features",
+      "/api/v1/intersections",
+      "/api/v1/intersections/{intersection_id}/history",
+      "/api/v1/models",
+      "/api/v1/models/{model_id}/coefficients",
+      "/api/v1/predictions",
+      "/api/v1/predictions/{prediction_id}",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/explanation",
+      "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/history",
+      "/api/v1/predictions/{prediction_id}/outcomes",
+      "/api/v1/predictions/{prediction_id}/top-k",
+      "/api/v1/status",
+      "/health"
+    ],
+    "openapi_path_count": 24,
+    "pydantic_schema_count": 38,
+    "framework_independent_ml_core": true,
+    "training_or_experiment_management_endpoints": false,
+    "hidden_acquisition_or_api_fit": false,
+    "cache_bounds": {
+      "resources": 48,
+      "periods": 3,
+      "applied_days": 32
+    },
+    "default_binding": "127.0.0.1:8000",
+    "experiment_storage": "Validated reserved boundary only; no APP-08 writes/endpoints"
+  },
+  "api_reference_equivalence": {
+    "dates": [
+      {
+        "period": 2019,
+        "target_date": "2019-01-02",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 4.440892098500626e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.952975943416931e-17
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      },
+      {
+        "period": 2019,
+        "target_date": "2019-06-15",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 8.881784197001252e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.993633524885137e-17
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      },
+      {
+        "period": 2019,
+        "target_date": "2019-12-31",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 8.881784197001252e-16,
+          "raw_probability": 2.220446049250313e-16,
+          "calibrated_probability": 1.3877787807814457e-16
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      },
+      {
+        "period": 2020,
+        "target_date": "2020-01-02",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 8.881784197001252e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.974659986866641e-17
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      },
+      {
+        "period": 2020,
+        "target_date": "2020-02-29",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 4.440892098500626e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 9.974659986866641e-17
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      },
+      {
+        "period": 2020,
+        "target_date": "2020-12-31",
+        "observations": 666,
+        "max_abs_differences": {
+          "raw_logit": 8.881784197001252e-16,
+          "raw_probability": 1.1102230246251565e-16,
+          "calibrated_probability": 1.3877787807814457e-16
+        },
+        "exact_daily_ranking": true,
+        "all_five_k_equal": true
+      }
+    ],
+    "aligned_observations": 3996,
+    "maximum_differences": {
+      "raw_logit": 8.881784197001252e-16,
+      "raw_probability": 2.220446049250313e-16,
+      "calibrated_probability": 1.3877787807814457e-16
+    },
+    "tolerances": {
+      "rtol": 1e-09,
+      "atol": 1e-10
+    },
+    "all_daily_ranks_and_five_k_equal": true,
+    "default_outcomes_excluded": true
+  },
+  "standalone_core_verification": {
+    "model_version": "ottawa_v2_lr_01",
+    "registered_files": {
+      "integrity_entries": 50,
+      "provenance_hashes": 12,
+      "overlapping_snapshot_entries": 21
+    },
+    "tolerances": {
+      "rtol": 1e-09,
+      "atol": 1e-10
+    },
+    "periods": [
+      {
+        "year": 2018,
+        "observations": 242424,
+        "positives": 2354,
+        "max_abs_difference_raw_logit": 1.3322676295501878e-15,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 2.220446049250313e-16,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 1.0408340855860843e-17,
+          "average_precision": 5.551115123125783e-17,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 7.632783294297951e-17,
+          "brier_score": 6.765421556309548e-17,
+          "log_loss": 3.469446951953614e-17,
+          "calibration_bias": 6.591949208711867e-17,
+          "expected_to_observed_ratio": 6.772360450213455e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": {
+          "max_abs_reconstruction_difference": 1.7763568394002505e-15,
+          "maximum_within_day_common_contribution_range": 5.551115123125783e-17,
+          "common_contributions_constant": true,
+          "exact_order_position_mismatches": 0
+        }
+      },
+      {
+        "year": 2019,
+        "observations": 242424,
+        "positives": 2521,
+        "max_abs_difference_raw_logit": 8.881784197001252e-16,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 9.999054535747565e-17,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 9.8879238130678e-17,
+          "average_precision": 2.7755575615628914e-17,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 2.949029909160572e-17,
+          "brier_score": 7.28583859910259e-17,
+          "log_loss": 6.938893903907228e-17,
+          "calibration_bias": 6.938893903907228e-17,
+          "expected_to_observed_ratio": 7.327471962526033e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": {
+          "max_abs_reconstruction_difference": 1.7763568394002505e-15,
+          "maximum_within_day_common_contribution_range": 1.3877787807814457e-17,
+          "common_contributions_constant": true,
+          "exact_order_position_mismatches": 0
+        }
+      },
+      {
+        "year": 2020,
+        "observations": 243090,
+        "positives": 1560,
+        "max_abs_difference_raw_logit": 8.881784197001252e-16,
+        "max_abs_difference_raw_probability": 1.1102230246251565e-16,
+        "max_abs_difference_calibrated_probability": 9.999054535747565e-17,
+        "full_daily_ranking_equal": true,
+        "top_k_equal": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "historical_baseline_equal": true,
+        "metrics_equal": true,
+        "raw_probability_metrics_equal": true,
+        "historical_ranking_metrics_equal": true,
+        "metric_max_abs_differences": {
+          "prevalence": 7.892991815694472e-17,
+          "average_precision": 0.0,
+          "ap_lift": 0.0,
+          "roc_auc": 0.0,
+          "mean_probability": 9.71445146547012e-17,
+          "brier_score": 2.5153490401663703e-17,
+          "log_loss": 2.7755575615628914e-17,
+          "calibration_bias": 1.1796119636642288e-16,
+          "expected_to_observed_ratio": 7.105427357601002e-15
+        },
+        "reliability_bins_equal": true,
+        "interpretation": {
+          "max_abs_reconstruction_difference": 1.7763568394002505e-15,
+          "maximum_within_day_common_contribution_range": 5.551115123125783e-17,
+          "common_contributions_constant": true,
+          "exact_order_position_mismatches": 0
+        }
+      }
+    ],
+    "unique_reference_observations": 727938,
+    "coefficients_equal": true,
+    "retrained_periods": [],
+    "retrained_reference_observations": 0,
+    "official_files_preserved": true
+  },
+  "full_regression_retraining": {
+    "reference_observations": 727938,
+    "loaded_reference_observations": 727938,
+    "official_files_preserved": true
+  },
+  "tests": {
+    "runs": [
+      {
+        "command": "python -m pytest -q -s --junitxml=.runtime/verification/app04_full_final.xml",
+        "passed": 188,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 220.724
+      },
+      {
+        "command": "python -m pytest -q tests/test_backend_api.py tests/test_backend_boundaries.py --junitxml=.runtime/verification/app04_api_final.xml",
+        "passed": 54,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 54.99
+      }
+    ],
+    "unique_cases_verified": 188,
+    "required_skips": 0,
+    "warnings": [
+      "Starlette HTTPX TestClient deprecation; HTTPX 0.28.1 remains in declared compatibility range and passes actual tests"
+    ],
+    "network_sandbox": "Windows sandbox blocked asyncio internal socketpair; HTTP/API checks ran with approved local socket access",
+    "real_special_days": [
+      {
+        "period": 2019,
+        "no_positive_days": 4,
+        "missing_weather_days": 5
+      },
+      {
+        "period": 2020,
+        "no_positive_days": 25,
+        "missing_weather_days": 4
+      }
+    ],
+    "generated_layout": "Isolated tracked HEAD plus explicitly copied verified generated datasets/geography; no per-row references; successful replay/history/curves with inference provenance",
+    "synthetic_tests": "Temporary no-positive/missing-value/environment-failure variants are labelled in tests and not counted as real reference equivalence"
+  },
+  "live_http": {
+    "verified_at": "2026-12-08T09:22:50.271023+00:00",
+    "hardware": {
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "logical_cpus": 12,
+      "machine": "AMD64",
+      "platform": "Windows-10-10.0.26300-SP0"
+    },
+    "environment": {
+      "python": "3.11.7"
+    },
+    "cases": [
+      {
+        "case": "ready",
+        "host": "127.0.0.1",
+        "dynamic_local_port": true,
+        "startup_seconds": 3.2178167999954894,
+        "requests": [
+          {
+            "operation": "startup_health",
+            "status": 200,
+            "seconds": 1.0788024000066798,
+            "response_bytes": 46
+          },
+          {
+            "operation": "/api/v1/status",
+            "status": 200,
+            "seconds": 4.1759765000024345,
+            "response_bytes": 28779
+          },
+          {
+            "operation": "/openapi.json",
+            "status": 200,
+            "seconds": 0.1368908000004012,
+            "response_bytes": 57028
+          },
+          {
+            "operation": "/api/v1/models",
+            "status": 200,
+            "seconds": 0.0526831999886781,
+            "response_bytes": 654
+          },
+          {
+            "operation": "/api/v1/evaluation",
+            "status": 200,
+            "seconds": 0.03641790000256151,
+            "response_bytes": 6851
+          },
+          {
+            "operation": "/api/v1/features",
+            "status": 200,
+            "seconds": 0.04861410000012256,
+            "response_bytes": 8866
+          },
+          {
+            "operation": "/api/v1/intersections",
+            "status": 200,
+            "seconds": 0.04960549998213537,
+            "response_bytes": 183353
+          },
+          {
+            "operation": "cold_inference_666",
+            "status": 200,
+            "seconds": 1.1911967000050936,
+            "response_bytes": 184272
+          },
+          {
+            "operation": "/api/v1/dates",
+            "status": 200,
+            "seconds": 1.0192094999947585,
+            "response_bytes": 10007
+          },
+          {
+            "operation": "warm_uncached_inference_666",
+            "status": 200,
+            "seconds": 0.22388509998563677,
+            "response_bytes": 184350
+          },
+          {
+            "operation": "cached_prediction_666",
+            "status": 200,
+            "seconds": 0.035622800001874566,
+            "response_bytes": 184350
+          },
+          {
+            "operation": "top_k_update",
+            "status": 200,
+            "seconds": 0.07202829999732785,
+            "response_bytes": 184366
+          },
+          {
+            "operation": "details",
+            "status": 200,
+            "seconds": 0.09275619999971241,
+            "response_bytes": 1083
+          },
+          {
+            "operation": "explanation",
+            "status": 200,
+            "seconds": 0.1290171000000555,
+            "response_bytes": 579
+          },
+          {
+            "operation": "history_30",
+            "status": 200,
+            "seconds": 0.1427898000110872,
+            "response_bytes": 2964
+          },
+          {
+            "operation": "outcomes_opt_in",
+            "status": 200,
+            "seconds": 0.05962300000828691,
+            "response_bytes": 291
+          },
+          {
+            "operation": "csv_top20",
+            "status": 200,
+            "seconds": 0.08916010000393726,
+            "response_bytes": 3218
+          },
+          {
+            "operation": "cold_curves",
+            "status": 200,
+            "seconds": 1.7292011000099592,
+            "response_bytes": 13986845
+          },
+          {
+            "operation": "warm_curves",
+            "status": 200,
+            "seconds": 0.16328680000151508,
+            "response_bytes": 13986845
+          }
+        ],
+        "route_count": 24,
+        "cwd_outside_checkout": true,
+        "model_initial_load_state": "NOT_LOADED",
+        "server_stopped": true
+      },
+      {
+        "case": "empty",
+        "host": "127.0.0.1",
+        "dynamic_local_port": true,
+        "startup_seconds": 3.7236489999922924,
+        "requests": [
+          {
+            "operation": "startup_health",
+            "status": 200,
+            "seconds": 1.6180026000074577,
+            "response_bytes": 46
+          },
+          {
+            "operation": "/api/v1/status",
+            "status": 200,
+            "seconds": 0.6760256999987178,
+            "response_bytes": 34307
+          },
+          {
+            "operation": "/openapi.json",
+            "status": 200,
+            "seconds": 0.11134080000920221,
+            "response_bytes": 57028
+          },
+          {
+            "operation": "/api/v1/models",
+            "status": 200,
+            "seconds": 0.04001080000307411,
+            "response_bytes": 654
+          },
+          {
+            "operation": "/api/v1/evaluation",
+            "status": 200,
+            "seconds": 0.053947399981552735,
+            "response_bytes": 6851
+          },
+          {
+            "operation": "/api/v1/features",
+            "status": 200,
+            "seconds": 0.04359340001246892,
+            "response_bytes": 8866
+          },
+          {
+            "operation": "/api/v1/dates",
+            "status": 200,
+            "seconds": 0.0628253000031691,
+            "response_bytes": 880
+          },
+          {
+            "operation": "/api/v1/predictions",
+            "status": 503,
+            "seconds": 0.04899209999712184,
+            "response_bytes": 221
+          },
+          {
+            "operation": "/api/v1/intersections",
+            "status": 503,
+            "seconds": 0.009532000025501475,
+            "response_bytes": 252
+          },
+          {
+            "operation": "/api/v1/evaluation/curves",
+            "status": 503,
+            "seconds": 0.045091800013324246,
+            "response_bytes": 221
+          }
+        ],
+        "route_count": 24,
+        "cwd_outside_checkout": true,
+        "model_initial_load_state": "NOT_LOADED",
+        "server_stopped": true
+      }
+    ],
+    "empty_checkout": {
+      "method": "git archive HEAD; current backend loaded via explicit --app-dir; no ignored data/reference/geography copied",
+      "initial_raw_csvs": 0,
+      "initial_processed_csvs": 0,
+      "full_application_launch": false
+    }
+  },
+  "preservation": {
+    "baseline_files": 239,
+    "unchanged_files": 235,
+    "intentional_adapter_changes": [
+      {
+        "path": "src/road_risk/ottawa/bootstrap_storage.py",
+        "before_sha256": "56b97bbb6044f7997c0dbb423cc807603147b1ad5f42d875c1d0ce351243d3d8",
+        "after_sha256": "bbc75aed1f73a0407c22f3e8cbe777a7d2d87055f81857f14eac63ad1ecf4576"
+      },
+      {
+        "path": "src/road_risk/ottawa/data_readiness.py",
+        "before_sha256": "6bc3d07b87d0b4dec569e75edf506ba404eaecbf08a9546dab543ec33f744730",
+        "after_sha256": "837d6def05cbfb6b822fed16706a46d7a2f885cb72f46f0c957df70940f96623"
+      },
+      {
+        "path": "src/road_risk/ottawa/geography.py",
+        "before_sha256": "9b0e3b791f8a6ec165b912681d617b6bb41835cfdbe8376e2f7f28aaba167fec",
+        "after_sha256": "cdfb4680ee470037e5f112061e29e7a4ee318bc66c5f01bcc4662e5a39885591"
+      },
+      {
+        "path": "src/road_risk/ottawa/inference.py",
+        "before_sha256": "a7af3af75de3ac1df65033a10c6dafa183fedd1554919846c69cf5456f627595",
+        "after_sha256": "b46ab0d26d3112bc3f76863b3d657ebc9917b201ba8083e4c4d4b8459a9d1371"
+      }
+    ],
+    "key_fingerprints": [
+      {
+        "path": "artifacts/ottawa/ottawa_v2_lr_01.joblib",
+        "before_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+        "after_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b"
+      },
+      {
+        "path": "configs/ottawa/frozen_model_config_v2.json",
+        "before_sha256": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+        "after_sha256": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20"
+      },
+      {
+        "path": "configs/ottawa/data_manifest_v2.json",
+        "before_sha256": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d",
+        "after_sha256": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d"
+      },
+      {
+        "path": "requirements-ottawa.txt",
+        "before_sha256": "c6e0473a740bec07d96bd094a94386dd2165c32f1daf963edd033e05709bbe14",
+        "after_sha256": "c6e0473a740bec07d96bd094a94386dd2165c32f1daf963edd033e05709bbe14"
+      },
+      {
+        "path": "requirements-ottawa-lock-win32-py311.txt",
+        "before_sha256": "2b5bba6c99897b4ef0d2e25e3fa711df5eb41120daf9dd72b9fea94908860d55",
+        "after_sha256": "2b5bba6c99897b4ef0d2e25e3fa711df5eb41120daf9dd72b9fea94908860d55"
+      },
+      {
+        "path": "README.md",
+        "before_sha256": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03",
+        "after_sha256": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03"
+      },
+      {
+        "path": "docs/APPLICATION_SPEC.md",
+        "before_sha256": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+        "after_sha256": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_ROADMAP.md",
+        "before_sha256": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+        "after_sha256": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8"
+      },
+      {
+        "path": "docs/design/risk_explorer.png",
+        "before_sha256": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+        "after_sha256": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411"
+      },
+      {
+        "path": "docs/design/model_lab.png",
+        "before_sha256": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21",
+        "after_sha256": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21"
+      }
+    ],
+    "snapshots": [
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2013.csv",
+        "rows": 15156,
+        "expected_sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69",
+        "before_sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69",
+        "after_sha256": "30f98a90be07dc92c3ea8079c02cea890cd58586152dee22369e1cc0de403a69"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2014.csv",
+        "rows": 14843,
+        "expected_sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68",
+        "before_sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68",
+        "after_sha256": "efc4382332732a8ae450afc8d04a8bbe9d65b3b1a681d02f4c5f1b24dec40e68"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2015.csv",
+        "rows": 15077,
+        "expected_sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c",
+        "before_sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c",
+        "after_sha256": "1d89c6361a118112279c86c808694dc777fb7ac9676f2dfe2ce0f99e2d65257c"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2016.csv",
+        "rows": 14028,
+        "expected_sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585",
+        "before_sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585",
+        "after_sha256": "54e2a62e488c0cb80d8692c3f2f5e7d046454e456b1c8e6f86344f43767f4585"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2017.csv",
+        "rows": 14398,
+        "expected_sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460",
+        "before_sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460",
+        "after_sha256": "ced97e28a54e6b7b866b4458bbe236c4e5b5c02ec5faade7b487cdffc7d22460"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2018.csv",
+        "rows": 14529,
+        "expected_sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56",
+        "before_sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56",
+        "after_sha256": "73a840d569d4311e474091af415618a6ae5e068f8abf95954bc244a5712ffb56"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2019.csv",
+        "rows": 16399,
+        "expected_sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c",
+        "before_sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c",
+        "after_sha256": "01b9ef25db831527b25a3734f13da43c4bb8a5c2da15cb47176a5c5da28c4b4c"
+      },
+      {
+        "path": "data/raw/ottawa/collisions/collisions_2020.csv",
+        "rows": 10047,
+        "expected_sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4",
+        "before_sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4",
+        "after_sha256": "96e7f0590f4195ea6e4407bff820a4e228e1dbdde40192868435f365de30e1e4"
+      },
+      {
+        "path": "data/raw/ottawa/intersections/intersections.csv",
+        "rows": 17852,
+        "expected_sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25",
+        "before_sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25",
+        "after_sha256": "d55d038279573349a9bc6d7ac1d5d28c9eae6695ec1bfb906f6c0a7a8f3bab25"
+      },
+      {
+        "path": "data/raw/ottawa/traffic/traffic_2015.csv",
+        "rows": 519,
+        "expected_sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8",
+        "before_sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8",
+        "after_sha256": "e9a6e0c1142e2485e6c95013abcaf1e49ec1eaff249b43072743a879ae2e1cd8"
+      },
+      {
+        "path": "data/raw/ottawa/traffic/traffic_2016.csv",
+        "rows": 687,
+        "expected_sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8",
+        "before_sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8",
+        "after_sha256": "9dbcf5d3aab8b5b4481f0c1ef1a797d63c112335f70936b0b21e960e4461f0f8"
+      },
+      {
+        "path": "data/raw/ottawa/weather/weather_2016.csv",
+        "rows": 366,
+        "expected_sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e",
+        "before_sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e",
+        "after_sha256": "3bbb8d583ee5a3d2d8ff4af9e449dbc9128583c15f0183f9e351a3a5e2ce5d8e"
+      },
+      {
+        "path": "data/raw/ottawa/weather/weather_2017.csv",
+        "rows": 365,
+        "expected_sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97",
+        "before_sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97",
+        "after_sha256": "ddb91317b04f22e658427f8b6b8a61948bb22b1788f357f4a8d247f760174a97"
+      },
+      {
+        "path": "data/raw/ottawa/weather/weather_2018.csv",
+        "rows": 365,
+        "expected_sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55",
+        "before_sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55",
+        "after_sha256": "b5b243ef70127b2666aa819cf0498ceaf72c6828d7a6b041f9da5fa97ec33b55"
+      },
+      {
+        "path": "data/raw/ottawa/weather/weather_2019.csv",
+        "rows": 365,
+        "expected_sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608",
+        "before_sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608",
+        "after_sha256": "54f54f28f010b5d7681761af15b6013087385b24a086e58717b5045d3d208608"
+      },
+      {
+        "path": "data/raw/ottawa/weather/weather_2020.csv",
+        "rows": 366,
+        "expected_sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e",
+        "before_sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e",
+        "after_sha256": "e446062bdc8ca42372eee9ba832bd3099d1bf58e9b592d82950018476d3dc89e"
+      },
+      {
+        "path": "data/processed/ottawa/ottawa_historical_cohort.csv",
+        "rows": 666,
+        "expected_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "before_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59",
+        "after_sha256": "c00219bad93b8c35061e32b129d35ab2aaf7543f00d09e76128f3f2dfb9bde59"
+      },
+      {
+        "path": "data/processed/ottawa/ottawa_development_2017_2018.csv",
+        "rows": 485514,
+        "expected_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "before_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b",
+        "after_sha256": "3a364e63d3990f72ff0a0414f4d9497c512e62f95a7f4029ccadb684b358446b"
+      },
+      {
+        "path": "data/processed/ottawa/ottawa_development_2017_2018_extended.csv",
+        "rows": 485514,
+        "expected_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "before_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129",
+        "after_sha256": "daffae93ceecb44b9e29a0fa5884ff2a9bc1a23c2079a1aac9f726ab486b4129"
+      },
+      {
+        "path": "data/processed/ottawa/ottawa_test_2019.csv",
+        "rows": 242424,
+        "expected_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "before_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1",
+        "after_sha256": "e83faae188cfcb2b91e490b07706526599e7086e490825bceb4f8ff231a9ccf1"
+      },
+      {
+        "path": "data/processed/ottawa/ottawa_stress_2020.csv",
+        "rows": 243090,
+        "expected_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "before_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e",
+        "after_sha256": "748fc2ac06cfc72fa3af8cea5f5042a91283f50b9f83b8e487d417d7df73ae5e"
+      }
+    ],
+    "notebooks_preserved": 31,
+    "readme_spec_roadmap_design_preserved": true,
+    "scientific_rules_and_tolerances_unchanged": true
+  },
+  "geography": {
+    "feature_count": 666,
+    "output_crs": "EPSG:4326",
+    "fingerprint": "1e84352c0c6366cff876b9df0480813f2994bb0b7aa66a89d9ad77504b9d268e",
+    "redistribution_status": "REVIEW_REQUIRED",
+    "contemporary_geometry_only": true,
+    "saved_xy_attribute_crs": "UNVERIFIED; not used"
+  },
+  "resolved_findings": [
+    "Generated-only daily inference required an original-hash cohort-directory adapter",
+    "Numeric Literal query strings required explicit validation before enum checking",
+    "Negative test fixtures needed original requirement files to verify trusted contracts",
+    "Failed model loads must clear failure state after a successful retry",
+    "History reads only periods intersecting the requested window, avoiding unrelated future inputs",
+    "Windows smoke process cleanup handles the owned PID tree and verifies closed ports"
+  ],
+  "git_review": {
+    "source_or_generated_datasets_to_commit": false,
+    "geojson_or_detailed_predictions_to_commit": false,
+    "private_runtime_evidence_to_commit": false,
+    "high_confidence_secret_scan": "PASS",
+    "new_file_size_limit_bytes": 500000,
+    "git_diff_check": "PASS",
+    "stage_count": 11,
+    "criterion_count": 24
+  },
+  "acceptance": {
+    "passed": [
+      "AC-01",
+      "AC-02",
+      "AC-04",
+      "AC-05"
+    ],
+    "backend_portions_verified_but_overall_partial": [
+      "AC-03",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-09",
+      "AC-10",
+      "AC-11",
+      "AC-12",
+      "AC-13",
+      "AC-17",
+      "AC-19",
+      "AC-22"
+    ],
+    "full_launch_and_cross_platform": [
+      "AC-20 NOT_VERIFIED",
+      "AC-21 NOT_VERIFIED"
+    ]
+  },
+  "remaining_limits": [
+    "Publication/redistribution and existing source-code licence review remain open",
+    "Contemporary geometry does not establish historical continuity",
+    "A fresh clone lacks excluded snapshots/geography/detailed reference predictions",
+    "No frontend/UI/visual acceptance, training lifecycle, complete application launch or macOS/Apple Silicon verification"
+  ],
+  "next_stage": "APP-05 ready for separate assignment; not started",
+  "delivery": "Standing user instruction authorizes commit/push; enclosing commit identity reported after creation, no self-referential SHA invented"
+}

@@ -6,17 +6,17 @@ import math
 from urllib.parse import urlencode
 
 from .acquisition import HttpClient, load_sources
-from .bootstrap_storage import atomic_bytes, atomic_json, runtime_path
+from .bootstrap_storage import atomic_bytes, atomic_json, runtime_path, prepared_runtime
 from .configuration import ContractError, ResearchContext, sha256
 from .data import load_cohort
 
 LAYER_URL = "https://maps.ottawa.ca/arcgis/rest/services/Intersections/MapServer/0"
 
 
-def application_cohort(context: ResearchContext) -> tuple[str, ...]:
+def application_cohort(context: ResearchContext, *, runtime_directory=None) -> tuple[str, ...]:
     """Use canonical cohort if present, otherwise the byte-verified generated copy."""
     original = context.root / "data/processed/ottawa/ottawa_historical_cohort.csv"
-    return load_cohort(context) if original.exists() else load_cohort(context, directory=runtime_path(context, "preparation/generated/ottawa"))
+    return load_cohort(context) if original.exists() else load_cohort(context, directory=prepared_runtime(context, runtime_directory)/"preparation/generated/ottawa")
 
 
 def validate_geojson(collection: dict, cohort: tuple[str, ...]) -> dict:
@@ -91,8 +91,8 @@ def collection_from_arcgis(responses: list[dict], cohort: tuple[str, ...]) -> di
     return result
 
 
-def geography_status(context: ResearchContext) -> dict:
-    folder = runtime_path(context, "geography/ottawa")
+def geography_status(context: ResearchContext, *, runtime_directory=None) -> dict:
+    folder = prepared_runtime(context, runtime_directory)/"geography/ottawa"
     geo, meta = folder/"intersections.geojson", folder/"metadata.json"
     if not geo.is_file() or not meta.is_file():
         return dict(status="MISSING", next_action="Run prepare_data.py --geography after cohort preparation")
@@ -103,7 +103,7 @@ def geography_status(context: ResearchContext) -> dict:
             return dict(status="HASH_MISMATCH", expected_sha256=metadata.get("geojson_sha256"), actual_sha256=actual, next_action="Preserve the changed generated artifact; explicitly refresh from the official layer")
         if metadata.get("crs") != "EPSG:4326" or metadata.get("official_layer_url") != LAYER_URL:
             raise ContractError("Geographic provenance/CRS does not match the official contract")
-        cohort = application_cohort(context)
+        cohort = application_cohort(context, runtime_directory=runtime_directory)
         statistics = validate_geojson(json.loads(geo.read_text(encoding="utf-8")), cohort)
         cohort_record = next(r for r in context.manifest["processed_data"] if r["dataset_role"] == "Fixed historical cohort")
         if metadata.get("cohort_sha256") != cohort_record["sha256"]:

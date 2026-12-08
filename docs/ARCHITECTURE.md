@@ -4,7 +4,8 @@ Decision date: 2026-12-07. Target: Application V1.0, local modular monolith.
 Official model: `ottawa_v2_lr_01`. This document specifies future implementation;
 APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
 Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
-official WGS84 geometry; there is still no executable web application.
+official WGS84 geometry. APP-04 implements the local backend and REST API;
+there is still no frontend or complete executable web application.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -20,7 +21,11 @@ them. Public contracts and examples are in [ML_CORE.md](ML_CORE.md).
 geography modules implement APP-03. Application data/basemap settings live under
 `configs/application/`, with original manifests authoritative. See
 [Data Bootstrap](DATA_BOOTSTRAP.md) and [Geographic Data](GEOGRAPHIC_DATA.md).
-No backend, frontend, experiment manager or general application settings loader exists.
+`backend/` implements the FastAPI factory/lifespan, typed schemas, routing,
+dependencies, validated settings, bounded resource ownership, applied prediction
+and verified report services. [BACKEND_API.md](BACKEND_API.md) records real
+contracts/commands and [APP-04 evidence](audit/app04_verification.json) records
+actual checks. No frontend or experiment manager exists.
 
 ## Layers and dependency direction
 
@@ -36,8 +41,9 @@ flowchart LR
     Worker --> Runtime
 ```
 
-The ML Core, data bootstrap, geographic metadata, research storage and verification scripts exist. Frontend, backend,
-application runtime management and the worker are planned. The worker will be a
+The ML Core, data bootstrap, geographic metadata, local backend, research storage
+and verification scripts exist. Frontend, durable job/runtime management and the
+worker remain planned. The worker will be a
 local child process within one product;
 no queue service, database, container or public hosting is required.
 
@@ -61,7 +67,7 @@ Keep the research layout and extend it only when each stage needs working code:
 ```text
 src/road_risk/             existing package; preserve Toronto modules
   ottawa/                 implemented framework-independent Ottawa ML Core
-backend/                  proposed APP-04 FastAPI layer and job integration
+backend/                  implemented APP-04 FastAPI layer; no job endpoints
 frontend/                 proposed APP-05 React/TypeScript/Vite project
 scripts/                  existing artifact/core verifiers; future bootstrap/launcher
 tests/                    implemented Python unit/research integration tests
@@ -69,7 +75,7 @@ docs/                     requirements, design references, architecture and stat
 notebooks/                existing research, read-only from the application
 data/{raw,interim,processed}/  existing snapshots; retain registered paths
 configs/ottawa/            existing official model/environment/data contracts
-configs/application/      future committed application defaults only
+configs/application/      implemented source acquisition/basemap settings
 artifacts/ottawa/          existing trusted official model and metadata
 reports/                  existing official research reports
 .runtime/                 ignored verification outputs; future app cache/logs/jobs
@@ -88,19 +94,21 @@ summaries visible to Git.
 
 ## Path and configuration conventions
 
-The future application discovers a repository root from its own file location
+The backend discovers a repository root from its own file location
 (as the existing verifier does), validated by `pyproject.toml` and the official
 manifest. It must not depend on the caller's working directory. Core operations
 receive resolved paths or data explicitly; notebook-relative paths are adapted
 at the boundary without moving the original files.
 
-Planned precedence: committed application defaults, ignored local `.env`, explicit
-environment variables, then launcher arguments. Backend settings validation is
-implemented with the approved backend stack in APP-04. Proposed setting names
-are `ROAD_RISK_REPO_ROOT`, `ROAD_RISK_RUNTIME_DIR`,
-`ROAD_RISK_EXPERIMENTS_DIR`, `ROAD_RISK_HOST` and `ROAD_RISK_PORT`.
-They are conventions, not implemented settings. Do not copy model parameters
-into application defaults; the frozen configuration is authoritative.
+APP-04 settings use code defaults followed by explicit environment variables:
+`ROAD_RISK_REPO_ROOT`, `ROAD_RISK_RUNTIME_DIR`, `ROAD_RISK_EXPERIMENTS_DIR`,
+`ROAD_RISK_HOST` and `ROAD_RISK_PORT`. No implicit `.env` loading exists.
+The backend entry point honors localhost host/port settings. Runtime overrides
+select generated data/geography within ignored `.runtime/`; experiment overrides
+validate a reserved `experiments/user/` boundary without exposing APP-08 writes.
+Relative overrides resolve from the checkout, not CWD; resolved traversal/symlink
+escapes and protected-directory overlap fail validation. Do not copy model
+parameters into application defaults; the frozen configuration is authoritative.
 
 Relative overrides resolve against the repository root. Read overrides can point
 to separately verified snapshots; they must never silently select a different
@@ -129,7 +137,7 @@ Coordinates remain visualization metadata outside the feature vector. The select
 future basemap is OpenFreeMap Positron; offline fallback is a documented frontend
 contract, not an implemented map. No generated/source dataset is committed.
 
-Daily inference will follow this sequence:
+The implemented backend daily inference follows this sequence:
 
 1. Validate model identity, dataset identity, available date and ranking method.
 2. Verify artifact and frozen-configuration fingerprints before trusted Joblib
@@ -148,12 +156,34 @@ Daily inference will follow this sequence:
    they never enter inference. Contributions reconstruct the raw logit, with
    calibration shown separately.
 
-The backend may cache validated resources and daily results. Keys include model
+The backend caches validated resources and daily results in bounded, thread-safe
+private LRUs (48 resources, 3 full periods, 32 applied days by default). Light
+file signatures trigger cryptographic/schema revalidation on changes; failures
+are not permanently cached. Context/model/data loads remain lazy; status audits
+are reused while inputs stay unchanged. Keys include model
 version **and artifact/config hashes**, dataset fingerprint, prediction date and
 method. TOP-K and selected intersection are views over a full ranking. Frontend
 requested settings remain separate from applied settings; request identity guards
 against stale responses. Preserve selection, map viewport and active jobs across
-navigation. Basemap failure leaves local ranking and analytics available.
+navigation when the frontend exists. Basemap failure leaves local ranking and
+analytics available. Applied IDs are session-scoped, exclude K and retain exact
+dataset/cohort/model/config/artifact versions: eviction/restart gives 404; changed
+inputs give 409. API subresources require the same applied ID and explicit K view.
+
+Health is independent of readiness. Partial startup performs no acquisition,
+fitting, deserialization or research writes. Status preserves all APP-03 workflows
+and separately distinguishes artifact hash availability from successful model
+loading. Aggregate analytics require only their verified reports. Curves use
+verified detailed references or real inference on verified prepared data, with
+explicit provenance and the original reliability binning. Original report access
+has a fixed service-level allowlist. All HTTP JSON is typed and finite; undefined
+research values become null. Exports are generated in memory with explicit outcomes
+opt-in. Host/Origin checks and CORS restrict requests to allowed localhost origins.
+
+APP-04's four narrow core/data adapter changes provide a confined optional
+prepared-runtime read root and an original-hash generated cohort directory for
+`predict_day`. They preserve canonical precedence and all frozen SHA/schema checks.
+No scientific computation, target, feature, split, ranking or calibration changed.
 
 ## Training execution and persistence
 
@@ -207,9 +237,10 @@ it is insufficient to install the ML environment by itself. APP-02 reuses the
 source package and original direct pins, with a separate `requirements-dev.txt`
 for Pytest/iniconfig/pluggy. The active environment differs in 15 transitive/tool
 versions from the historical lock; actual equivalence is verified without
-upgrading those packages. Add separately pinned
-backend requirements/constraints in APP-04, tested in a separate environment
-against the frozen ML pins; avoid inventing a second conflicting ML declaration.
+upgrading that research environment. APP-04 adds separately pinned backend
+requirements/constraints, freshly installed and tested in `.venv-backend` against
+the unchanged nine direct ML pins. It does not claim an exact historical
+transitive-lock installation or introduce another conflicting ML declaration.
 Keep application testing dependencies separately recorded. A new compatibility
 conflict requires investigation before changing the research environment.
 
@@ -220,7 +251,9 @@ presence is not a certified frontend toolchain. Pin the supported Node version
 at that stage. Add Vitest and Playwright with the frontend; add Pytest with
 meaningful core/API tests. Do not install application libraries during APP-01.
 
-APP-09 targets `python scripts/bootstrap.py` and `python scripts/run_app.py`.
+APP-04 provides `python -m backend` (backend only) or Uvicorn's factory command;
+see [BACKEND_API.md](BACKEND_API.md). APP-09 targets
+`python scripts/bootstrap.py` and `python scripts/run_app.py`.
 These commands do not exist yet. Bootstrap checks interpreters, installs locked
 dependencies, prepares permitted data, verifies the artifact and builds frontend
 assets. The launcher binds to localhost and serves the compiled React application

@@ -1,15 +1,15 @@
 # Application implementation status
 
-Last verification date: 2026-12-07.
+Last verification date: 2026-12-08.
 
 | Field | Verified state |
 | --- | --- |
-| Application version | V1.0 target; no executable application released. Existing Python package metadata is 0.1.0. |
+| Application version | V1.0 target; backend API 1.0 implemented, no complete application release. Existing Python package metadata is 0.1.0. |
 | Official model version | `ottawa_v2_lr_01` |
-| Current stage | APP-03 — VERIFIED; stopped before APP-04 |
-| Current stage baseline | `main`, `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; clean tracked/staged/untracked state before APP-03. Earlier baselines remain in their audits. |
-| Current repository state | APP-01 and APP-02 are committed/pushed. APP-03 acquisition, reconstruction, readiness and WGS84 geometry are verified; no API/frontend. The subsequent chat-wide user instruction authorizes commit and push after completed work, superseding the task's automatic-commit restriction. |
-| Current stage commit identity | APP-03 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- scripts/prepare_data.py`. APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
+| Current stage | APP-04 — VERIFIED; stopped before APP-05 |
+| Current stage baseline | `main`, `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; clean tracked/staged/untracked state before APP-04; upstream/remote matched. Earlier baselines remain in their audits. |
+| Current repository state | APP-01–03 are committed/pushed. APP-04 provides a verified local backend/API and separate tested backend environment; no frontend or training-job manager. The subsequent chat-wide user instruction authorizes commit and push after completed work, superseding the task's automatic-commit restriction. |
+| Current stage commit identity | APP-04 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- backend/app.py`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
 
 Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [repository audit](REPOSITORY_AUDIT.md), [architecture](ARCHITECTURE.md),
@@ -17,7 +17,8 @@ Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.
 [fingerprints](audit/app01_fingerprints.csv),
 [data availability](audit/app01_data_availability.csv), [ML Core](ML_CORE.md),
 [APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
-[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json).
+[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json),
+[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json).
 
 ## Stage register
 
@@ -29,8 +30,8 @@ work. The issue column records concrete constraints for that work.
 | --- | --- | --- | --- | --- | --- | --- |
 | APP-01 | Repository Audit & Application Foundation | VERIFIED | Completed Ottawa V2 research | Historical APP-01 audit/evidence; 62 hash checks and daily smoke | Release/geometry/platform limits recorded | `e163c39e26384f7225c8ba74b367914ffe70e8d6` |
 | APP-02 | Reusable ML Core | VERIFIED | APP-01 | 62 passing Pytest cases; 727,938 loaded-artifact and 727,938 retrained rows; exact ranking/TOP-K; all 20 features on 971,028 rows; real temporal CV and four custom families | No APP-02 blocker; APP-03 now supplies data preparation/geometry. Cross-platform application checks remain future work | `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6` |
-| APP-03 | Data Bootstrap & Geographic Data | VERIFIED | APP-01, APP-02 | Clean checkout: 16 official raw acquisitions, five byte-identical reconstructions, 666 WGS84 points; 727,938 row-reference comparisons in original workspace; CLI/idempotence/error tests | No local technical blocker. Layer-specific redistribution, current geometry continuity, provider availability and platform/application checks remain limited | Enclosing data-bootstrap commit; locator above |
-| APP-04 | Backend & REST API | NOT_STARTED | APP-02, APP-03 | Architecture decisions only | Typed contracts, real endpoints, readiness, trusted loading, safe paths and backend tests | — |
+| APP-03 | Data Bootstrap & Geographic Data | VERIFIED | APP-01, APP-02 | Clean checkout: 16 official raw acquisitions, five byte-identical reconstructions, 666 WGS84 points; 727,938 row-reference comparisons in original workspace; CLI/idempotence/error tests | No local technical blocker. Layer-specific redistribution, current geometry continuity, provider availability and platform/application checks remain limited | `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30` |
+| APP-04 | Backend & REST API | VERIFIED | APP-02, APP-03 | Typed contracts on 24 paths; real 666-row HTTP predictions; 3,996 date-aligned API/reference rows; full 727,938-row standalone core regression; genuine Uvicorn/empty checkout/generated layout/performance checks | No APP-04 technical blocker. UI, jobs, full launch/platform and publication review remain future work | Enclosing API commit; locator above |
 | APP-05 | Frontend Foundation & Design System | NOT_STARTED | APP-01, APP-04 API contracts | Both design references visually inspected | Compatible package versions/Node engine, React/Vite project, typed client, adapted design system | — |
 | APP-06 | Risk Explorer | NOT_STARTED | APP-03, APP-04, APP-05 | Requirements and layout sources identified | Real map, historical prediction state, ranking synchronization, baseline, details, outcomes and export | — |
 | APP-07 | Model Lab Analytics | NOT_STARTED | APP-04, APP-05 | Existing report sources mapped | Real metrics/curves, period distinctions, coefficients, calibration and diagnostics UI | — |
@@ -51,30 +52,30 @@ remain partial or unverified.
 | --- | --- | --- | --- | --- | --- |
 | AC-01 | Research Integrity | APP-01, APP-02, APP-10 | PASSED | Original hashes/notebooks/reference reports preserved; loaded and retrained core match all 727,938 references; core has no research write API | Recheck integrity when subsequent application stages add runtime writes |
 | AC-02 | Prediction Equivalence | APP-02, APP-10 | PASSED | All 727,938 aligned reference rows compared, plus the same 727,938 rows from actual frozen retraining; original tolerances; exact daily order and all five K values | Reverify if ML implementation, environment or reference identity changes; cross-platform execution belongs to AC-21 |
-| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PARTIAL | Real feature equivalence; strict boundary gap and temporal folds; future-event, lag/calendar/traffic tests; core rejects holdout tuning | APP-03 raw reconstruction also matches all original values/splits; APP-04/08 request/job integration remains to verify |
+| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PARTIAL | Real feature equivalence; strict boundary gap and temporal folds; future-event, lag/calendar/traffic tests; core rejects holdout tuning | APP-03 raw reconstruction also matches all original values/splits; APP-04 validates historical-only requests, target-free inference and cutoff history; APP-08 job integration remains to verify |
 | AC-04 | Data Bootstrap | APP-03, APP-09, APP-10 | PASSED | Standalone CLI; external acquisition of all 16 raw snapshots in clean HEAD archive plus APP-03 changes; all five exact-hash reconstructions; retries/quarantine/missing-data/idempotence tests | Recheck future launcher integration, upstream availability and other platforms |
 | AC-05 | Geographic Data | APP-03, APP-10 | PASSED | Official geometry outSR=4326 explicitly returned; 666 exact IDs, zero missing/duplicates/unexpected; GeoJSON/ranges/names/provenance validation | Layer-specific redistribution remains under review; contemporary geometry is not proof of historical continuity; future UI integration |
-| AC-06 | Risk Explorer | APP-04, APP-06, APP-10 | NOT_VERIFIED | Approved layout inspected; page/API absent | Working historical date flow, 666 real scores without fit, map and backend agreement |
-| AC-07 | TOP-K | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Core independently verifies K=5/10/20/50/100 for every reference day; exact counts/coverage and separate selection | Backend/UI TOP-K behavior without inference and synchronized page state |
-| AC-08 | Ranking Synchronization | APP-04, APP-06, APP-10 | NOT_VERIFIED | Requested/applied state conventions documented | Real map/list/details synchronization, search ranks and stale-response handling |
-| AC-09 | Historical Baseline | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Core count-based HistoricalRisk_365d, deterministic daily sorting, exact reference rankings/TOP-K and AP/AUC/lift | Actual application method switching and count labels |
-| AC-10 | Intersection Details | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Fitted coefficient mapping and additive logit/calibration reconstruction verified on real reference periods | Actual details panel, available historical series and source annotations |
-| AC-11 | Observed Outcomes | APP-04, APP-06, APP-10 | NOT_VERIFIED | Specification only | Default off, correct targets, immutable scores/ranks, daily metrics and N/A recall on no-positive days |
-| AC-12 | Model Lab Metrics | APP-04, APP-07, APP-10 | PARTIAL | Core calibrated/raw probability metrics, TOP-K, curves/reliability bins match actual reports; period distinctions retained | Model Lab dashboard rendering and period-switching behavior |
-| AC-13 | Error Analysis | APP-04, APP-07, APP-10 | PARTIAL | Existing diagnostic reports preserved and interpretation sources mapped | Application slices, TOP-20 labels, unchanged definitions and visible drift/concentration limitations |
+| AC-06 | Risk Explorer | APP-04, APP-06, APP-10 | PARTIAL | Backend validates actual dates and returns 666 reference-equivalent scores without fit, including boundaries/leap day | Actual page/map/user flow in APP-06/10 |
+| AC-07 | TOP-K | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Core independently verifies K=5/10/20/50/100 for every reference day; exact counts/coverage and separate selection | Backend K views now preserve scores/ranks without inference; actual UI synchronization remains future work |
+| AC-08 | Ranking Synchronization | APP-04, APP-06, APP-10 | PARTIAL | Applied IDs bind all backend subresources; K-independent views, input invalidation, eviction/restart and concurrency verified | Actual map/list/details/search synchronization and stale frontend responses |
+| AC-09 | Historical Baseline | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Core count-based HistoricalRisk_365d, deterministic daily sorting, exact reference rankings/TOP-K and AP/AUC/lift | Backend count/probability separation and baseline without classifier verified; actual UI switching remains future work |
+| AC-10 | Intersection Details | APP-02, APP-04, APP-06, APP-10 | PARTIAL | Fitted coefficient mapping and additive logit/calibration reconstruction verified on real reference periods | Backend real details/history/weather lag/missing values/additive explanation verified; actual details panel remains future work |
+| AC-11 | Observed Outcomes | APP-04, APP-06, APP-10 | PARTIAL | Separate opt-in outcomes/CSV; positive intersection-days, captured/missed counts, null no-positive recall and unchanged ranking verified | Actual frontend opt-in/overlay behavior |
+| AC-12 | Model Lab Metrics | APP-04, APP-07, APP-10 | PARTIAL | Core calibrated/raw probability metrics, TOP-K, curves/reliability bins match actual reports; period distinctions retained | Backend verified scorecard/reports and real curves with fallback provenance work; dashboard rendering and switching remain future work |
+| AC-13 | Error Analysis | APP-04, APP-07, APP-10 | PARTIAL | Existing diagnostic reports preserved and interpretation sources mapped | Backend fixed TOP-20 slices and limitations verified; actual application diagnostics rendering remains future work |
 | AC-14 | Official Model Reproduction | APP-02, APP-08, APP-10 | PARTIAL | Fresh cloned classifier fitted on 242,424 original 2017 rows; frozen calibration restored; all three reference periods match; artifact unchanged | Real training job lifecycle, user-facing stage reporting and isolated saved reproduction result |
 | AC-15 | Custom Experiments | APP-02, APP-08, APP-10 | PARTIAL | Four supported families trained on real 2017 data and evaluated only on 2018; bounded parameters/features validated; raw outputs carry no official calibrator | APP-08 forms, jobs, persistence and experiment comparison/export integration |
 | AC-16 | Training Job Management | APP-08, APP-10 | NOT_VERIFIED | Planned subprocess/storage conventions | One active job, responsiveness, actual cancellation, errors, restart recovery and durable history |
-| AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | NOT_VERIFIED | Export requirements retained | Actual CSV content, leading zeros, applied date/method, exact K and explicit outcomes opt-in |
+| AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | PARTIAL | In-memory API CSV all=666/TOP-K=K/single=1; string IDs, applied dates/method, formula safety and explicit target opt-in verified | Frontend export action and future experiment export |
 | AC-18 | Visual Acceptance | APP-05 through APP-10 | NOT_VERIFIED | Both 1280×720 reference images inspected; no application screenshots | Working UI at 1280×720, 1440×900, 1920×1080; keyboard/status accessibility, overflow and real actions |
-| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | CLI/readiness tests cover missing/hash/schema/source failures, partial/HTML transfers, unsafe archives and invalid geometry; independent analytics readiness | Actual API/UI model/basemap/training/empty states remain future work |
-| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Actual data-only clean checkout acquisition/build/geography/inference works; full application does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
+| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | CLI/readiness tests cover missing/hash/schema/source failures, partial/HTML transfers, unsafe archives and invalid geometry; independent analytics readiness | Backend structured validation/identity/integrity/missing/environment errors and independent workflows verified; UI/basemap/training states remain future work |
+| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Data bootstrap and backend-only empty checkout startup/analytics/missing replay plus generated-copy replay verified; frontend/full application does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
 | AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Current Windows CPython 3.11.7 smoke and recorded ML environment only | Actual application training/load/inference on Windows and macOS/Apple Silicon with Python/Node versions recorded |
-| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-02 regressions plus APP-03 acquisition/temporal/readiness/geometry unit cases and real reconstruction/inference/idempotence integrations pass; exact totals in APP-03 evidence | API tests, Vitest/Playwright and full application integration/visual/platform testing |
+| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-02 regressions plus APP-03 acquisition/temporal/readiness/geometry unit cases and real reconstruction/inference/idempotence integrations pass; exact totals in APP-03 evidence | APP-04 API/full Python regression and live TCP smoke pass (counts in evidence); Vitest/Playwright and full application/visual/platform checks remain |
 | AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation documentation plus actual ML_CORE interfaces/examples, test commands, limitations and APP-02 evidence | Actual application README/Quick Start/screenshots, ethics/privacy, backlog and resume bullets |
 | AC-24 | Final Repository Integrity | APP-01, APP-11 | PARTIAL | APP-02 scope/secret/link checks; no datasets or official results changed; separate pinned test dependencies; Git state inspected | Final release dependency/publication review; historical source-data permissions and source-code licence decision remain open |
 
-Totals: 12 `PARTIAL`, 8 `NOT_VERIFIED`, 0 `BLOCKED`, 4 `PASSED`.
+Totals: 16 `PARTIAL`, 4 `NOT_VERIFIED`, 0 `BLOCKED`, 4 `PASSED`.
 AC-04/05 certify the standalone APP-03 data/geography contracts. AC-20 remains
 unverified because data-only clean-checkout success does not certify a full
 application launch. Historical acquisition dates and redistribution review stay
@@ -124,7 +125,8 @@ Actual checks: `python -m pytest -q -m "not integration"`, full `python -m pytes
 registered/before-after fingerprints, source imports, `pip check`, local links,
 stage/criterion registers, framework/write-boundary and secret/path scans.
 Detailed results/timing/environment are in [APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
-[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json).
+[Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json),
+[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json).
 All required local datasets/references are present. No required check is skipped.
 
 The initial archived-day percentile check exposed the default CSV parser's 1-ULP
@@ -199,3 +201,57 @@ release issues. No technical APP-03 data recovery blocker remains. All source an
 generated datasets, detailed predictions, GeoJSON, caches and private evidence stay
 outside Git. The standing user instruction authorizes commit/push for this stage.
 Stop before APP-04 until separately assigned.
+
+
+## APP-04 completion record
+
+APP-04 is **VERIFIED**. `backend/` implements the FastAPI factory/lifespan, English
+Pydantic schemas/OpenAPI, bounded thread-safe lazy resources, settings and local
+Host/Origin/CORS boundaries, applied replay, details/history/explanation/outcomes,
+verified research analytics and in-memory CSV exports on 24 distinct paths.
+There are no frontend, training/job/experiment-management or general-launcher
+endpoints. `ROAD_RISK_EXPERIMENTS_DIR` is a validated reserved boundary only;
+APP-08 persistence is not claimed. Source/readiness and prepared-runtime overrides
+are operational; canonical corruption is never masked by generated data.
+
+Six HTTP API target dates cover 2019/2020 boundaries, interior dates and leap day:
+2019-01-02, 2019-06-15, 2019-12-31, 2020-01-02, 2020-02-29, 2020-12-31. All 3,996
+aligned rows match raw logit/probabilities and exact ranks/all five K. Additional
+actual missing-weather/no-positive days, baseline without artifact, generated
+layout, history cutoff, additive explanation, outcomes and CSV scopes pass.
+The standalone core verifier checks all 727,938 references with unchanged
+rtol=1e-9/atol=1e-10; existing full regression also exercises frozen retraining,
+CV and four custom families. Actual final counts/commands are in
+[audit/app04_verification.json](audit/app04_verification.json).
+
+A genuine Uvicorn process was called over localhost TCP from outside checkout
+CWD. Health/status/OpenAPI/models/dates/geography/predictions/details/analytics/
+exports work. An isolated tracked HEAD without ignored datasets/references/
+geography starts and serves verified aggregate analytics while replay explains
+missing inputs. A separate generated-only layout supports replay/curves without
+reference CSVs. This is backend-only verification, not AC-20 full application
+launch. The smoke harness stopped owned Windows process trees and verified closed
+ports. Warm uncached 666-row inference, TOP-K and details meet their measured
+backend targets; actual hardware/timings and payload sizes are in evidence.
+
+Backend requirements and transitive constraints are separate. A fresh
+`.venv-backend` has the unchanged nine direct ML versions plus the pinned backend
+stack and passes `pip check`; the research `.venv` is untouched and also passes.
+The historical platform lock is not claimed to be freshly recreated. Starlette's
+HTTPX TestClient deprecation warning remains documented; the compatible pinned
+HTTPX tests pass. No telemetry SDK/exporter or hidden data acquisition is used.
+
+The 239-file protected baseline has 235 identical files. Only four documented
+hash-preserving adapters changed: confined prepared-runtime reads in storage,
+readiness/geography, and generated cohort selection in daily inference. All
+scientific inputs, official artifacts/config/manifests/datasets/reports, original
+dependencies, notebooks, README/spec/roadmap/design remain unchanged. No research
+outputs, geometry, detailed predictions, caches or private evidence are committed.
+
+Remaining limits: unresolved publication/redistribution and source-code licence
+review, contemporary geometry without historical-continuity proof, excluded
+snapshots/detailed references absent after clone, no macOS/Apple Silicon check,
+frontend/visual/user-state acceptance, training lifecycle and complete application
+launch. UI-dependent criteria remain PARTIAL. The API contracts are ready for a
+separately assigned APP-05. Stop before APP-05. The standing user instruction
+requires commit/push after verification; the enclosing commit delivers this stage.

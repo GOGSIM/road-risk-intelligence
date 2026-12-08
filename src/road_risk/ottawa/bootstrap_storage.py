@@ -20,6 +20,15 @@ def runtime_path(context: ResearchContext, relative: str) -> Path:
     return path
 
 
+def prepared_runtime(context: ResearchContext, directory=None) -> Path:
+    """Resolve an optional read root inside ignored runtime storage (APP-04)."""
+    root = runtime_path(context, "")
+    path = root if directory is None else Path(directory).resolve()
+    if not path.is_relative_to(root):
+        raise ContractError("Prepared-data read root escapes repository runtime")
+    return path
+
+
 def atomic_bytes(path: Path, payload: bytes) -> None:
     """Replace a designated runtime file only after a complete, flushed write."""
     path.parent.mkdir(parents=True, exist_ok=True)

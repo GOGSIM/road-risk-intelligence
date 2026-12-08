@@ -1,0 +1,6 @@
+# APP-04 application/test HTTP dependencies. Original ML pins remain authoritative.
+-c requirements-backend-constraints.txt
+fastapi==0.165.2
+pydantic==2.14.4
+uvicorn==0.56.0
+httpx==0.28.1
