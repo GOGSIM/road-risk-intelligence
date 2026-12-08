@@ -1,0 +1,542 @@
+{
+  "stage": "APP-05",
+  "status": "VERIFIED",
+  "verified_at": "2026-12-08T17:29:05.074196+00:00",
+  "scope": "Frontend foundation only; APP-06 through APP-11 not started by this change",
+  "baseline": {
+    "branch": "main",
+    "head": "95c34e361e6d2d06b052455407b303ef1aae9189",
+    "upstream": "origin/main",
+    "initial_working_tree": "clean",
+    "remote_matched_baseline": true,
+    "prerequisites": "APP-01 through APP-04 VERIFIED; no existing frontend implementation"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.11.7",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "browser": "Chromium / Chrome for Testing 159.0.8154.6, Playwright build 1255",
+    "dependency_versions": {
+      "class-variance-authority": "0.7.1",
+      "clsx": "2.1.1",
+      "lucide-react": "1.89.0",
+      "radix-ui": "1.8.4",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwind-merge": "3.7.3",
+      "@eslint/js": "10.0.1",
+      "@playwright/test": "1.65.2",
+      "@tailwindcss/vite": "4.3.5",
+      "@testing-library/jest-dom": "8.0.0",
+      "@testing-library/react": "16.3.3",
+      "@testing-library/user-event": "14.6.14",
+      "@types/node": "26.6.11",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "@vitejs/plugin-react": "6.3.1",
+      "eslint": "10.16.0",
+      "eslint-plugin-react-hooks": "7.1.1",
+      "globals": "17.15.0",
+      "jsdom": "31.0.1",
+      "openapi-typescript": "7.13.0",
+      "shadcn": "4.24.1",
+      "tailwindcss": "4.3.5",
+      "typescript": "5.9.3",
+      "typescript-eslint": "8.75.0",
+      "vite": "8.4.2",
+      "vitest": "5.1.2"
+    },
+    "package_lock_sha256": "23fbaa65a7debd60d98ca7f7b0e1b317aad9bf4ec873ec0927c084ed928c04ac",
+    "force_or_legacy_peer_dependencies": false,
+    "npm_ci": "PASS; 504 packages installed, 511 audited, zero vulnerabilities",
+    "pip_check_backend": "PASS: No broken requirements found",
+    "backend_environment": ".venv-backend; original ML pins and historical lock unchanged",
+    "macos_verified": false
+  },
+  "implementation": {
+    "pages": [
+      "Risk Explorer shell (default)",
+      "Model Lab / Overview",
+      "Model Lab / Experiments (planned)",
+      "Model Lab / Features (planned)",
+      "Model Lab / Calibration (planned)",
+      "Model Lab / Validation (planned)"
+    ],
+    "shared_ui_source_components": 16,
+    "typescript": "strict, noUncheckedIndexedAccess, noUnusedLocals/noUnusedParameters; no explicit any",
+    "api_contracts": {
+      "source": "Pydantic factory OpenAPI",
+      "path_count": 24,
+      "paths": [
+        "/api/v1/dates",
+        "/api/v1/evaluation",
+        "/api/v1/evaluation/comparison",
+        "/api/v1/evaluation/curves",
+        "/api/v1/evaluation/errors",
+        "/api/v1/evaluation/experiments",
+        "/api/v1/evaluation/probability-metrics",
+        "/api/v1/evaluation/top-k",
+        "/api/v1/evaluation/validation",
+        "/api/v1/exports",
+        "/api/v1/features",
+        "/api/v1/intersections",
+        "/api/v1/intersections/{intersection_id}/history",
+        "/api/v1/models",
+        "/api/v1/models/{model_id}/coefficients",
+        "/api/v1/predictions",
+        "/api/v1/predictions/{prediction_id}",
+        "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}",
+        "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/explanation",
+        "/api/v1/predictions/{prediction_id}/intersections/{intersection_id}/history",
+        "/api/v1/predictions/{prediction_id}/outcomes",
+        "/api/v1/predictions/{prediction_id}/top-k",
+        "/api/v1/status",
+        "/health"
+      ],
+      "schema_sha256": "8a3bf987a65c8a6d222b322028c5b7bcc485e08a87d50dfba1dd15bb15978100",
+      "foundation_runtime_validation": true,
+      "future_methods": "Compile-time typed; not automatically called or claimed as future UI integration",
+      "client_methods": [
+        "health",
+        "status",
+        "models",
+        "dates",
+        "intersections",
+        "predict",
+        "applied",
+        "topK",
+        "details",
+        "explanation",
+        "outcomes",
+        "history",
+        "appliedHistory",
+        "evaluation",
+        "curves",
+        "evaluationTopK",
+        "errors",
+        "comparison",
+        "experiments",
+        "validation",
+        "probabilityMetrics",
+        "features",
+        "coefficients",
+        "exportCsv"
+      ]
+    },
+    "automatic_api_paths": [
+      "/health",
+      "/api/v1/status",
+      "/api/v1/models"
+    ],
+    "health_poll_ms": 5000,
+    "request_timeout_ms": 20000,
+    "cancellation_and_stale_response_protection": true,
+    "localhost_binding": [
+      "127.0.0.1:8000",
+      "127.0.0.1:5173"
+    ],
+    "backend_changes": false,
+    "new_ml_or_map_chart_training_dependencies": false
+  },
+  "commands": [
+    {
+      "cwd": "frontend",
+      "command": "npm ci",
+      "result": "PASS"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run api:generate",
+      "result": "PASS; regenerated 24 actual paths without data acquisition/model load/fit"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run typecheck",
+      "result": "PASS"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run lint",
+      "result": "PASS"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run test -- --reporter=default --reporter=json --outputFile=../.runtime/verification/app05/vitest-results.json",
+      "result": "49 passed, 0 failed, 0 skipped"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run build",
+      "result": "PASS; 2344 modules, 1.03 seconds Vite build; JS 437.65 kB (gzip 135.74), CSS 56.30 kB (gzip 10.92)"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run dev",
+      "result": "PASS; genuine Vite process started/stopped by Playwright service fixture"
+    },
+    {
+      "cwd": ".",
+      "command": ".\\.venv-backend\\Scripts\\python.exe -m backend",
+      "result": "PASS; genuine Uvicorn processes started/stopped by owned service fixture"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npx --no-install playwright install chromium",
+      "result": "PASS; required browser installed (initial CDN mirror failure recovered by installer)"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run test:browser",
+      "result": "3 passed, 0 failed, 0 skipped, 0 flaky; no retries"
+    },
+    {
+      "cwd": ".",
+      "command": ".\\.venv-backend\\Scripts\\python.exe -m pip check",
+      "result": "PASS"
+    },
+    {
+      "cwd": ".",
+      "command": ".\\.venv-backend\\Scripts\\python.exe -m pytest -q --junitxml=.runtime/verification/app05_backend_full.xml",
+      "result": "188 passed, 0 failed, 0 skipped; 1 existing deprecation warning"
+    },
+    {
+      "cwd": ".",
+      "command": ".\\.venv-backend\\Scripts\\python.exe -m pytest -q tests/test_backend_api.py tests/test_backend_boundaries.py --junitxml=.runtime/verification/app05_backend_targeted.xml",
+      "result": "54 passed, 0 failed, 0 skipped; 1 existing deprecation warning"
+    }
+  ],
+  "tests": {
+    "vitest": {
+      "files": 5,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 9.64,
+      "scope": "14 formatting, 13 API boundary, 10 readiness lifecycle, 5 shared controls, 7 application navigation/interaction cases"
+    },
+    "playwright": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "duration_seconds": 61.370436,
+      "normal_console_errors": 0,
+      "unhandled_page_errors": 0
+    },
+    "backend": {
+      "full": {
+        "passed": 188,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds": 226.659,
+        "warning": "Existing Starlette HTTPX TestClient deprecation; no test failure",
+        "evidence": ".runtime/verification/app05_backend_full.xml"
+      },
+      "targeted": {
+        "passed": 54,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration_seconds": 108.728,
+        "warning": "Existing Starlette HTTPX TestClient deprecation; no test failure",
+        "evidence": ".runtime/verification/app05_backend_targeted.xml"
+      }
+    }
+  },
+  "browser": {
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "layouts": [
+      {
+        "page": "risk",
+        "width": 1280,
+        "height": 720,
+        "scrollWidth": 1280,
+        "scrollHeight": 720,
+        "headerFits": true,
+        "mainFits": true
+      },
+      {
+        "page": "lab",
+        "width": 1280,
+        "height": 720,
+        "scrollWidth": 1280,
+        "scrollHeight": 720,
+        "headerFits": true,
+        "mainFits": true
+      },
+      {
+        "page": "risk",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "headerFits": true,
+        "mainFits": true
+      },
+      {
+        "page": "lab",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "headerFits": true,
+        "mainFits": true
+      },
+      {
+        "page": "risk",
+        "width": 1920,
+        "height": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "headerFits": true,
+        "mainFits": true
+      },
+      {
+        "page": "lab",
+        "width": 1920,
+        "height": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "headerFits": true,
+        "mainFits": true
+      }
+    ],
+    "visual_review": "Screenshots directly viewed; approved warm neutral layout, no fabricated map/metrics/predictions; pane scroll at 1280x720 is intentional",
+    "navigation_and_focus": "Both pages, five Model Lab sections, keyboard Tab/Enter, visible focus, skip link, dialog trapping and Escape focus return passed",
+    "drawer_controls": "Search, workflow category, files/workflows segmented radios, issues checkbox, automatic-health switch and accordion passed",
+    "fresh_session": {
+      "separate_chromium_process": true,
+      "both_pages_and_keyboard": true,
+      "stopped_only_owned_backend_tree": true,
+      "unavailable_detection_ms": 4467,
+      "retry_recovery_without_reload": true,
+      "time_origin_and_url_unchanged": true,
+      "expected_outage_console_errors": 1,
+      "outage_console_reason": "Expected health Vite proxy 502 after deliberate backend shutdown; no unhandled JavaScript errors"
+    },
+    "real_tracked_only": {
+      "ignoredDataAbsent": true,
+      "aggregateAnalytics": "READY",
+      "inference": "PREPARATION_REQUIRED",
+      "geography": "MISSING",
+      "initialModelLoad": "NOT_LOADED",
+      "missingArtifact": "MISSING"
+    },
+    "automatic_network": {
+      "requests_observed": 28,
+      "unique_paths": [
+        "/api/v1/models",
+        "/api/v1/status",
+        "/health"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "predictions_or_training_requests": 0,
+      "original_backend_model_load_state": "NOT_LOADED"
+    },
+    "services_stopped": true,
+    "ports_8000_and_5173_verified_free": true,
+    "screenshots": [
+      {
+        "path": ".runtime/verification/app05/backend-recovered.png",
+        "sha256": "92fd6934092c5bf1c6f0fe2faa8c58d4f83b3ea1647c9c3d5468c98b66a92134"
+      },
+      {
+        "path": ".runtime/verification/app05/backend-unavailable.png",
+        "sha256": "091d8e243f1522ed82f48b9063436951109c5d04f6b87ab54762fa0852b4ed2b"
+      },
+      {
+        "path": ".runtime/verification/app05/lab-1280x720.png",
+        "sha256": "2cc1814ec9e32dc9b0ed281b8567ea8db98511953a378607381dc6316059f295"
+      },
+      {
+        "path": ".runtime/verification/app05/lab-1440x900.png",
+        "sha256": "b771cea535c22630d58e1615e315a466cd18516381a6e527cf098c063ab4e283"
+      },
+      {
+        "path": ".runtime/verification/app05/lab-1920x1080.png",
+        "sha256": "bb1b11416dcb09e436694a0ceb8fa87b9745665c3dcecb1ad8f933700642f152"
+      },
+      {
+        "path": ".runtime/verification/app05/missing-model.png",
+        "sha256": "f0a1614eff984221df63da53461ce0c32f53b42501500de835b6df49d90c5d5a"
+      },
+      {
+        "path": ".runtime/verification/app05/partial-readiness.png",
+        "sha256": "6024b78f862188665c3a43216e7ed07d65a2023aeda996d22d8d9c5ae26d0418"
+      },
+      {
+        "path": ".runtime/verification/app05/readiness-controls.png",
+        "sha256": "4891a4e35fdcf9700832839d72153615c06ecd6989c6913c5103be72a00f318b"
+      },
+      {
+        "path": ".runtime/verification/app05/risk-1280x720.png",
+        "sha256": "34cfdc82b19001d840de441148e862a2c95ae97fefdb374fd1ac5ef4821c9f3b"
+      },
+      {
+        "path": ".runtime/verification/app05/risk-1440x900.png",
+        "sha256": "8895dfc6e09608a2b263af2834fd2aaff27b6d5a702845a4cb9a259ab39186d5"
+      },
+      {
+        "path": ".runtime/verification/app05/risk-1920x1080.png",
+        "sha256": "b0ccb51d1fb3ef7a3ca5d0b37ececf0f0da81c722f700ff87e4c8886b6edede7"
+      }
+    ],
+    "private_evidence_directory": ".runtime/verification/app05/",
+    "full_clean_clone_application_launch_claimed": false
+  },
+  "integrity": {
+    "protected_files": 258,
+    "unchanged": 258,
+    "changed": [],
+    "canonical_manifest_sha256_before": "1715b0dbd29b452050576b1e31bdde3c7d12cc85f1eb1c4dc7c67dbcd5ebfc2e",
+    "canonical_manifest_sha256_after": "1715b0dbd29b452050576b1e31bdde3c7d12cc85f1eb1c4dc7c67dbcd5ebfc2e",
+    "selected_files": {
+      "artifacts/ottawa/ottawa_v2_lr_01.joblib": {
+        "before": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+        "after": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b"
+      },
+      "artifacts/ottawa/ottawa_v2_lr_01_metadata.json": {
+        "before": "90391dce7b42669ca6cb0e157acfdb42fd7e30142f66c7402a65dbc922b4272f",
+        "after": "90391dce7b42669ca6cb0e157acfdb42fd7e30142f66c7402a65dbc922b4272f"
+      },
+      "configs/ottawa/data_manifest_v2.json": {
+        "before": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d",
+        "after": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d"
+      },
+      "configs/ottawa/environment_v2.json": {
+        "before": "337be7fc84fd46bd5e3446c9f4da54c117213af97694b4cc0eb575f1bcce0529",
+        "after": "337be7fc84fd46bd5e3446c9f4da54c117213af97694b4cc0eb575f1bcce0529"
+      },
+      "configs/ottawa/frozen_model_config_v2.json": {
+        "before": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20",
+        "after": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20"
+      },
+      "configs/ottawa/selected_model_config.json": {
+        "before": "5bbb4632bebe1ba076da1f1dc54bf4130569194e908fcd536c1a8c06bd54368d",
+        "after": "5bbb4632bebe1ba076da1f1dc54bf4130569194e908fcd536c1a8c06bd54368d"
+      },
+      "configs/ottawa/selected_model_config_v2.json": {
+        "before": "14b6347e78b60a07750a4922f6afc36e37a0fb5d8e4b9e4a58025311911ae37c",
+        "after": "14b6347e78b60a07750a4922f6afc36e37a0fb5d8e4b9e4a58025311911ae37c"
+      },
+      "docs/APPLICATION_SPEC.md": {
+        "before": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3",
+        "after": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3"
+      },
+      "docs/design/model_lab.png": {
+        "before": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21",
+        "after": "70e05d058ab7a8165025ea6a992dafd53b589758cb310385eb60453b0ef4cf21"
+      },
+      "docs/design/risk_explorer.png": {
+        "before": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411",
+        "after": "ec496687a2fe2669e4e067c0f96c8ab8024bef2776a46acb64b6fd7e01219411"
+      },
+      "docs/IMPLEMENTATION_ROADMAP.md": {
+        "before": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8",
+        "after": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8"
+      },
+      "README.md": {
+        "before": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03",
+        "after": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03"
+      },
+      "requirements-backend-constraints.txt": {
+        "before": "1f41e12b8a784d1fcb24de8f841ec8087e1be14283a2c74fe95bf206e27a2a09",
+        "after": "1f41e12b8a784d1fcb24de8f841ec8087e1be14283a2c74fe95bf206e27a2a09"
+      },
+      "requirements-backend.txt": {
+        "before": "9b870e02f3154b4ba1a9dd9297ea7d9f9f18247657acbedf0b5a5fcf78c35fe8",
+        "after": "9b870e02f3154b4ba1a9dd9297ea7d9f9f18247657acbedf0b5a5fcf78c35fe8"
+      },
+      "requirements-dev.txt": {
+        "before": "1c0823dda2de2287801fb7b253b6c887de0d0e098a04e4fdc063bb13f9ea2b7b",
+        "after": "1c0823dda2de2287801fb7b253b6c887de0d0e098a04e4fdc063bb13f9ea2b7b"
+      },
+      "requirements-ottawa-lock-win32-py311.txt": {
+        "before": "2b5bba6c99897b4ef0d2e25e3fa711df5eb41120daf9dd72b9fea94908860d55",
+        "after": "2b5bba6c99897b4ef0d2e25e3fa711df5eb41120daf9dd72b9fea94908860d55"
+      },
+      "requirements-ottawa.txt": {
+        "before": "c6e0473a740bec07d96bd094a94386dd2165c32f1daf963edd033e05709bbe14",
+        "after": "c6e0473a740bec07d96bd094a94386dd2165c32f1daf963edd033e05709bbe14"
+      }
+    },
+    "full_private_manifest": ".runtime/verification/app05/protected-fingerprints.json",
+    "preserved": "Toronto/Ottawa core, entire backend, official model/config/manifests/datasets/reports/notebooks, original dependencies, README, spec, roadmap and design images",
+    "excluded_assets_committed": false
+  },
+  "acceptance": {
+    "APP-05": "VERIFIED",
+    "AC-01": "Existing PASSED retained; all protected inputs unchanged and backend full regression passes",
+    "AC-18": "PARTIAL overall; foundation layouts and accessible interactions VERIFIED",
+    "AC-19": "PARTIAL overall; foundation partial/offline/missing-model/error/retry/cancellation/stale state portions VERIFIED",
+    "AC-22": "PARTIAL overall; foundation automated tests and backend regressions VERIFIED",
+    "AC-20": "NOT_VERIFIED: tracked-only readiness fixture does not establish full application launch",
+    "AC-21": "NOT_VERIFIED: no macOS/Apple Silicon execution",
+    "APP-06": "Prerequisites ready; not started"
+  },
+  "development_corrections": [
+    "Removed accidental new root npm-init file before implementation; repository root package files unchanged",
+    "Adjusted CLI-generated class helper imports and removed unused CLI-added cn dependency",
+    "Corrected test selectors for Radix radio roles and actual workflow labels",
+    "Isolated missing-model fixture in its own browser context so intentional fixture restart cannot be mistaken for an unexpected console error"
+  ],
+  "limitations": [
+    "APP-06 map, prediction/selection/details/outcomes/export UI not implemented",
+    "APP-07 analytical dashboards and APP-08 training/job interfaces not implemented",
+    "General launcher and complete clean-clone application acceptance remain future stages",
+    "Layer-specific publication and redistribution permissions remain under review",
+    "Contemporary geometry does not establish historical continuity",
+    "Ignored snapshots, geometry and detailed reference predictions are absent from a clean clone",
+    "Windows-only verification; no macOS/Apple Silicon claim",
+    "Existing overall source-code licence decision and TestClient HTTPX deprecation remain open"
+  ],
+  "delivery": {
+    "standing_user_authorization": "Commit and normal push after completed verification",
+    "branch": "main",
+    "commit_message": "feat: establish React frontend and approved application design system",
+    "commit_identity": "Enclosing commit; git log -1 --format=%H -- frontend/package.json",
+    "excluded_paths": [
+      "node_modules",
+      "dist",
+      ".runtime",
+      "datasets",
+      "GeoJSON",
+      "detailed prediction references"
+    ],
+    "remote_push_verification": "Recorded in final chat delivery after commit; cannot embed the enclosing commit hash in its own content"
+  },
+  "review": {
+    "scope": "57 new files and two documentation updates reviewed before staging",
+    "secret_and_absolute_private_path_scan": "PASS; zero findings",
+    "local_documentation_links": "PASS",
+    "diff_check": "PASS",
+    "lockfile_matches_exact_direct_pins": true,
+    "ui_components": 16,
+    "stage_register_rows": 11,
+    "acceptance_register_rows": 24,
+    "acceptance_totals": {
+      "PASSED": 4,
+      "PARTIAL": 17,
+      "NOT_VERIFIED": 3,
+      "BLOCKED": 0
+    }
+  }
+}

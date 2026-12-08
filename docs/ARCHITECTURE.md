@@ -5,7 +5,8 @@ Official model: `ottawa_v2_lr_01`. This document specifies future implementation
 APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
 Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
 official WGS84 geometry. APP-04 implements the local backend and REST API;
-there is still no frontend or complete executable web application.
+APP-05 implements the React frontend foundation and actual local readiness.
+The full prediction/analytics/training application is not yet implemented.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -25,7 +26,9 @@ geography modules implement APP-03. Application data/basemap settings live under
 dependencies, validated settings, bounded resource ownership, applied prediction
 and verified report services. [BACKEND_API.md](BACKEND_API.md) records real
 contracts/commands and [APP-04 evidence](audit/app04_verification.json) records
-actual checks. No frontend or experiment manager exists.
+actual checks. `frontend/` now implements the APP-05 shell, adapted shared
+components and typed boundary; no experiment manager exists. See
+[FRONTEND_FOUNDATION.md](FRONTEND_FOUNDATION.md).
 
 ## Layers and dependency direction
 
@@ -42,8 +45,9 @@ flowchart LR
 ```
 
 The ML Core, data bootstrap, geographic metadata, local backend, research storage
-and verification scripts exist. Frontend, durable job/runtime management and the
-worker remain planned. The worker will be a
+and verification scripts exist. The frontend foundation exists; its map,
+prediction workflows and analytical dashboards, durable job/runtime management
+and the worker remain planned. The worker will be a
 local child process within one product;
 no queue service, database, container or public hosting is required.
 
@@ -68,7 +72,7 @@ Keep the research layout and extend it only when each stage needs working code:
 src/road_risk/             existing package; preserve Toronto modules
   ottawa/                 implemented framework-independent Ottawa ML Core
 backend/                  implemented APP-04 FastAPI layer; no job endpoints
-frontend/                 proposed APP-05 React/TypeScript/Vite project
+frontend/                 implemented APP-05 React/TypeScript/Vite foundation
 scripts/                  existing artifact/core verifiers; future bootstrap/launcher
 tests/                    implemented Python unit/research integration tests
 docs/                     requirements, design references, architecture and status
@@ -86,6 +90,8 @@ APP-01 added only `docs/` and ignore rules. APP-02 extends the existing source
 package, adds Python tests and a core verifier, and uses `.runtime/verification/`.
 APP-03 adds `configs/application/`, `scripts/prepare_data.py`, preparation tests
 and isolated acquisition/generated/geography storage under `.runtime/`.
+APP-04 adds `backend/`; APP-05 adds `frontend/` with pages, shared/UI components,
+API contracts/client, hooks, styles, unit tests and owned-service browser tests.
 Other proposed paths remain unscaffolded. Reusing `src` avoids a second ML package.
 The Ottawa namespace distinguishes its collision target and string identifiers
 from Toronto KSI logic without relocating historical code. Root `experiments/`
@@ -244,12 +250,17 @@ transitive-lock installation or introduce another conflicting ML declaration.
 Keep application testing dependencies separately recorded. A new compatibility
 conflict requires investigation before changing the research environment.
 
-APP-05 selects compatible React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide,
-MapLibre, Plotly and react-plotly versions, commits a frontend lockfile, and checks
-the chosen Node engine requirements. Node and npm are present locally, but their
-presence is not a certified frontend toolchain. Pin the supported Node version
-at that stage. Add Vitest and Playwright with the frontend; add Pytest with
-meaningful core/API tests. Do not install application libraries during APP-01.
+APP-05 pins Node 26.13.0/npm 11.20.0 and compatible React, strict TypeScript,
+Vite, Tailwind, shadcn/Radix, Lucide, Vitest and Playwright in the frontend lockfile.
+MapLibre and Plotly remain future-stage dependencies. The verified development
+setup runs Vite on 127.0.0.1:5173 and the unchanged FastAPI backend on :8000;
+Vite proxies only the API and health paths. There is no general launcher yet.
+The generated client covers all 24 Pydantic OpenAPI paths; the mounted foundation
+requests only health/status/models. Cancellation, generation checks, bounded
+request timeouts and independent workflow/model/artifact states live in the
+frontend readiness provider. Lightweight health polling cannot cause inference.
+No ML computation or data/model file access is duplicated in React. See the
+[frontend guide](FRONTEND_FOUNDATION.md) for regeneration, controls and tests.
 
 APP-04 provides `python -m backend` (backend only) or Uvicorn's factory command;
 see [BACKEND_API.md](BACKEND_API.md). APP-09 targets

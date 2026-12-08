@@ -4,12 +4,12 @@ Last verification date: 2026-12-08.
 
 | Field | Verified state |
 | --- | --- |
-| Application version | V1.0 target; backend API 1.0 implemented, no complete application release. Existing Python package metadata is 0.1.0. |
+| Application version | V1.0 target; backend API 1.0 and frontend foundation 0.1.0 implemented; no complete application release. Python package metadata remains 0.1.0. |
 | Official model version | `ottawa_v2_lr_01` |
-| Current stage | APP-04 — VERIFIED; stopped before APP-05 |
-| Current stage baseline | `main`, `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; clean tracked/staged/untracked state before APP-04; upstream/remote matched. Earlier baselines remain in their audits. |
-| Current repository state | APP-01–03 are committed/pushed. APP-04 provides a verified local backend/API and separate tested backend environment; no frontend or training-job manager. The subsequent chat-wide user instruction authorizes commit and push after completed work, superseding the task's automatic-commit restriction. |
-| Current stage commit identity | APP-04 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- backend/app.py`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
+| Current stage | APP-05 — VERIFIED; stopped before APP-06 |
+| Current stage baseline | `main`, `95c34e361e6d2d06b052455407b303ef1aae9189`; clean staged/unstaged/untracked state before APP-05; upstream/remote matched. Earlier baselines remain in their audits. |
+| Current repository state | APP-01–04 are committed/pushed. APP-05 supplies a verified frontend shell, shared design system, typed API client and actual readiness. Prediction/map/analytics/training UI and general launcher remain future work. The standing chat-wide instruction authorizes commit and push after verified work. |
+| Current stage commit identity | APP-05 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- frontend/package.json`. APP-04: `95c34e361e6d2d06b052455407b303ef1aae9189`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
 
 Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [repository audit](REPOSITORY_AUDIT.md), [architecture](ARCHITECTURE.md),
@@ -18,7 +18,8 @@ Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.
 [data availability](audit/app01_data_availability.csv), [ML Core](ML_CORE.md),
 [APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
 [Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json),
-[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json).
+[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json),
+[Frontend foundation](FRONTEND_FOUNDATION.md), [APP-05 evidence](audit/app05_verification.json).
 
 ## Stage register
 
@@ -31,13 +32,13 @@ work. The issue column records concrete constraints for that work.
 | APP-01 | Repository Audit & Application Foundation | VERIFIED | Completed Ottawa V2 research | Historical APP-01 audit/evidence; 62 hash checks and daily smoke | Release/geometry/platform limits recorded | `e163c39e26384f7225c8ba74b367914ffe70e8d6` |
 | APP-02 | Reusable ML Core | VERIFIED | APP-01 | 62 passing Pytest cases; 727,938 loaded-artifact and 727,938 retrained rows; exact ranking/TOP-K; all 20 features on 971,028 rows; real temporal CV and four custom families | No APP-02 blocker; APP-03 now supplies data preparation/geometry. Cross-platform application checks remain future work | `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6` |
 | APP-03 | Data Bootstrap & Geographic Data | VERIFIED | APP-01, APP-02 | Clean checkout: 16 official raw acquisitions, five byte-identical reconstructions, 666 WGS84 points; 727,938 row-reference comparisons in original workspace; CLI/idempotence/error tests | No local technical blocker. Layer-specific redistribution, current geometry continuity, provider availability and platform/application checks remain limited | `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30` |
-| APP-04 | Backend & REST API | VERIFIED | APP-02, APP-03 | Typed contracts on 24 paths; real 666-row HTTP predictions; 3,996 date-aligned API/reference rows; full 727,938-row standalone core regression; genuine Uvicorn/empty checkout/generated layout/performance checks | No APP-04 technical blocker. UI, jobs, full launch/platform and publication review remain future work | Enclosing API commit; locator above |
-| APP-05 | Frontend Foundation & Design System | NOT_STARTED | APP-01, APP-04 API contracts | Both design references visually inspected | Compatible package versions/Node engine, React/Vite project, typed client, adapted design system | — |
+| APP-04 | Backend & REST API | VERIFIED | APP-02, APP-03 | Typed contracts on 24 paths; real 666-row HTTP predictions; 3,996 date-aligned API/reference rows; full 727,938-row standalone core regression; genuine Uvicorn/empty checkout/generated layout/performance checks | No APP-04 technical blocker. Full UI, jobs, launch/platform and publication review remain future work | `95c34e361e6d2d06b052455407b303ef1aae9189` |
+| APP-05 | Frontend Foundation & Design System | VERIFIED | APP-01, APP-04 API contracts | Strict typed client on 24 paths; actual health/status/models; 49 Vitest and 3 real Playwright tests; three desktop layouts; fresh-browser outage/Retry recovery; backend 188 full / 54 targeted regressions | No APP-05 technical blocker; future map/analytics/jobs, full launch and cross-platform/release verification remain | Enclosing frontend commit; locator above |
 | APP-06 | Risk Explorer | NOT_STARTED | APP-03, APP-04, APP-05 | Requirements and layout sources identified | Real map, historical prediction state, ranking synchronization, baseline, details, outcomes and export | — |
 | APP-07 | Model Lab Analytics | NOT_STARTED | APP-04, APP-05 | Existing report sources mapped | Real metrics/curves, period distinctions, coefficients, calibration and diagnostics UI | — |
 | APP-08 | Model Lab Training & Experiments | NOT_STARTED | APP-02, APP-04, APP-05, APP-07 | Research training sources mapped; isolation rules documented | One real subprocess job, cancellation/recovery, reproduction, four custom families and persistence | — |
 | APP-09 | Quick Launch & Integration | NOT_STARTED | APP-03 through APP-08 | Target launcher/bootstrap contracts documented only | Implement commands, pinned installation, permitted data preparation and single local server entry point | — |
-| APP-10 | Testing & Cross-Platform Verification | NOT_STARTED | APP-09 | Existing Windows ML evidence only; no application tests | Pytest/Vitest/Playwright, visual/performance acceptance, clean clone and actual Windows/macOS including Apple Silicon runs | — |
+| APP-10 | Testing & Cross-Platform Verification | NOT_STARTED | APP-09 | Windows ML/API and frontend-foundation tests; no complete application/platform acceptance | Pytest/Vitest/Playwright, visual/performance acceptance, clean clone and actual Windows/macOS including Apple Silicon runs | — |
 | APP-11 | Final Portfolio Release | NOT_STARTED | APP-10 | Research README and application foundation exist | Final README/screenshots, ethics/privacy, backlog, resume bullets, source-code licence decision, historical publication issue and all acceptance checks | — |
 
 ## Application acceptance register
@@ -67,15 +68,15 @@ remain partial or unverified.
 | AC-15 | Custom Experiments | APP-02, APP-08, APP-10 | PARTIAL | Four supported families trained on real 2017 data and evaluated only on 2018; bounded parameters/features validated; raw outputs carry no official calibrator | APP-08 forms, jobs, persistence and experiment comparison/export integration |
 | AC-16 | Training Job Management | APP-08, APP-10 | NOT_VERIFIED | Planned subprocess/storage conventions | One active job, responsiveness, actual cancellation, errors, restart recovery and durable history |
 | AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | PARTIAL | In-memory API CSV all=666/TOP-K=K/single=1; string IDs, applied dates/method, formula safety and explicit target opt-in verified | Frontend export action and future experiment export |
-| AC-18 | Visual Acceptance | APP-05 through APP-10 | NOT_VERIFIED | Both 1280×720 reference images inspected; no application screenshots | Working UI at 1280×720, 1440×900, 1920×1080; keyboard/status accessibility, overflow and real actions |
-| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | CLI/readiness tests cover missing/hash/schema/source failures, partial/HTML transfers, unsafe archives and invalid geometry; independent analytics readiness | Backend structured validation/identity/integrity/missing/environment errors and independent workflows verified; UI/basemap/training states remain future work |
-| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Data bootstrap and backend-only empty checkout startup/analytics/missing replay plus generated-copy replay verified; frontend/full application does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
+| AC-18 | Visual Acceptance | APP-05 through APP-10 | PARTIAL | APP-05 shell and shared components inspected at 1280×720, 1440×900, 1920×1080; no page overflow/header overlap; keyboard focus/dialog controls and actual readiness verified | Full Risk Explorer/maps/details and Model Lab dashboards/forms remain APP-06–10 |
+| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | CLI/readiness tests cover missing/hash/schema/source failures, partial/HTML transfers, unsafe archives and invalid geometry; independent analytics readiness | APP-04 structured errors plus APP-05 real partial/missing-model/offline UI and fresh-browser Retry without reload verified; basemap/prediction/training-specific UI states remain future work |
+| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Data bootstrap, backend empty-checkout/generated-copy checks and APP-05 tracked-only readiness UI verified; full application launcher does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
 | AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Current Windows CPython 3.11.7 smoke and recorded ML environment only | Actual application training/load/inference on Windows and macOS/Apple Silicon with Python/Node versions recorded |
-| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-02 regressions plus APP-03 acquisition/temporal/readiness/geometry unit cases and real reconstruction/inference/idempotence integrations pass; exact totals in APP-03 evidence | APP-04 API/full Python regression and live TCP smoke pass (counts in evidence); Vitest/Playwright and full application/visual/platform checks remain |
+| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-02 regressions plus APP-03 acquisition/temporal/readiness/geometry unit cases and real reconstruction/inference/idempotence integrations pass; exact totals in APP-03 evidence | APP-05: 188 full Python, 54 targeted, 49 Vitest, 3 real Playwright passed with zero failed/skipped; full later-stage application and independent platform checks remain |
 | AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation documentation plus actual ML_CORE interfaces/examples, test commands, limitations and APP-02 evidence | Actual application README/Quick Start/screenshots, ethics/privacy, backlog and resume bullets |
 | AC-24 | Final Repository Integrity | APP-01, APP-11 | PARTIAL | APP-02 scope/secret/link checks; no datasets or official results changed; separate pinned test dependencies; Git state inspected | Final release dependency/publication review; historical source-data permissions and source-code licence decision remain open |
 
-Totals: 16 `PARTIAL`, 4 `NOT_VERIFIED`, 0 `BLOCKED`, 4 `PASSED`.
+Totals: 17 `PARTIAL`, 3 `NOT_VERIFIED`, 0 `BLOCKED`, 4 `PASSED`.
 AC-04/05 certify the standalone APP-03 data/geography contracts. AC-20 remains
 unverified because data-only clean-checkout success does not certify a full
 application launch. Historical acquisition dates and redistribution review stay
@@ -126,7 +127,8 @@ registered/before-after fingerprints, source imports, `pip check`, local links,
 stage/criterion registers, framework/write-boundary and secret/path scans.
 Detailed results/timing/environment are in [APP-02 evidence](audit/app02_verification.json), [Data Bootstrap](DATA_BOOTSTRAP.md),
 [Geographic Data](GEOGRAPHIC_DATA.md), [APP-03 evidence](audit/app03_verification.json),
-[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json).
+[Backend API](BACKEND_API.md), [APP-04 evidence](audit/app04_verification.json),
+[Frontend foundation](FRONTEND_FOUNDATION.md), [APP-05 evidence](audit/app05_verification.json).
 All required local datasets/references are present. No required check is skipped.
 
 The initial archived-day percentile check exposed the default CSV parser's 1-ULP
@@ -255,3 +257,48 @@ frontend/visual/user-state acceptance, training lifecycle and complete applicati
 launch. UI-dependent criteria remain PARTIAL. The API contracts are ready for a
 separately assigned APP-05. Stop before APP-05. The standing user instruction
 requires commit/push after verification; the enclosing commit delivers this stage.
+
+## APP-05 completion record
+
+APP-05 is **VERIFIED**. The clean main baseline was APP-04 commit
+`95c34e361e6d2d06b052455407b303ef1aae9189`. `frontend/` now contains the React
+shell, strict TypeScript generated contracts/client for all 24 existing API
+paths, adapted warm-neutral shadcn/Radix controls, hash navigation, both workspace
+layouts and independent real readiness. Only health/status/models are requested
+by mounted UI. Training input readiness is not presented as an implemented API;
+NOT_LOADED is expected. Cancellation, stale responses, loading, missing inputs,
+artifact integrity, offline errors and retry have explicit behavior.
+
+The exact Node 26.13.0/npm 11.20.0 toolchain and dependency lock pass `npm ci`,
+OpenAPI generation, typecheck, lint, 49 Vitest tests and production build. Real
+Chromium checks pass all three scenarios: primary navigation/controls/layouts;
+a separate new Chromium process with keyboard checks, owned-backend shutdown and
+Retry recovery without reload; and tracked-only/missing-artifact fixtures with
+independent aggregate readiness. There are zero final failed/skipped/flaky tests.
+All six page/viewport combinations fit 1280×720, 1440×900 and 1920×1080 without
+global overflow or header overlap; panel scrolling remains intentional. Private
+screenshots, logs and network evidence are under `.runtime/verification/app05/`.
+The deliberate backend outage produces the expected failed health/502 resource
+message; normal scenarios have no console errors and all have no page errors.
+No prediction/training request occurs; the original server stays NOT_LOADED.
+Owned services are stopped and their listener ports checked closed.
+
+Backend `pip check` passes. The unchanged backend's full suite has **188 passed**,
+with **54 passed** in the separately required API/boundary suite. Both have zero
+failed/skipped and the existing documented HTTPX TestClient deprecation warning.
+All **258 protected files** are byte-identical to the APP-05 baseline, including
+backend/core, official models/config/manifests/datasets/reports, Toronto modules,
+notebooks, ML dependencies, README, specification, roadmap and both design PNGs.
+No backend fixes or ML/environment changes were necessary.
+
+AC-18/19/22 remain **PARTIAL** overall, with their foundation portions verified.
+Full application/launcher, map and prediction state, actual analytical dashboards,
+training jobs, platform checks and final release are unimplemented later stages.
+Publication/redistribution and overall licence review remain open; geometry is
+contemporary, and excluded datasets/geometry/detailed references are absent from
+a clean clone. Tracked-only readiness is not full clean-clone application launch.
+No excluded assets or runtime evidence are committed. The standing instruction
+authorizes commit/push after verification. APP-06 prerequisites are ready; this
+stage stops before APP-06. Commands, actual totals, hashes, screenshots and limits
+are recorded in [the frontend guide](FRONTEND_FOUNDATION.md) and
+[APP-05 evidence](audit/app05_verification.json).
