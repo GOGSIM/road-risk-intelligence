@@ -130,7 +130,12 @@ def archive(svc:Service): return svc[2].bundle(["final/experiment_archive.csv"])
 
 
 @router.get("/evaluation/validation",response_model=s.ReportBundle)
-def validation(svc:Service): return svc[2].bundle(["logistic_extended_cv.csv","decision_tree_extended_cv.csv","random_forest_extended_cv.csv","gradient_boosting_extended_cv.csv","temporal_generalization.csv","temporal_calibration_bias.csv"])
+def validation(svc:Service): return svc[2].bundle(["logistic_extended_cv.csv","decision_tree_extended_cv.csv","random_forest_extended_cv.csv","gradient_boosting_extended_cv.csv","temporal_generalization.csv","temporal_calibration_bias.csv","provenance/temporal_data_protocol.csv"])
+
+
+@router.get("/evaluation/group-contributions",response_model=s.ReportBundle)
+def group_contributions(svc:Service):
+    return svc[2].bundle(["error_analysis/final_model_feature_group_contributions.csv"])
 
 
 @router.get("/evaluation/probability-metrics",response_model=s.ReportBundle)

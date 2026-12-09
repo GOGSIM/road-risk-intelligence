@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import type { Schemas } from "../src/api/types"
 import { evidence } from "./services"
+import { liveBasemap } from "./basemap-transport"
 type Prediction = Schemas["Prediction"]
 
 const timings: Record<"inference" | "k_http" | "k_ui" | "details_http" | "details_ui" | "map_selection" | "frontend_ready", number[]> = { inference: [], k_http: [], k_ui: [], details_http: [], details_ui: [], map_selection: [], frontend_ready: [] }
@@ -32,9 +33,15 @@ function observe(page: Page) {
   page.on("console", message => { if (message.type() === "error") consoleErrors.push({ text: message.text(), url: message.location().url }) })
   return { requests, errors, consoleErrors }
 }
-async function open(page: Page, points = true) {
+async function open(page: Page, points = true, retryBasemap = true) {
   const start = Date.now()
-  await page.goto("/"); await expect(page.getByRole("button", { name: "Run prediction", exact: true })).toBeEnabled()
+  if (retryBasemap) await liveBasemap(page)
+  await page.goto("/")
+  // Cold registered-file hashing measured 16.2 s on this environment. Observe
+  // actual readiness before the unchanged Run assertion; all startup time still
+  // remains in frontend_ready and inference/K/details thresholds are unchanged.
+  await expect(page.getByRole("button", { name: /^View readiness: (Ready to load|Model loaded)$/ })).toBeVisible({ timeout: 30000 })
+  await expect(page.getByRole("button", { name: "Run prediction", exact: true })).toBeEnabled()
   if (points) { await expect(map(page)).toHaveAttribute("data-point-count", "666"); await expect.poll(async () => Number(await map(page).getAttribute("data-visible-count")), { timeout: 30000 }).toBeGreaterThan(0) }
   timings.frontend_ready.push(Date.now()-start)
 }

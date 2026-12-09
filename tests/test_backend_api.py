@@ -426,7 +426,8 @@ def test_missing_cache_refresh_and_trusted_artifact(empty,local_context,monkeypa
 def test_openapi_contracts_without_resources(empty):
     client,_=empty
     schema=client.get("/openapi.json").json()
-    assert len(schema["paths"])==24
+    assert len(schema["paths"])==25
+    assert schema["paths"]["/api/v1/evaluation/group-contributions"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"].endswith("/ReportBundle")
     request=schema["components"]["schemas"]["PredictionRequest"]
     assert request["additionalProperties"] is False
     assert request["properties"]["top_k"]["enum"]==[5,10,20,50,100]

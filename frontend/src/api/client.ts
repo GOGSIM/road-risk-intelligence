@@ -93,6 +93,7 @@ export class ApiClient {
   comparison = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/comparison", signal)
   experiments = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/experiments", signal)
   validation = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/validation", signal)
+  groupContributions = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/group-contributions", signal)
   probabilityMetrics = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/probability-metrics", signal)
   features = (signal?: AbortSignal) => this.json<Schemas["Features"]>("/api/v1/features", signal)
   coefficients = (id: string, signal?: AbortSignal) => this.json<Schemas["Coefficients"]>(`/api/v1/models/${encodeURIComponent(id)}/coefficients`, signal)

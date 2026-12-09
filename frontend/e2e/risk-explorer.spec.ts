@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, unlinkSync } from "node:fs"
 import { join } from "node:path"
 import { Services, evidence, preparedCheckout } from "./services"
 import { referenceComparison, specialDays } from "./references"
+import { liveBasemap } from "./basemap-transport"
 import type { Schemas } from "../src/api/types"
 import { timings, applied, map, observe, open, setDate, run, setK, selectRow, clickRealMapPoint, csv, desktopLayout } from "./explorer-helpers"
 
@@ -212,7 +213,7 @@ test("delayed real HTTP responses cannot overwrite newer prediction, K, selectio
 
 test("blocked basemap keeps real local points, baseline, selection and export; real edge days remain honest", async ({ page }) => {
   await page.route("https://tiles.openfreemap.org/**", route => route.abort("failed"))
-  const events = observe(page); await page.setViewportSize({width:1440,height:900}); await open(page)
+  const events = observe(page); await page.setViewportSize({width:1440,height:900}); await open(page,true,false)
   await expect(page.getByText("Basemap unavailable · local WGS84 points remain available")).toBeVisible()
   await page.getByRole("combobox",{name:"Ranking method"}).click(); await page.getByRole("option",{name:"Historical Baseline · 365d"}).click()
   const baseline = await run(page,"2019-01-02")
@@ -264,7 +265,9 @@ test("owned backend outage recovers through Retry and explicitly invalidates the
   const events=observe(page); await page.setViewportSize({width:1440,height:900}); await open(page); const old=await run(page,"2019-01-02")
   const origin=await page.evaluate(()=>performance.timeOrigin)
   await services.stopBackend(); await expect(page.getByRole("button",{name:"View readiness: Backend unavailable"})).toBeVisible({timeout:15000})
-  await services.startBackend(); await page.getByRole("button",{name:"Retry",exact:true}).click()
+  await services.startBackend()
+  const recoveredStatus=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/v1/status" && response.status()===200,{timeout:30000})
+  await page.getByRole("button",{name:"Retry",exact:true}).click(); await (await recoveredStatus).finished()
   await expect(page.getByText("Prediction identity expired",{exact:true})).toBeVisible()
   await expect(applied(page)).toHaveAttribute("data-prediction-id",old.prediction_id)
   await expect(page.getByRole("button",{name:"Export CSV",exact:true})).toBeDisabled()
@@ -286,7 +289,9 @@ test("isolated canonical/generated layouts: missing geography, baseline without 
     await services.startBackend(fixture)
     const context=await browser.newContext({viewport:{width:1440,height:900}}); const page=await context.newPage(); const events=observe(page)
     await page.route("https://tiles.openfreemap.org/**",route=>route.abort("failed"))
-    await page.goto("http://127.0.0.1:5173")
+    await liveBasemap(page)
+    const initialStatus=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/v1/status" && response.status()===200,{timeout:30000})
+    await page.goto("http://127.0.0.1:5173"); await (await initialStatus).finished()
     if (variant==="no-model") {
       await expect(page.getByRole("button",{name:"View readiness: Model unavailable"})).toBeVisible()
       await expect(page.getByRole("button",{name:"Run prediction",exact:true})).toBeDisabled()

@@ -1,8 +1,9 @@
 # Local Ottawa backend API
 
-APP-04, Application V1.0, official model `ottawa_v2_lr_01`. The backend exposes
-historical replay and read-only research analytics. Frontend, training/jobs,
-user experiment persistence and the general application launcher are future work.
+APP-04 backend with the APP-07 read-only report extension, Application V1.0,
+official model `ottawa_v2_lr_01`. The backend exposes historical replay and
+research analytics. Risk Explorer and Model Lab analytics now use these contracts;
+training/jobs, user experiment persistence and the launcher remain future work.
 [Architecture](ARCHITECTURE.md), [status](IMPLEMENTATION_STATUS.md),
 [verification evidence](audit/app04_verification.json).
 
@@ -79,6 +80,7 @@ represented as null. Scores are not rounded before ranking or serialization.
 | GET | `/health` | Lightweight liveness |
 | GET | `/api/v1/status` | Version/mode, complete APP-03 readiness, artifact and load states |
 | GET | `/api/v1/models` | Frozen classifier metadata, 20/37 features, horizon and periods; baseline/custom-family distinctions |
+| GET | `/api/v1/evaluation/group-contributions` | APP-07: `ReportBundle` of the verified notebook-27 feature-group contribution report; no model/data required |
 | GET | `/api/v1/dates` | Validated target dates for 2019/2020, boundaries, day counts and independent availability |
 | GET | `/api/v1/intersections` | Verified 666-point GeoJSON with source provenance, hash, attribution and basemap configuration |
 | POST | `/api/v1/predictions` | Apply historical date/method, return full 666-row ranking and K view |
@@ -95,13 +97,13 @@ represented as null. Scores are not rounded before ranking or serialization.
 | GET | `/api/v1/evaluation/errors` | Existing fixed TOP-20 slices; optional `period`, allowlisted `dimension` |
 | GET | `/api/v1/evaluation/comparison` | Six-family development comparison, no invented holdout results |
 | GET | `/api/v1/evaluation/experiments` | Read-only official research experiment archive, not user job management |
-| GET | `/api/v1/evaluation/validation` | Actual four-family temporal CV tables, generalization and calibration drift |
+| GET | `/api/v1/evaluation/validation` | Four-family temporal CV, generalization, calibration drift and APP-07 verified temporal protocol (seven tables) |
 | GET | `/api/v1/evaluation/probability-metrics` | Original raw/calibrated/constant probability-metric reports, preserving labels |
 | GET | `/api/v1/features` | Ordered registry, descriptions, units, preprocessing, temporal rules and missingness |
 | GET | `/api/v1/models/{model_id}/coefficients` | 37 verified transformed coefficient/odds-ratio rows; no model load needed |
 | GET | `/api/v1/exports` | In-memory UTF-8 CSV of applied results |
 
-There are 24 distinct OpenAPI paths. Training/jobs/experiment CRUD routes do not
+There are 25 distinct OpenAPI paths (APP-07 adds group contributions). Training/jobs/experiment CRUD routes do not
 exist. Model Lab research history is read-only under `/evaluation/experiments`.
 
 ## Applied replay example

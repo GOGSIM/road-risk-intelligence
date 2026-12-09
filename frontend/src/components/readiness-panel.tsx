@@ -31,7 +31,7 @@ export function ConnectionNotice() {
 export function WorkflowTable({ compact = false }: { compact?: boolean }) {
   const state = useReadiness(); const { ready } = summarize(state)
   return <Table aria-label="Local workflow readiness"><TableHeader><TableRow><TableHead>Workflow</TableHead><TableHead>Local inputs</TableHead>{!compact && <TableHead>Interface</TableHead>}</TableRow></TableHeader><TableBody>
-    {workflowNames.map(name => <TableRow key={name}><TableCell>{workflowLabels[name]}</TableCell><TableCell><StateLabel value={ready?.workflows[name]?.status} /></TableCell>{!compact && <TableCell className="secondary-text">{name === "official_retraining" || name === "custom_experiments" ? "Training interface planned" : name === "full_research_reproduction_inputs" ? "Setup prerequisite" : "Workspace planned"}</TableCell>}</TableRow>)}
+    {workflowNames.map(name => <TableRow key={name}><TableCell>{workflowLabels[name]}</TableCell><TableCell><StateLabel value={ready?.workflows[name]?.status} /></TableCell>{!compact && <TableCell className="secondary-text">{name === "official_retraining" || name === "custom_experiments" ? "Training interface planned" : name === "full_research_reproduction_inputs" ? "Setup prerequisite" : name === "model_lab_analytics" ? "Model Lab · read-only" : name === "geographic_visualization" ? "Risk Explorer map" : "Risk Explorer"}</TableCell>}</TableRow>)}
   </TableBody></Table>
 }
 

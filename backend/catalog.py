@@ -11,6 +11,7 @@ SLICES={
 
 REPORTS=frozenset([
     "final/final_model_scorecard.csv","provenance/final_feature_registry.csv","error_analysis/final_model_coefficients.csv",
+    "error_analysis/final_model_feature_group_contributions.csv","provenance/temporal_data_protocol.csv",
     "extended_top_k_results.csv","final_test_top_k_2019.csv","stress_test_top_k_2020.csv",
     "final/final_development_model_comparison.csv","final/experiment_archive.csv",
     "logistic_extended_cv.csv","decision_tree_extended_cv.csv","random_forest_extended_cv.csv","gradient_boosting_extended_cv.csv",

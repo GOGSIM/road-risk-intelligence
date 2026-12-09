@@ -7,7 +7,7 @@ Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
 official WGS84 geometry. APP-04 implements the local backend and REST API;
 APP-05 implements the React frontend foundation and actual local readiness.
 APP-06 implements historical Risk Explorer with a real MapLibre map and Plotly
-history. Model Lab dashboards/training and the integrated launcher remain planned.
+history. APP-07 implements read-only Model Lab analytics; training and the integrated launcher remain planned.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -48,8 +48,8 @@ flowchart LR
 
 The ML Core, data bootstrap, geographic metadata, local backend, research storage
 and verification scripts exist. The frontend foundation and Risk Explorer map,
-applied replay, ranking/details/outcomes/CSV workflows exist. Analytical
-dashboards, durable job/runtime management and the worker remain planned. The worker will be a
+applied replay, ranking/details/outcomes/CSV workflows exist. Model Lab
+analytical dashboards exist; durable job/runtime management and the worker remain planned. The worker will be a
 local child process within one product;
 no queue service, database, container or public hosting is required.
 
@@ -74,7 +74,7 @@ Keep the research layout and extend it only when each stage needs working code:
 src/road_risk/             existing package; preserve Toronto modules
   ottawa/                 implemented framework-independent Ottawa ML Core
 backend/                  implemented APP-04 FastAPI layer; no job endpoints
-frontend/                 implemented APP-05 foundation and APP-06 Risk Explorer
+frontend/                 APP-05 foundation, APP-06 Risk Explorer, APP-07 analytics
 scripts/                  existing artifact/core verifiers; future bootstrap/launcher
 tests/                    implemented Python unit/research integration tests
 docs/                     requirements, design references, architecture and status
@@ -258,7 +258,7 @@ APP-06 adds only MapLibre 6.21.0, Plotly basic 4.3.1 and Plotly type declaration
 previous direct/transitive dependency versions are preserved. The verified development
 setup runs Vite on 127.0.0.1:5173 and the unchanged FastAPI backend on :8000;
 Vite proxies only the API and health paths. There is no general launcher yet.
-The generated client covers all 24 Pydantic OpenAPI paths; the mounted foundation
+The generated client covers all 25 Pydantic OpenAPI paths (APP-07 adds one read-only report route); the mounted foundation
 requests only health/status/models; active Risk Explorer additionally requests
 validated dates and geography, with inference/outcomes/export only after explicit
 actions. Cancellation, generation checks, bounded
@@ -335,3 +335,43 @@ No frontend state, experiment or user result is persisted to research storage.
 See [RISK_EXPLORER.md](RISK_EXPLORER.md) and
 [APP-06 evidence](audit/app06_verification.json) for actual routes, lifecycle,
 timings, browser scenarios and remaining application/platform/release limits.
+
+
+## Model Lab analytics boundary — APP-07
+
+`frontend/src/features/lab/` separates request ownership/cache, source selection,
+semantic formatting, shared table/source states, lazy Plotly lifecycle and the
+Overview/Features/Calibration/Validation/archive views. Existing API client,
+readiness, design controls, tokens, navigation and the local Plotly basic vendor
+chunk are reused. No dependency or package-lock update is needed.
+
+Each resource has independent loading/error/retry state. The lightweight
+scorecard precedes curves to give KPI priority over the backend resource lock;
+curve success is never required to show KPI. Only the active period/kind is
+loaded when a chart needs it, and one response feeds PR/ROC/reliability. The
+session cache deduplicates requests, bounds curves to two responses and aggregate
+resources to twelve, and expires entries after 60 seconds. Readiness refresh and
+resource identity keys invalidate cached views. Orphan requests are aborted;
+late ignored-abort responses cannot commit into another period/kind. Plotly
+render/cleanup is also serialized with explicit ownership.
+
+Both workspace subtrees stay mounted. Inactive Model Lab subscribes to no
+analytical requests; Risk Explorer retains its actual map, camera, applied result,
+K, selection and outcomes. Model Lab period/kind/K controls survive navigation.
+
+The backend change is limited to fixed read-only report exposure: a new
+`/evaluation/group-contributions` ReportBundle and the existing verified temporal
+protocol added to `/evaluation/validation`. Both pass through the existing report
+allowlist, registered fingerprint checks and cache. No model/prediction/metric
+adapter changes, new experiments, training endpoints or research writes occur.
+The OpenAPI schema is regenerated rather than hand-edited.
+
+Calibrated KPI, raw/calibrated probability reports, actual reliability bins,
+period-appropriate model comparisons, 20 original features, 37 signed transformed
+coefficients, per-observation group diagnostics, saved CV, fixed TOP-20 slices and
+the read-only archive preserve their source definitions. Missing fields are N/A;
+no browser ML metrics, smoothing, downsampling or hypothetical holdout rows are
+introduced. See [MODEL_LAB_ANALYTICS.md](MODEL_LAB_ANALYTICS.md) for source mapping,
+cache/loading behavior and boundaries, and [APP-07 evidence](audit/app07_verification.json)
+for the final actual verification record. APP-06's all-row TOP-K performance
+limitation remains unchanged and is not addressed by this stage.
