@@ -17,6 +17,8 @@ from .resources import Resources
 from .routes import router
 from .schemas import ErrorResponse, Health
 from .settings import Settings
+from .training import Training
+from .training_routes import router as training_router
 
 
 def error_response(error):
@@ -27,17 +29,25 @@ def error_response(error):
 def create_app(settings:Settings|None=None):
     settings=settings or Settings.from_env()
     resources=Resources(settings)
+    training=Training(resources)
 
     @asynccontextmanager
     async def lifespan(app):
-        # No model/data load, acquisition, fitting or filesystem writes here.
-        yield
-        resources.close()
+        # Existing job storage is recovered without loading datasets/models.
+        # An absent storage directory stays absent until training API is used.
+        if settings.experiments_dir.exists():
+            try: training.initialize()
+            except (ApiError,OSError): pass  # independent inference/analytics stay live
+        try: yield
+        finally:
+            training.close()
+            resources.close()
 
     errors={code:{"model":ErrorResponse} for code in [400,403,404,409,422,500,503]}
     app=FastAPI(title="Road Accident Risk Intelligence — local API",version="1.0",lifespan=lifespan,responses=errors)
     app.state.services=(resources,Predictions(resources),Analytics(resources))
-    app.add_middleware(CORSMiddleware,allow_origins=list(settings.origins),allow_methods=["GET","POST"],allow_headers=["Content-Type"],allow_credentials=False)
+    app.state.training=training
+    app.add_middleware(CORSMiddleware,allow_origins=list(settings.origins),allow_methods=["GET","POST","DELETE"],allow_headers=["Content-Type"],allow_credentials=False)
 
     @app.middleware("http")
     async def local_boundary(request,call_next):
@@ -81,4 +91,5 @@ def create_app(settings:Settings|None=None):
     async def health(): return Health()
 
     app.include_router(router)
+    app.include_router(training_router)
     return app

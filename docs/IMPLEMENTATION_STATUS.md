@@ -1,15 +1,15 @@
 # Application implementation status
 
-Last verification date: 2026-12-09 (Europe/Moscow).
+Last verification date: 2026-12-10 (Europe/Moscow); checks span December 9–10.
 
 | Field | Verified state |
 | --- | --- |
 | Application version | V1.0 target; backend API 1.0 and frontend 0.1.0 with Risk Explorer and Model Lab analytics implemented; no complete application release. Python package metadata remains 0.1.0. |
 | Official model version | `ottawa_v2_lr_01` |
-| Current stage | APP-07 — VERIFIED; stopped before APP-08; APP-06 TOP-K performance acceptance remains PARTIAL |
-| Current stage baseline | `main`, `a51ca9ca132e230f108015e9849e062e7566577f`; clean staged/unstaged/untracked state before APP-07; upstream/remote matched. Earlier baselines remain in their audits. |
-| Current repository state | APP-01–06 are committed/pushed. APP-07 supplies verified read-only Overview, Features, Calibration, Validation and official archive, with independent KPI loading and exact scientific chart inputs. Training/jobs and the launcher remain future work. The standing instruction authorizes commit/push after verification. |
-| Current stage commit identity | APP-07 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- frontend/src/pages/model-lab.tsx`. APP-06: `a51ca9ca132e230f108015e9849e062e7566577f`; APP-05: `79f23ad82071e68d5c73b5e715d1736472dedc2a`; APP-04: `95c34e361e6d2d06b052455407b303ef1aae9189`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
+| Current stage | APP-08 — VERIFIED; stopped before APP-09; APP-06 TOP-K performance acceptance remains PARTIAL |
+| Current stage baseline | `main`, `76fac37dfe6ff56b60ad1c33562302ea4dcffaf2`; clean staged/unstaged/untracked state before APP-08; upstream and real remote main matched. Earlier baselines remain in their audits. |
+| Current repository state | APP-01–07 are committed/pushed. APP-08 implements local training/jobs and durable experiments; mandatory real training/browser/regression checks passed on observed Windows/Chromium. The integrated launcher remains future work. The standing instruction authorizes commit/push after verification. |
+| Current stage commit identity | APP-08 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- backend/training.py`. APP-07: `76fac37dfe6ff56b60ad1c33562302ea4dcffaf2`. APP-06: `a51ca9ca132e230f108015e9849e062e7566577f`; APP-05: `79f23ad82071e68d5c73b5e715d1736472dedc2a`; APP-04: `95c34e361e6d2d06b052455407b303ef1aae9189`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
 
 Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [repository audit](REPOSITORY_AUDIT.md), [architecture](ARCHITECTURE.md),
@@ -38,7 +38,7 @@ work. The issue column records concrete constraints for that work.
 | APP-05 | Frontend Foundation & Design System | VERIFIED | APP-01, APP-04 API contracts | Strict typed client on 24 paths; actual health/status/models; 49 Vitest and 3 real Playwright tests; three desktop layouts; fresh-browser outage/Retry recovery; backend 188 full / 54 targeted regressions | Foundation regression retained in APP-06; future analytics/jobs, full launch and cross-platform/release verification remain | `79f23ad82071e68d5c73b5e715d1736472dedc2a` |
 | APP-06 | Risk Explorer | VERIFIED | APP-03, APP-04, APP-05 | Real 666-point map/replay; all five K; synchronized details/history/explanation/outcomes/CSV; 74 Vitest, 10 real Playwright, 188 full / 54 targeted backend tests; 258 unchanged protected files | TOP-K end-to-end target is partial in the all-666-row view (144–227 ms without trace); default TOP-K view, warm inference and cached details meet measured goals. Platform/release limits remain | `a51ca9ca132e230f108015e9849e062e7566577f` |
 | APP-07 | Model Lab Analytics | VERIFIED | APP-04, APP-05, APP-06 regression | Real 2018/2019/2020 KPI, six period/kind views, exact PR/ROC/reliability inputs, 20 features/37 coefficients, 15 TOP-K checks/24 slice selections, independent KPI proof; 90 Vitest/16 Playwright/189 full and 54 targeted Pytest passed | APP-06 performance remains PARTIAL; cold readiness, unreported raw bias/E/O, platform/release limits documented | Enclosing Model Lab commit; locator above |
-| APP-08 | Model Lab Training & Experiments | NOT_STARTED | APP-02, APP-04, APP-05, APP-07 | Research training sources mapped; isolation rules documented | One real subprocess job, cancellation/recovery, reproduction, four custom families and persistence | — |
+| APP-08 | Model Lab Training & Experiments | VERIFIED | APP-02, APP-04, APP-05, APP-07 | Actual official frozen fit/727,938 references; four real families/CV; native subprocess concurrency/cancel/crash recovery; durable UI/results/export; 35 APP-08, 224 full, 54 targeted, 103 Vitest, 18 Playwright passed | APP-06 performance remains PARTIAL; release/platform/data-publication limits remain | Enclosing training commit |
 | APP-09 | Quick Launch & Integration | NOT_STARTED | APP-03 through APP-08 | Target launcher/bootstrap contracts documented only | Implement commands, pinned installation, permitted data preparation and single local server entry point | — |
 | APP-10 | Testing & Cross-Platform Verification | NOT_STARTED | APP-09 | Windows ML/API and frontend-foundation tests; no complete application/platform acceptance | Pytest/Vitest/Playwright, visual/performance acceptance, clean clone and actual Windows/macOS including Apple Silicon runs | — |
 | APP-11 | Final Portfolio Release | NOT_STARTED | APP-10 | Research README and application foundation exist | Final README/screenshots, ethics/privacy, backlog, resume bullets, source-code licence decision, historical publication issue and all acceptance checks | — |
@@ -55,7 +55,7 @@ remain partial or unverified.
 | --- | --- | --- | --- | --- | --- |
 | AC-01 | Research Integrity | APP-01, APP-02, APP-10 | PASSED | Original hashes/notebooks/reference reports preserved; loaded and retrained core match all 727,938 references; core has no research write API | Recheck integrity when subsequent application stages add runtime writes |
 | AC-02 | Prediction Equivalence | APP-02, APP-10 | PASSED | All 727,938 aligned reference rows compared, plus the same 727,938 rows from actual frozen retraining; original tolerances; exact daily order and all five K values | Reverify if ML implementation, environment or reference identity changes; cross-platform execution belongs to AC-21 |
-| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PARTIAL | Real feature equivalence; strict boundary gap and temporal folds; future-event, lag/calendar/traffic tests; core rejects holdout tuning | APP-03 raw reconstruction also matches all original values/splits; APP-04 validates historical-only requests, target-free inference and cutoff history; APP-08 job integration remains to verify |
+| AC-03 | Temporal Integrity | APP-02, APP-03, APP-08, APP-10 | PASSED | Real jobs retain 2017-only fit/three temporal folds, 2018-only custom evaluation and 666-row boundary gap; custom succeeds with holdout files absent; leakage/invalid requests rejected | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
 | AC-04 | Data Bootstrap | APP-03, APP-09, APP-10 | PASSED | Standalone CLI; external acquisition of all 16 raw snapshots in clean HEAD archive plus APP-03 changes; all five exact-hash reconstructions; retries/quarantine/missing-data/idempotence tests | Recheck future launcher integration, upstream availability and other platforms |
 | AC-05 | Geographic Data | APP-03, APP-10 | PASSED | Official geometry outSR=4326 explicitly returned; 666 exact IDs, zero missing/duplicates/unexpected; GeoJSON/ranges/names/provenance validation | Layer-specific redistribution remains under review; contemporary geometry is not proof of historical continuity; future UI integration |
 | AC-06 | Risk Explorer | APP-04, APP-06, APP-10 | PASSED | Actual Windows Chromium page/map/user flow; requested/applied settings and real 666-row replay on 2019-01-02/2020-02-29; reference-equivalent probabilities/ranks; no hidden fit | Recheck subsequent changes and independent platform acceptance in APP-10 |
@@ -66,19 +66,19 @@ remain partial or unverified.
 | AC-11 | Observed Outcomes | APP-04, APP-06, APP-10 | PASSED | Default OFF/no target requests; separate actual overlay and counts; zero-positive recall N/A; rankings unchanged; CSV has a separate explicit opt-in; delayed outcomes guarded | Future platform/regression verification |
 | AC-12 | Model Lab Metrics | APP-04, APP-07, APP-10 | PASSED | Actual Windows Chromium UI values match verified reports for 2018/2019/2020; raw/calibrated metrics, exact PR/ROC/reliability arrays/bins, period transitions, 20/37 feature/coefficients and independent KPI loading verified | Source definitions/limits retained; raw unreported bias/E/O N/A; independent platform/release regression in APP-10 |
 | AC-13 | Error Analysis | APP-04, APP-07, APP-10 | PASSED | 24 actual period/dimension selections match all provided API metric values/segments; fixed TOP-20 labelling persists across all evaluation K; concentration, captured/missed positives and calibration-drift limitations explicit | Missing periods are not synthesized; platform/release regression remains |
-| AC-14 | Official Model Reproduction | APP-02, APP-08, APP-10 | PARTIAL | Fresh cloned classifier fitted on 242,424 original 2017 rows; frozen calibration restored; all three reference periods match; artifact unchanged | Real training job lifecycle, user-facing stage reporting and isolated saved reproduction result |
-| AC-15 | Custom Experiments | APP-02, APP-08, APP-10 | PARTIAL | Four supported families trained on real 2017 data and evaluated only on 2018; bounded parameters/features validated; raw outputs carry no official calibrator | APP-08 forms, jobs, persistence and experiment comparison/export integration |
-| AC-16 | Training Job Management | APP-08, APP-10 | NOT_VERIFIED | Planned subprocess/storage conventions | One active job, responsiveness, actual cancellation, errors, restart recovery and durable history |
-| AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | PARTIAL | Real browser/server CSV all=666/TOP-K=K/single=1, exact applied dates/method/scores/ranks/selected ID; separate outcomes opt-in; four Blob URLs revoked | Future experiment export in APP-08 and platform acceptance |
-| AC-18 | Visual Acceptance | APP-05 through APP-10 | PARTIAL | Real Risk Explorer and all analytical Model Lab views at 1280×720, 1440×900, 1920×1080; keyboard/focus, no page overflow, responsive charts, actual coefficient bars/axes and source interpretation verified | APP-08 forms/jobs and final independent platform/visual/performance acceptance remain |
-| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | Real missing datasets/artifact/reports/curves/geography, report hash mismatch, partial analytics, stale 404/409, basemap fallback, ignored-abort races and outage/Retry without reload verified | Training lifecycle/errors, platform and final launch remain future work |
+| AC-14 | Official Model Reproduction | APP-02, APP-08, APP-10 | PASSED | Actual fresh frozen classifier fit, restored exact sigmoid, all 727,938 saved-reference rows/ranks/K/metrics verified; separate hashed result; missing-reference fallback explicitly distinguished | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
+| AC-15 | Custom Experiments | APP-02, APP-08, APP-10 | PASSED | Four real custom families, strict family parameters/groups, actual development metrics/raw labels/CV, durable history, load/compare/save/export/delete and restart verified | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
+| AC-16 | Training Job Management | APP-08, APP-10 | PASSED | One atomic active subprocess across requests/storage owners; real parallel frozen prediction; owned-tree cancel/timeout/failure/shutdown and actual server-only crash recovery; no phantom completion | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
+| AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | PASSED | Existing applied CSV all/TOP-K/selected/outcome opt-in regressions preserved; actual local configuration JSON and result JSON/CSV downloads with protocol/fingerprints/raw labels; confirmed deletion separate | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
+| AC-18 | Visual Acceptance | APP-05 through APP-10 | PARTIAL | Real Risk Explorer and all analytical Model Lab views at 1280×720, 1440×900, 1920×1080; keyboard/focus, no page overflow, responsive charts, actual coefficient bars/axes and source interpretation verified | APP-08 forms/jobs also checked at all three desktop sizes; final independent platform/visual/performance acceptance remains |
+| AC-19 | Error States | APP-04 through APP-10 | PARTIAL | Real missing datasets/artifact/reports/curves/geography, report hash mismatch, partial analytics, stale 404/409, basemap fallback, ignored-abort races and outage/Retry without reload verified | Training invalid requests/missing sources/hash mismatch/storage conflicts/cancel/timeout/failure/recovery also verified; platform/final launch remain |
 | AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Data bootstrap, backend empty-checkout/generated-copy checks and APP-05 tracked-only readiness UI verified; full application launcher does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
 | AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Current Windows CPython 3.11.7 smoke and recorded ML environment only | Actual application training/load/inference on Windows and macOS/Apple Silicon with Python/Node versions recorded |
-| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-07: 189 full Pytest, 54 targeted, 90 Vitest and 16 real Playwright passed, zero final failed/skipped/flaky; APP-05/06 coverage preserved; new read-only adapter fingerprint test | APP-08–11 and independent platform/full clean-clone application checks remain |
+| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-08: 224 full Pytest, 54 targeted backend, 35 APP-08, 103 Vitest and 18 real Playwright passed; zero final failed/skipped/flaky; all previous coverage retained | APP-09–11 and independent platform/full clean-clone application checks remain |
 | AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation documentation plus actual ML_CORE interfaces/examples, test commands, limitations and APP-02 evidence | Actual application README/Quick Start/screenshots, ethics/privacy, backlog and resume bullets |
 | AC-24 | Final Repository Integrity | APP-01, APP-11 | PARTIAL | APP-02 scope/secret/link checks; no datasets or official results changed; separate pinned test dependencies; Git state inspected | Final release dependency/publication review; historical source-data permissions and source-code licence decision remain open |
 
-Totals: 9 `PARTIAL`, 3 `NOT_VERIFIED`, 0 `BLOCKED`, 12 `PASSED`.
+Totals: 5 `PARTIAL`, 2 `NOT_VERIFIED`, 0 `BLOCKED`, 17 `PASSED`.
 AC-04/05 certify the standalone APP-03 data/geography contracts. AC-20 remains
 unverified because data-only clean-checkout success does not certify a full
 application launch. Historical acquisition dates and redistribution review stay
@@ -422,3 +422,33 @@ AC-12/13 pass current Windows checks; AC-18/19/22 stay PARTIAL overall. See
 Only owned test services are stopped; private evidence is excluded from Git.
 The standing instruction authorizes commit/push after verification. APP-08
 prerequisites are ready, but APP-08 is not started. Stop here.
+
+## APP-08 completion record
+
+APP-08 is **VERIFIED** on observed Windows AMD64/Chromium. Actual official
+retraining uses 242,424 rows / 2,470 positives, restores frozen calibration and
+verifies 727,938 registered reference observations with original tolerances.
+Four custom families use only development data; real three-fold CV, generated/mixed
+cohort layout, missing-reference artifact fallback, corrupted canonical/reference
+rejection and custom training with missing artifact/holdouts are verified.
+
+Final checks: **103 Vitest, 18 Playwright, 224 full Pytest, 54 targeted backend
+and 35 APP-08 tests passed**, no failed/skipped/flaky. Typecheck/lint/build/npm ci/
+pip check passed; the read-only core verifier also checks 727,938 reference rows.
+Actual live training/cancel/restart/persistence/compare/export/delete, all previous
+Risk Explorer/analytics regressions, independent KPI proof and desktop layouts
+are recorded in [APP-08 evidence](audit/app08_verification.json).
+
+The original 258-file inventory now has **251 unchanged** and seven explicitly
+reviewed engineering/core adapter/API-doc changes; all protected scientific
+artifacts/configs/manifests/datasets/reports/notebooks/dependencies/README/spec/
+roadmap/design remain unchanged. The expanded 338-file baseline and detailed hashes
+are in ignored evidence. APP-06 production/performance modules remain untouched.
+
+AC-03/14/15/16/17 pass current Windows integration; AC-18/19/22 remain PARTIAL
+overall. Milestone II is functionally verified on this environment; full clone
+launch, macOS/platform/release and publication/licence review remain open. The
+APP-06 two-of-six all-row TOP-K samples over 200 ms remain PARTIAL, without repair.
+Contemporary geometry does not establish historical continuity; excluded data/
+geography/detailed references remain absent after clone. APP-09 prerequisites are
+ready, but APP-09 is not started. Stop here.

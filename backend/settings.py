@@ -23,7 +23,7 @@ class Settings:
             if ".." in path.parts:
                 raise ValueError("Storage overrides cannot contain traversal")
             path = (root/path).resolve() if not path.is_absolute() else path.resolve()
-            if not path.is_relative_to(base.resolve()) or not base.resolve().is_relative_to(root):
+            if not path.is_relative_to(base) or base.resolve() != base:
                 raise ValueError("Storage override escapes its ignored repository subtree")
             return path
         object.__setattr__(self, "repo_root", root)

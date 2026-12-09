@@ -7,7 +7,7 @@ Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
 official WGS84 geometry. APP-04 implements the local backend and REST API;
 APP-05 implements the React frontend foundation and actual local readiness.
 APP-06 implements historical Risk Explorer with a real MapLibre map and Plotly
-history. APP-07 implements read-only Model Lab analytics; training and the integrated launcher remain planned.
+history. APP-07 implements read-only analytics; APP-08 adds isolated local training/jobs and durable experiments. The integrated launcher remains planned.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -85,7 +85,7 @@ configs/application/      implemented source acquisition/basemap settings
 artifacts/ottawa/          existing trusted official model and metadata
 reports/                  existing official research reports
 .runtime/                 ignored verification outputs; future app cache/logs/jobs
-experiments/user/         future ignored persistent experiments and reproductions
+experiments/user/         ignored persistent local experiments and reproductions
 ```
 
 APP-01 added only `docs/` and ignore rules. APP-02 extends the existing source
@@ -113,7 +113,7 @@ APP-04 settings use code defaults followed by explicit environment variables:
 `ROAD_RISK_HOST` and `ROAD_RISK_PORT`. No implicit `.env` loading exists.
 The backend entry point honors localhost host/port settings. Runtime overrides
 select generated data/geography within ignored `.runtime/`; experiment overrides
-validate a reserved `experiments/user/` boundary without exposing APP-08 writes.
+validate the ignored `experiments/user/` boundary; APP-08 writes confined local jobs/results there.
 Relative overrides resolve from the checkout, not CWD; resolved traversal/symlink
 escapes and protected-directory overlap fail validation. Do not copy model
 parameters into application defaults; the frozen configuration is authoritative.
@@ -195,30 +195,29 @@ No scientific computation, target, feature, split, ranking or calibration change
 
 ## Training execution and persistence
 
-APP-08 will validate an allowlisted configuration and start one local subprocess
-using the application interpreter and an argument list. Capture real stage
-transitions, elapsed time and errors; poll via the API. No fabricated progress,
-arbitrary executable or shell command is accepted. Bound CPU/thread settings and
-retain one-active-job ownership until the child process has actually stopped.
-Cancellation must terminate the child/process tree and record `Cancelled` only
-after confirmation. On restart, inspect persisted running jobs and reconcile
-interrupted execution instead of marking it completed.
+APP-08 adds `training_schemas`, `training_routes`, `training`,
+`training_storage`, `training_process` and the fixed `training_worker` entry point.
+The framework-independent core receives optional validated cohort directories,
+progress callbacks and an explicitly labelled reference table for fallback;
+existing defaults/math/tolerances remain unchanged. `load_prepared` also supports
+mixed canonical/generated cohort layouts without masking damaged canonical files.
 
-Official reproduction fits preprocessing/classifier on the frozen 2017 rows,
-restores the 2018 calibrator and compares reference predictions at the recorded
-tolerances. Full calibration fitting/raw reconstruction is a separate workflow.
-Custom models use the four investigated families and 2017/2018 development
-protocol; 2019/2020 cannot become interactive tuning datasets. The official LR
-calibrator is never automatically applied to a custom model.
+A lazy manager owns storage through an OS file lease and reserves one active job
+under a thread lock. Fit/CV/verification run in a separate trusted Python process
+without holding the API resource cache lock. Windows native Job Objects own the
+launcher and actual interpreter; the latter self-joins the random named job before
+the handshake and fit, closing its local handle so backend death triggers tree
+termination. Cancellation/timeout confirms tree exit before slot release. Records
+use atomic writes, staged artifacts and checked publication; interrupted records
+fail on recovery, while complete history survives. No PID from disk is killed.
+One backend per storage is enforced; no DB, queue service or custom Joblib load.
 
-Persist each result under `experiments/user/<experiment-id>/`, including frozen
-input configuration, feature contract, source hashes, seed, environment, timings,
-metrics, state and any generated artifact. Reproductions use their own IDs and
-output directories. `.runtime/jobs/<job-id>/` holds execution state and temporary
-logs; `.runtime/cache/` is disposable. Durable experiment records survive cache
-cleanup and restarts. Use atomic metadata writes and finalize results only after
-successful verification. Deletion is restricted to validated user experiment IDs
-and requires UI confirmation; it cannot resolve into official storage.
+`features/training` provides typed forms, durable-history polling, actual stage/
+elapsed states, comparison, Save/export and confirmed deletion inside the existing
+Experiments hash route. Polling stops outside the active view, while workers
+continue. Risk Explorer retains its frozen model and state; APP-07 KPI requests
+remain independent. See [training](MODEL_LAB_TRAINING.md) for all contracts, limits,
+ownership/recovery details and evidence. APP-09 launcher remains out of scope.
 
 ## Official research protection
 
@@ -258,7 +257,7 @@ APP-06 adds only MapLibre 6.21.0, Plotly basic 4.3.1 and Plotly type declaration
 previous direct/transitive dependency versions are preserved. The verified development
 setup runs Vite on 127.0.0.1:5173 and the unchanged FastAPI backend on :8000;
 Vite proxies only the API and health paths. There is no general launcher yet.
-The generated client covers all 25 Pydantic OpenAPI paths (APP-07 adds one read-only report route); the mounted foundation
+The generated client covers all 31 Pydantic OpenAPI paths (APP-08 adds six local training path identities); the mounted foundation
 requests only health/status/models; active Risk Explorer additionally requests
 validated dates and geography, with inference/outcomes/export only after explicit
 actions. Cancellation, generation checks, bounded

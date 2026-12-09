@@ -1,9 +1,9 @@
 # Local Ottawa backend API
 
-APP-04 backend with the APP-07 read-only report extension, Application V1.0,
+APP-04 backend with APP-07 analytics and APP-08 local training, Application V1.0,
 official model `ottawa_v2_lr_01`. The backend exposes historical replay and
 research analytics. Risk Explorer and Model Lab analytics now use these contracts;
-training/jobs, user experiment persistence and the launcher remain future work.
+local training/jobs and durable user experiments are implemented. The integrated launcher remains future work.
 [Architecture](ARCHITECTURE.md), [status](IMPLEMENTATION_STATUS.md),
 [verification evidence](audit/app04_verification.json).
 
@@ -49,16 +49,14 @@ outbound request code is initialized by the application.
 | --- | --- | --- |
 | ROAD_RISK_REPO_ROOT | Checkout containing `backend/` | Trusted research checkout; relative values resolve from backend checkout |
 | ROAD_RISK_RUNTIME_DIR | `.runtime` | Prepared generated-copy/geography read root, repository-relative; must remain inside ignored `.runtime/` |
-| ROAD_RISK_EXPERIMENTS_DIR | `experiments/user` | Validated reserved storage boundary shown by status; APP-04 creates no experiment files or management endpoints |
+| ROAD_RISK_EXPERIMENTS_DIR | `experiments/user` | Validated ignored local experiment storage; one owning backend process and one active worker per storage |
 | ROAD_RISK_HOST | `127.0.0.1` | Backend entry-point bind address; only localhost/127.0.0.1/::1 accepted |
 | ROAD_RISK_PORT | `8000` | Backend entry-point port and allowed local origin |
 
 Explicit Uvicorn CLI bind flags control its socket; keep its port consistent with
 `ROAD_RISK_PORT` when overriding defaults. There is no implicit `.env` loading.
 Resolved paths reject traversal, symlink escapes and overlap with protected
-research storage. No directories are created at startup. Runtime/experiment
-paths returned by status are repository-relative. Experimental storage is a
-reservation only until APP-08; no write operation is exposed now.
+research storage. Absent experiment storage stays absent until its API is used; existing records are recovered on startup without loading models/data. Runtime/experiment paths returned by status are repository-relative. APP-08 writes only confined user experiment records/artifacts.
 
 Factory/lifespan startup supports partial readiness. It acquires nothing, fits
 nothing and deserializes no Joblib. `/health` is independent of model/data health.
@@ -103,8 +101,7 @@ represented as null. Scores are not rounded before ranking or serialization.
 | GET | `/api/v1/models/{model_id}/coefficients` | 37 verified transformed coefficient/odds-ratio rows; no model load needed |
 | GET | `/api/v1/exports` | In-memory UTF-8 CSV of applied results |
 
-There are 25 distinct OpenAPI paths (APP-07 adds group contributions). Training/jobs/experiment CRUD routes do not
-exist. Model Lab research history is read-only under `/evaluation/experiments`.
+There are 31 distinct OpenAPI paths. APP-08 adds six path identities (eight method/route operations) for local jobs; all prior paths remain. Official Model Lab history stays read-only under `/evaluation/experiments`. See the training contracts below.
 
 ## Applied replay example
 
@@ -226,14 +223,13 @@ does not repeat the full data audit on unchanged requests.
 
 APP-03 workflows and inventory fields are preserved: independent period inference,
 aggregate Model Lab analytics, retraining/custom input prerequisites, raw
-reproduction inputs and geography. Training readiness is not an implemented job
-endpoint. Canonical files take precedence; a corrupt canonical file is never
+reproduction inputs and geography. Training input readiness remains distinct from job completion; APP-08 now implements local job endpoints. Canonical files take precedence; a corrupt canonical file is never
 masked by a valid generated copy. Prepared-runtime overrides work for generated
 data and geography through narrow, hash-preserving APP-03 adapters. The core's
 daily loader accepts an explicitly verified generated cohort directory. Model math,
 feature rules, cohort, calibration and scientific tolerances are unchanged.
 
-## Verification and limits
+## APP-04 historical verification and limits
 
 ```powershell
 .\.venv-backend\Scripts\python.exe -m pytest -q tests/test_backend_api.py tests/test_backend_boundaries.py
@@ -281,3 +277,36 @@ prove historical continuity, and a fresh clone lacks excluded snapshots/referenc
 Basemap needs external network and has no SLA; backend only provides its verified
 metadata. No macOS/Apple Silicon execution, application UI/visual acceptance or
 training-job lifecycle is claimed. APP-05 may consume the contracts separately.
+
+
+## APP-08 local jobs and current verification
+
+[Training guide](MODEL_LAB_TRAINING.md) documents the actual state machine,
+strict schemas/defaults/bounds, named native process ownership, leases, recovery,
+storage format, scientific protocol and verification. Current evidence is
+[APP-08 audit](audit/app08_verification.json); historical APP-04 statements above
+describe that earlier stage, not the current frontend/training implementation.
+
+| Method | Route | Response |
+| --- | --- | --- |
+| GET | `/api/v1/training/options` | TrainingOptions: frozen config, actual core defaults/bounds, groups/features, protocol/readiness, limits |
+| GET / POST | `/api/v1/experiments` | Experiments durable history / HTTP 202 Experiment initial job |
+| GET / DELETE | `/api/v1/experiments/{id}` | Experiment details / DeletedExperiment with explicit `confirm=true`; active deletion refused |
+| POST | `/api/v1/experiments/{id}/cancel` | Actual terminal/confirmed stopped Experiment |
+| POST | `/api/v1/experiments/{id}/save` | Validate autosaved artifact and timestamp confirmation |
+| GET | `/api/v1/experiments/{id}/export` | In-memory UTF-8 JSON/CSV; `format=json|csv`, `scope=result|configuration` |
+
+POST discriminates `mode=official` and `mode=custom`. Custom `configuration`
+discriminates the four allowlisted `family` values, with family-specific strict
+parameters. `groups` and optional boolean `temporal_cv` retain the fixed 2017/2018
+protocol; unknown fields/splits/paths/commands are rejected with 422. One active
+slot is atomic across concurrent starts; a second job or owning backend returns
+409. Missing prerequisites are 503; missing IDs 404. Jobs never execute in request
+threads. Existing localhost Host/Origin checks remain; DELETE CORS is allowed
+only for the same existing local origins. No arbitrary model is loaded.
+
+Terminal results are autosaved, not lost on browser close. Save confirms an
+already durable checked result. Exports retain raw/calibrated labels, source SHA
+versus selected-table identity, protocol, metadata and nulls; no estimator or
+dataset JSON. CSV escapes spreadsheet formula prefixes; JSON retains numeric
+types. A failed/interrupted fit/verification cannot become COMPLETED.

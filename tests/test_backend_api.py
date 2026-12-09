@@ -117,8 +117,9 @@ def test_local_request_boundary(empty):
     allowed=client.options("/api/v1/predictions",headers={"Origin":"http://localhost:5173","Access-Control-Request-Method":"POST"})
     assert allowed.status_code==200 and allowed.headers["access-control-allow-origin"]=="http://localhost:5173"
     assert client.get("/unknown").status_code==404
-    assert client.get("/api/v1/experiments").status_code==404
-    assert client.post("/api/v1/experiments").status_code==404
+    # APP-08 adds local jobs; invalid requests still cannot start a worker.
+    assert client.get("/api/v1/experiments").json()=={"active_id":None,"experiments":[]}
+    assert client.post("/api/v1/experiments").status_code==422
 
 
 @pytest.mark.parametrize("settings",[dict(runtime_dir="reports"),dict(runtime_dir=".runtime/../data"),dict(experiments_dir="artifacts"),dict(host="0.0.0.0"),dict(port=0)])
@@ -426,13 +427,15 @@ def test_missing_cache_refresh_and_trusted_artifact(empty,local_context,monkeypa
 def test_openapi_contracts_without_resources(empty):
     client,_=empty
     schema=client.get("/openapi.json").json()
-    assert len(schema["paths"])==25
+    assert len(schema["paths"])==31
     assert schema["paths"]["/api/v1/evaluation/group-contributions"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"].endswith("/ReportBundle")
     request=schema["components"]["schemas"]["PredictionRequest"]
     assert request["additionalProperties"] is False
     assert request["properties"]["top_k"]["enum"]==[5,10,20,50,100]
     assert request["properties"]["ranking_method"]["enum"]==["model","historical"]
-    assert not any("/experiments"==p or p.startswith("/api/v1/experiments") for p in schema["paths"])
+    training=schema['paths']['/api/v1/experiments']['post']
+    assert training['requestBody']['content']['application/json']['schema']['discriminator']['propertyName']=='mode'
+    assert '202' in training['responses'] and '/api/v1/evaluation/experiments' in schema['paths']
 
 
 @pytest.mark.integration

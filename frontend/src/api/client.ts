@@ -39,7 +39,7 @@ export class ApiClient {
   private readonly base: string
   constructor(base = "", private readonly fetcher: Fetcher = (...args) => fetch(...args), private readonly timeoutMs = 20000) { this.base = localBaseUrl(base) }
 
-  private async request<T>(path: string, options: { signal?: AbortSignal; body?: Schemas["PredictionRequest"] }, consume: (response: Response) => Promise<T>): Promise<T> {
+  private async request<T>(path: string, options: { signal?: AbortSignal; body?: Schemas["PredictionRequest"] | Schemas["OfficialRequest"] | Schemas["CustomRequest"]; method?: "POST" | "DELETE" }, consume: (response: Response) => Promise<T>): Promise<T> {
     const controller = new AbortController()
     let timedOut = false
     const abort = () => controller.abort()
@@ -47,7 +47,7 @@ export class ApiClient {
     options.signal?.addEventListener("abort", abort, { once: true })
     const timer = setTimeout(() => { timedOut = true; controller.abort() }, this.timeoutMs)
     try {
-      const response = await this.fetcher(this.base + path, { method: options.body ? "POST" : "GET", signal: controller.signal, credentials: "omit", cache: "no-store", ...(options.body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(options.body) } : {}) })
+      const response = await this.fetcher(this.base + path, { method: options.method ?? (options.body ? "POST" : "GET"), signal: controller.signal, credentials: "omit", cache: "no-store", ...(options.body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(options.body) } : {}) })
       if (!response.ok) {
         const value: unknown = await response.json().catch(() => null)
         if (backendError(value)) throw new ApiError(value.code, value.message, response.status, value.next_action, value.details)
@@ -62,8 +62,8 @@ export class ApiClient {
     } finally { clearTimeout(timer); options.signal?.removeEventListener("abort", abort) }
   }
 
-  private async json<T>(path: string, signal?: AbortSignal, guard?: (value: unknown) => value is T, body?: Schemas["PredictionRequest"]): Promise<T> {
-    return this.request(path, { signal, body }, async response => {
+  private async json<T>(path: string, signal?: AbortSignal, guard?: (value: unknown) => value is T, body?: Schemas["PredictionRequest"] | Schemas["OfficialRequest"] | Schemas["CustomRequest"], method?: "POST" | "DELETE"): Promise<T> {
+    return this.request(path, { signal, body, method }, async response => {
       let value: unknown
       try { value = await response.json() } catch { throw new ApiError("INVALID_RESPONSE", "The backend returned invalid JSON.", response.status, "Check backend compatibility and retry.") }
       if (guard && !guard(value)) throw new ApiError("CONTRACT_MISMATCH", "The backend response does not match the foundation contract.", response.status, "Check the API version and retry.")
@@ -97,6 +97,19 @@ export class ApiClient {
   probabilityMetrics = (signal?: AbortSignal) => this.json<Schemas["ReportBundle"]>("/api/v1/evaluation/probability-metrics", signal)
   features = (signal?: AbortSignal) => this.json<Schemas["Features"]>("/api/v1/features", signal)
   coefficients = (id: string, signal?: AbortSignal) => this.json<Schemas["Coefficients"]>(`/api/v1/models/${encodeURIComponent(id)}/coefficients`, signal)
+  trainingOptions = (signal?: AbortSignal) => this.json<Schemas["TrainingOptions"]>("/api/v1/training/options", signal)
+  localExperiments = (signal?: AbortSignal) => this.json<Schemas["Experiments"]>("/api/v1/experiments", signal)
+  startExperiment = (body: Schemas["OfficialRequest"] | Schemas["CustomRequest"], signal?: AbortSignal) => this.json<Schemas["Experiment"]>("/api/v1/experiments", signal, undefined, body)
+  localExperiment = (id: string, signal?: AbortSignal) => this.json<Schemas["Experiment"]>(`/api/v1/experiments/${encodeURIComponent(id)}`, signal)
+  cancelExperiment = (id: string, signal?: AbortSignal) => this.json<Schemas["Experiment"]>(`/api/v1/experiments/${encodeURIComponent(id)}/cancel`, signal, undefined, undefined, "POST")
+  saveExperiment = (id: string, signal?: AbortSignal) => this.json<Schemas["Experiment"]>(`/api/v1/experiments/${encodeURIComponent(id)}/save`, signal, undefined, undefined, "POST")
+  deleteExperiment = (id: string, signal?: AbortSignal) => this.json<Schemas["DeletedExperiment"]>(`/api/v1/experiments/${encodeURIComponent(id)}?confirm=true`, signal, undefined, undefined, "DELETE")
+  exportExperiment = (id: string, format: "json" | "csv", scope: "configuration" | "result", signal?: AbortSignal) => this.request(`/api/v1/experiments/${encodeURIComponent(id)}/export?format=${format}&scope=${scope}`, { signal }, async response => {
+    const type = format === "json" ? "application/json" : "text/csv"
+    if (!response.headers.get("Content-Type")?.startsWith(type)) throw new ApiError("INVALID_RESPONSE", "Unexpected experiment export format.", response.status, "Check backend compatibility and retry.")
+    const match = /filename="([A-Za-z0-9._-]+)"/.exec(response.headers.get("Content-Disposition") ?? "")
+    return { blob: await response.blob(), filename: match?.[1] ?? `local-experiment.${format}` }
+  })
   async exportCsv(query: QueryFor<"/api/v1/exports">, signal?: AbortSignal) {
     return this.request(params("/api/v1/exports", query), { signal }, async response => {
       if (!response.headers.get("Content-Type")?.startsWith("text/csv")) throw new ApiError("INVALID_RESPONSE", "Expected a CSV response.", response.status, "Check backend compatibility.")

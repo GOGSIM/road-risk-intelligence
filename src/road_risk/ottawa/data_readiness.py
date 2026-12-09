@@ -26,7 +26,9 @@ def load_prepared(context: ResearchContext, name: str, *, runtime_directory=None
     directory = None if context.path(record["local_path"]).exists() else prepared_runtime(context, runtime_directory)/"preparation/generated/ottawa"
     if record["dataset_role"] == "Fixed historical cohort":
         return load_cohort(context, directory=directory)
-    return load_dataset(context, name, directory=directory)
+    cohort_record = next(r for r in context.manifest["processed_data"] if r["dataset_role"] == "Fixed historical cohort")
+    cohort_directory = None if context.path(cohort_record["local_path"]).exists() else prepared_runtime(context, runtime_directory)/"preparation/generated/ottawa"
+    return load_dataset(context, name, directory=directory, cohort_directory=cohort_directory)
 
 
 def _workflow(required: list[dict], *, scope: str) -> dict:

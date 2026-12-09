@@ -184,34 +184,42 @@ def temporal_cross_validate(pipeline: Pipeline, training: pd.DataFrame, features
     return pd.DataFrame(records)
 
 
-def retrain_official(model: OfficialModel, dataset: pd.DataFrame | None = None) -> OfficialModel:
+def retrain_official(model: OfficialModel, dataset: pd.DataFrame | None = None, *, cohort_directory=None, progress=None) -> OfficialModel:
     """Fit a fresh frozen classifier on 2017; restore, never refit, calibration."""
     context = model.context
     dataset = load_dataset(context, "extended") if dataset is None else dataset
-    validate_dataset(dataset, context.features, cohort=load_cohort(context), require_target=True, complete_days=True)
+    validate_dataset(dataset, context.features, cohort=load_cohort(context) if cohort_directory is None else load_cohort(context, directory=cohort_directory), require_target=True, complete_days=True)
     split = split_development(dataset, context)
     expected = context.metadata["training"]
     if len(split.training) != expected["observations"] or int(split.training["target"].sum()) != expected["positive_observations"]:
         raise ContractError("Official training observations/positives disagree with metadata")
+    emit = progress if progress is not None else lambda stage: None
+    emit("BUILD_FRESH_PIPELINE")
     candidate = clone(model.pipeline)
     if hasattr(candidate["classifier"], "coef_") or hasattr(candidate["preprocessor"], "transformers_"):
         raise ContractError("Clone unexpectedly contains fitted state")
+    emit("FIT_FROZEN_CLASSIFIER")
     candidate.fit(split.training[list(context.features)], split.training["target"])
+    emit("RESTORE_FROZEN_CALIBRATION")
     return OfficialModel(context, candidate, dict(model.calibration), origin="retrained_frozen_classifier")
 
 
-def train_custom(context: ResearchContext, dataset: pd.DataFrame, family: str, *, parameters: dict | None = None, groups: Sequence[str] | None = None, temporal_cv: bool = False) -> TrainingResult:
+def train_custom(context: ResearchContext, dataset: pd.DataFrame, family: str, *, parameters: dict | None = None, groups: Sequence[str] | None = None, temporal_cv: bool = False, cohort_directory=None, progress=None) -> TrainingResult:
     """Return a raw-probability development experiment; never persist or calibrate it."""
     features = feature_selection(context, groups)
-    validate_dataset(dataset, features, cohort=load_cohort(context), require_target=True)
+    validate_dataset(dataset, features, cohort=load_cohort(context) if cohort_directory is None else load_cohort(context, directory=cohort_directory), require_target=True)
     split = split_development(dataset, context)
     if split.training["target"].nunique() != 2:
         raise ContractError("Classifier training requires both target classes")
     pipeline = build_pipeline(context, family, features, parameters)
+    emit = progress if progress is not None else lambda stage: None
+    emit("TEMPORAL_CV" if temporal_cv else "BUILD_FRESH_PIPELINE")
     cv = temporal_cross_validate(pipeline, split.training, features, context) if temporal_cv else None
+    emit("FIT_CUSTOM_CLASSIFIER")
     start = perf_counter()
     pipeline.fit(split.training[list(features)], split.training["target"])
     seconds = perf_counter() - start
+    emit("EVALUATE_DEVELOPMENT")
     probabilities = pipeline.predict_proba(split.development[list(features)])[:, 1]
     metrics = evaluate(split.development["target"], probabilities, probabilities=probabilities)
     ranking_input = split.development[["intersection_id", "prediction_date", "target_date", "target"]].copy()

@@ -54,18 +54,18 @@ def _verify_top_k(context, ranked, year, model_name):
     return actual
 
 
-def verify_period(model: OfficialModel, year: int, dataset: pd.DataFrame | None = None, *, interpretation: bool = True) -> dict:
+def verify_period(model: OfficialModel, year: int, dataset: pd.DataFrame | None = None, *, interpretation: bool = True, cohort_directory=None, reference: pd.DataFrame | None = None) -> dict:
     """Compare aligned identities, all prediction columns, daily orders and metrics."""
     context = model.context
     name = {context.config["development_validation_year"]: "extended", context.config["independent_test_year"]: "test", context.config["stress_test_year"]: "stress"}[year]
     source = load_dataset(context, name) if dataset is None else dataset
     data = source.loc[source["prediction_date"].dt.year.eq(year)].reset_index(drop=True)
-    reference = load_reference(context, year).sort_values(KEYS[:2]).reset_index(drop=True)
+    reference = (load_reference(context, year, cohort_directory=cohort_directory) if reference is None else reference).sort_values(KEYS[:2]).reset_index(drop=True)
     data = data.sort_values(KEYS[:2]).reset_index(drop=True)
     pd.testing.assert_frame_equal(data[KEYS+["target"]], reference[KEYS+["target"]], check_dtype=False)
     actual = predict(model, data)
     differences = {f"max_abs_difference_{name}": _compare(actual[name], reference[name]) for name in PREDICTIONS}
-    cohort = load_cohort(context)
+    cohort = load_cohort(context, directory=cohort_directory)
     ranked = rank_daily(actual.assign(target=data["target"]), cohort=cohort)
     expected_ranking = reference.sort_values(["prediction_date", "calibrated_probability", "intersection_id"], ascending=[True, False, True])
     pd.testing.assert_frame_equal(ranked[KEYS].reset_index(drop=True), expected_ranking[KEYS].reset_index(drop=True), check_dtype=False)

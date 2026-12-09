@@ -1,0 +1,15 @@
+.training-workspace { position: relative; display: grid; gap: 14px; }
+.training-forms { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 14px; }
+.training-panel-body { padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.training-panel-body p, .training-panel-body li { font-size: 12px; line-height: 1.5; }
+.training-panel-body h3 { font-size: 14px; font-weight: 600; }
+.training-panel-body pre { max-height: 350px; overflow: auto; font-size: 11px; background: var(--color-background); padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.training-parameters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.training-parameters label { min-width: 0; }
+.training-check { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; }
+.training-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.training-workspace fieldset { border-top: 1px solid var(--border); padding-top: 6px; }
+.training-workspace small { display: block; font-size: 10px; color: var(--muted-foreground); margin-top: 3px; }
+.training-workspace td { vertical-align: top; }
+.training-workspace .lab-table-scroll { max-width: 100%; }
+@media (max-width: 1350px) { .training-forms { grid-template-columns: minmax(0, 1fr); } }

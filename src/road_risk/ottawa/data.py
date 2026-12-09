@@ -106,7 +106,7 @@ def load_cohort(context: ResearchContext, *, directory=None) -> tuple[str, ...]:
     return tuple(table["intersection_id"])
 
 
-def load_dataset(context: ResearchContext, name: str, *, directory=None) -> pd.DataFrame:
+def load_dataset(context: ResearchContext, name: str, *, directory=None, cohort_directory=...) -> pd.DataFrame:
     """Load cohort/development/extended/test/stress by role alias or exact filename.
 
     Always checks the registered snapshot hash, schema, size and daily membership.
@@ -128,13 +128,13 @@ def load_dataset(context: ResearchContext, name: str, *, directory=None) -> pd.D
     if table.columns.tolist() != expected_columns or len(table) != record["rows"]:
         raise ContractError(f"Snapshot schema/row count mismatch: {path.name}")
     features = [f for f in context.features if f in expected_columns]
-    validate_dataset(table, features, cohort=load_cohort(context, directory=directory), require_target=True, complete_days=True)
+    validate_dataset(table, features, cohort=load_cohort(context, directory=directory if cohort_directory is ... else cohort_directory), require_target=True, complete_days=True)
     if "positive_observations" in record and int(table["target"].sum()) != int(record["positive_observations"]):
         raise ContractError("Snapshot positive observation count mismatch")
     return table
 
 
-def load_reference(context: ResearchContext, year: int) -> pd.DataFrame:
+def load_reference(context: ResearchContext, year: int, *, cohort_directory=None) -> pd.DataFrame:
     """Read registered canonical predictions, preserving observation identity."""
     report = pd.read_csv(context.root / "reports/ottawa/final/model_artifact_verification.csv")
     matches = report.loc[report["year"].eq(year)]
@@ -148,7 +148,7 @@ def load_reference(context: ResearchContext, year: int) -> pd.DataFrame:
     path = context.path(rows.iloc[0]["local_path"])
     verify_hash(path, expected["reference_predictions_sha256"])
     table = _read_table(path)
-    validate_dataset(table, PREDICTIONS, cohort=load_cohort(context), require_target=True, complete_days=True)
+    validate_dataset(table, PREDICTIONS, cohort=load_cohort(context, directory=cohort_directory), require_target=True, complete_days=True)
     if len(table) != expected["observations"] or not table["prediction_date"].dt.year.eq(year).all():
         raise ContractError("Reference period/size mismatch")
     for column in PREDICTIONS[1:]:

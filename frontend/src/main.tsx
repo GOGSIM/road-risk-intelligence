@@ -5,6 +5,7 @@ import { ReadinessProvider } from "./hooks/readiness"
 import "./styles/index.css"
 import "./styles/explorer.css"
 import "./styles/lab.css"
+import "./styles/training.css"
 
 const root = document.getElementById("root")
 if (!root) throw new Error("Application root is missing")

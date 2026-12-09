@@ -7,7 +7,7 @@ import { liveBasemap } from "./basemap-transport"
 test.describe.configure({ mode: "serial" })
 const services = new Services()
 const foundationPaths = new Set(["/health", "/api/v1/status", "/api/v1/models", "/api/v1/dates", "/api/v1/intersections"])
-const allowed = new Set([...foundationPaths, "/api/v1/evaluation", "/api/v1/evaluation/curves", "/api/v1/evaluation/comparison", "/api/v1/evaluation/probability-metrics", "/api/v1/evaluation/experiments", "/api/v1/evaluation/validation", "/api/v1/evaluation/top-k", "/api/v1/evaluation/errors", "/api/v1/evaluation/group-contributions", "/api/v1/features", "/api/v1/models/ottawa_v2_lr_01/coefficients"])
+const allowed = new Set([...foundationPaths, "/api/v1/training/options", "/api/v1/experiments", "/api/v1/evaluation", "/api/v1/evaluation/curves", "/api/v1/evaluation/comparison", "/api/v1/evaluation/probability-metrics", "/api/v1/evaluation/experiments", "/api/v1/evaluation/validation", "/api/v1/evaluation/top-k", "/api/v1/evaluation/errors", "/api/v1/evaluation/group-contributions", "/api/v1/features", "/api/v1/models/ottawa_v2_lr_01/coefficients"])
 const results: Record<string, unknown> = {}
 let fresh: Browser | undefined
 

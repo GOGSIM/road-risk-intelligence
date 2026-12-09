@@ -1,4 +1,5 @@
 import { Panel } from "@/components/shared"
+import { Button } from "@/components/ui/button"
 import type { Schemas } from "@/api/types"
 import { CoefficientChart, CurveCharts } from "./charts"
 import { Load, ReportTable, Source } from "./shared"
@@ -16,7 +17,7 @@ export function Kpis({ lab: l }: { lab: Lab }) {
 const comparisonColumns = [{ key: "model", label: "Model / output" }, { key: "average_precision", label: "AP", format: "metric" }, { key: "ap_lift", label: "AP Lift", format: "metric" }, { key: "roc_auc", label: "ROC-AUC", format: "metric" }, { key: "brier_score", label: "Brier", format: "metric" }] as const
 export function Overview({ lab: l }: { lab: Lab }) {
   const row = l.evaluation.value?.periods.find(value => value.evaluation_year === l.period)
-  return <><Kpis lab={l} /><div className="lab-charts three"><Load resource={l.curves} name="Curves">{value => <CurveCharts value={value} prevalence={number(row, "prevalence")} views={["pr", "calibration"]} />}</Load><Panel title="Model Coefficients · leading terms"><Load resource={l.coefficients} name="Coefficients">{value => <><CoefficientChart rows={value.coefficients} compact identity={`overview:${value.fingerprint}`} /><Source source={value.source} fingerprint={value.fingerprint} note="Eight largest absolute raw coefficients, shown with their signs. Transformed features; not causal importance." /></>}</Load></Panel></div>
+  return <><div className="training-actions"><Button asChild size="sm"><a href="#model-lab/experiments">New Experiment</a></Button></div><Kpis lab={l} /><div className="lab-charts three"><Load resource={l.curves} name="Curves">{value => <CurveCharts value={value} prevalence={number(row, "prevalence")} views={["pr", "calibration"]} />}</Load><Panel title="Model Coefficients · leading terms"><Load resource={l.coefficients} name="Coefficients">{value => <><CoefficientChart rows={value.coefficients} compact identity={`overview:${value.fingerprint}`} /><Source source={value.source} fingerprint={value.fingerprint} note="Eight largest absolute raw coefficients, shown with their signs. Transformed features; not causal importance." /></>}</Load></Panel></div>
     <Panel title={`Model Comparison · ${l.period}`}><p className="lab-note">{l.period === 2018 ? "Development/model selection only. LR, HGB, RF, DT, Historical and Dummy were evaluated here; no claim of statistically established superiority." : "Only frozen-model outputs and baselines actually evaluated on this holdout. Historical counts have no probability metrics; the constant training prior is not the development DummyClassifier."}</p><Load resource={l.period === 2018 ? l.comparison : l.probability} name="Model comparison">{bundle => {
       const report = table(bundle, l.period === 2018 ? "final_development_model_comparison.csv" : l.period === 2019 ? "final_test_metrics_2019.csv" : "stress_test_metrics_2020.csv")
       return <><ReportTable label="Model comparison" rows={report?.rows ?? []} columns={[...comparisonColumns]} /><Source source={report?.source} fingerprint={report?.fingerprint} /></>
@@ -24,7 +25,7 @@ export function Overview({ lab: l }: { lab: Lab }) {
 }
 
 export function Archive({ lab: l, preview = false }: { lab: Lab; preview?: boolean }) {
-  return <Panel title={preview ? "Official Experiment History Preview" : "Official Research Archive"}><p className="lab-note">Read-only verified research records, including repeated evaluations and metric rows. Archive rows are not unique experiments. Training/jobs and user experiments are planned for APP-08; no execution or CRUD is available.</p><Load resource={l.experiments} name="Research archive">{bundle => {
+  return <Panel title={preview ? "Official Experiment History Preview" : "Official Research Archive"}><p className="lab-note">Read-only verified research records, including repeated evaluations and metric rows. Archive rows are not unique experiments. Local training jobs and saved user results are separate from these official records.</p><Load resource={l.experiments} name="Research archive">{bundle => {
     const report = bundle.tables[0]
     const records = report?.rows ?? []
     const previewRecords = records.filter(row => row.value__experiment_id || row.value__experiment)
