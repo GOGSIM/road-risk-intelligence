@@ -6,10 +6,10 @@ Last verification date: 2026-12-10 (Europe/Moscow); checks span December 9–10.
 | --- | --- |
 | Application version | V1.0 target; backend API 1.0 and frontend 0.1.0 with Risk Explorer and Model Lab analytics implemented; no complete application release. Python package metadata remains 0.1.0. |
 | Official model version | `ottawa_v2_lr_01` |
-| Current stage | APP-08 — VERIFIED; stopped before APP-09; APP-06 TOP-K performance acceptance remains PARTIAL |
-| Current stage baseline | `main`, `76fac37dfe6ff56b60ad1c33562302ea4dcffaf2`; clean staged/unstaged/untracked state before APP-08; upstream and real remote main matched. Earlier baselines remain in their audits. |
-| Current repository state | APP-01–07 are committed/pushed. APP-08 implements local training/jobs and durable experiments; mandatory real training/browser/regression checks passed on observed Windows/Chromium. The integrated launcher remains future work. The standing instruction authorizes commit/push after verification. |
-| Current stage commit identity | APP-08 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- backend/training.py`. APP-07: `76fac37dfe6ff56b60ad1c33562302ea4dcffaf2`. APP-06: `a51ca9ca132e230f108015e9849e062e7566577f`; APP-05: `79f23ad82071e68d5c73b5e715d1736472dedc2a`; APP-04: `95c34e361e6d2d06b052455407b303ef1aae9189`. APP-03: `f39f7e52b14bf10f3362a9b551f9a179f0e4ac30`; APP-02: `79f29f3785e57df9e37b3571cc1f10d2e2d6f2b6`; APP-01: `e163c39e26384f7225c8ba74b367914ffe70e8d6`. |
+| Current stage | APP-09 — VERIFIED on observed Windows AMD64; APP-06 TOP-K performance acceptance remains PARTIAL |
+| Current stage baseline | `main`, `adf07c5433033c6e99e92b32ae3b5c9b7d9a07be`; clean before APP-09; upstream and real remote main checked. Earlier baselines remain in their audits. |
+| Current repository state | APP-01–08 are committed/pushed. APP-09 implements repeatable bootstrap and one-origin compiled UI/API launch; mandatory isolated scenarios A/B/C and regressions passed. APP-10/11 are not started. |
+| Current stage commit identity | APP-09 is delivered by the enclosing commit; resolve with `git log -1 --format=%H -- scripts/run_app.py`. APP-08: `adf07c5433033c6e99e92b32ae3b5c9b7d9a07be`; APP-07: `76fac37dfe6ff56b60ad1c33562302ea4dcffaf2`; earlier delivery identities remain below and in their audits. |
 
 Sources: [specification](APPLICATION_SPEC.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [repository audit](REPOSITORY_AUDIT.md), [architecture](ARCHITECTURE.md),
@@ -39,7 +39,7 @@ work. The issue column records concrete constraints for that work.
 | APP-06 | Risk Explorer | VERIFIED | APP-03, APP-04, APP-05 | Real 666-point map/replay; all five K; synchronized details/history/explanation/outcomes/CSV; 74 Vitest, 10 real Playwright, 188 full / 54 targeted backend tests; 258 unchanged protected files | TOP-K end-to-end target is partial in the all-666-row view (144–227 ms without trace); default TOP-K view, warm inference and cached details meet measured goals. Platform/release limits remain | `a51ca9ca132e230f108015e9849e062e7566577f` |
 | APP-07 | Model Lab Analytics | VERIFIED | APP-04, APP-05, APP-06 regression | Real 2018/2019/2020 KPI, six period/kind views, exact PR/ROC/reliability inputs, 20 features/37 coefficients, 15 TOP-K checks/24 slice selections, independent KPI proof; 90 Vitest/16 Playwright/189 full and 54 targeted Pytest passed | APP-06 performance remains PARTIAL; cold readiness, unreported raw bias/E/O, platform/release limits documented | Enclosing Model Lab commit; locator above |
 | APP-08 | Model Lab Training & Experiments | VERIFIED | APP-02, APP-04, APP-05, APP-07 | Actual official frozen fit/727,938 references; four real families/CV; native subprocess concurrency/cancel/crash recovery; durable UI/results/export; 35 APP-08, 224 full, 54 targeted, 103 Vitest, 18 Playwright passed | APP-06 performance remains PARTIAL; release/platform/data-publication limits remain | Enclosing training commit |
-| APP-09 | Quick Launch & Integration | NOT_STARTED | APP-03 through APP-08 | Target launcher/bootstrap contracts documented only | Implement commands, pinned installation, permitted data preparation and single local server entry point | — |
+| APP-09 | Quick Launch & Integration | VERIFIED | APP-03 through APP-08 | New source-only Git clone, fresh dependency setup/build, partial analytics, 16 verified local raw imports/five reconstructions, real replay/analytics/reproduction, repeat setup, occupied-port/normal/crash recovery; 21 Playwright and regression checks | Local import is not fresh network acquisition; macOS/publication/full raw-to-report/calibrator run remain unverified; APP-06 performance remains PARTIAL | Enclosing launcher commit |
 | APP-10 | Testing & Cross-Platform Verification | NOT_STARTED | APP-09 | Windows ML/API and frontend-foundation tests; no complete application/platform acceptance | Pytest/Vitest/Playwright, visual/performance acceptance, clean clone and actual Windows/macOS including Apple Silicon runs | — |
 | APP-11 | Final Portfolio Release | NOT_STARTED | APP-10 | Research README and application foundation exist | Final README/screenshots, ethics/privacy, backlog, resume bullets, source-code licence decision, historical publication issue and all acceptance checks | — |
 
@@ -72,13 +72,13 @@ remain partial or unverified.
 | AC-17 | Export | APP-04, APP-06, APP-08, APP-10 | PASSED | Existing applied CSV all/TOP-K/selected/outcome opt-in regressions preserved; actual local configuration JSON and result JSON/CSV downloads with protocol/fingerprints/raw labels; confirmed deletion separate | Observed Windows integration passed; independent platform/release acceptance remains in APP-09/10 |
 | AC-18 | Visual Acceptance | APP-05 through APP-10 | PARTIAL | Real Risk Explorer and all analytical Model Lab views at 1280×720, 1440×900, 1920×1080; keyboard/focus, no page overflow, responsive charts, actual coefficient bars/axes and source interpretation verified | APP-08 forms/jobs also checked at all three desktop sizes; final independent platform/visual/performance acceptance remains |
 | AC-19 | Error States | APP-04 through APP-10 | PARTIAL | Real missing datasets/artifact/reports/curves/geography, report hash mismatch, partial analytics, stale 404/409, basemap fallback, ignored-abort races and outage/Retry without reload verified | Training invalid requests/missing sources/hash mismatch/storage conflicts/cancel/timeout/failure/recovery also verified; platform/final launch remain |
-| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | NOT_VERIFIED | Data bootstrap, backend empty-checkout/generated-copy checks and APP-05 tracked-only readiness UI verified; full application launcher does not exist | Actual fresh dependency setup, server/frontend build/launch, analytics/training UI and platforms in APP-09/10 |
-| AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Current Windows CPython 3.11.7 smoke and recorded ML environment only | Actual application training/load/inference on Windows and macOS/Apple Silicon with Python/Node versions recorded |
-| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-08: 224 full Pytest, 54 targeted backend, 35 APP-08, 103 Vitest and 18 real Playwright passed; zero final failed/skipped/flaky; all previous coverage retained | APP-09–11 and independent platform/full clean-clone application checks remain |
-| AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation documentation plus actual ML_CORE interfaces/examples, test commands, limitations and APP-02 evidence | Actual application README/Quick Start/screenshots, ethics/privacy, backlog and resume bullets |
+| AC-20 | Clean Clone Launch | APP-03, APP-09, APP-10 | PASSED | Observed Windows source-only clone: genuine venv/npm installation and build; A partial analytics, B documented exact-hash local import/reconstruction, one-port replay/Model Lab/training, C port/shutdown/recovery and repeat bootstrap | No fresh network acquisition claimed; provider availability and other platforms remain independently unverified |
+| AC-21 | Cross-platform Verification | APP-09, APP-10 | NOT_VERIFIED | Windows AMD64 CPython 3.11.7/Node 26.13.0/npm 11.20.0 integrated application and training/load/inference verified | Actual macOS/Apple Silicon execution remains required; POSIX implementation is not certification |
+| AC-22 | Automated Tests | APP-02 through APP-10 | PARTIAL | APP-09: 239 full Pytest, 54 backend, 35 training, 15 setup/static tests, 103 Vitest and 21 real Playwright passed; zero final failed/skipped/flaky; previous coverage retained | Independent platform/final acceptance and APP-10/11 remain future work |
+| AC-23 | Documentation | APP-09, APP-11 | PARTIAL | Foundation/core/API/training docs plus actual Quick Start, setup modes, single-port/security/exit codes, troubleshooting and isolated full-research boundary | Final README/screenshots, ethics/privacy, backlog and release documentation remain APP-11 |
 | AC-24 | Final Repository Integrity | APP-01, APP-11 | PARTIAL | APP-02 scope/secret/link checks; no datasets or official results changed; separate pinned test dependencies; Git state inspected | Final release dependency/publication review; historical source-data permissions and source-code licence decision remain open |
 
-Totals: 5 `PARTIAL`, 2 `NOT_VERIFIED`, 0 `BLOCKED`, 17 `PASSED`.
+Totals: 5 `PARTIAL`, 1 `NOT_VERIFIED`, 0 `BLOCKED`, 18 `PASSED`.
 AC-04/05 certify the standalone APP-03 data/geography contracts. AC-20 remains
 unverified because data-only clean-checkout success does not certify a full
 application launch. Historical acquisition dates and redistribution review stay
@@ -452,3 +452,47 @@ APP-06 two-of-six all-row TOP-K samples over 200 ms remain PARTIAL, without repa
 Contemporary geometry does not establish historical continuity; excluded data/
 geography/detailed references remain absent after clone. APP-09 prerequisites are
 ready, but APP-09 is not started. Stop here.
+
+
+## APP-09 completion record
+
+APP-09 is **VERIFIED** on observed Windows AMD64/Chromium. The standard-library
+bootstrap creates/reuses only the application environment, verifies actual pins,
+editable package, npm tree and source/asset identities, delegates data work to
+APP-03, and never trains. The launcher owns one exclusive loopback UI/API server,
+uses private startup identity instead of foreign health, and retains APP-08
+training ownership, shutdown and durable recovery. All 31 OpenAPI paths remain.
+
+The final source-only Git candidate has no copied environment, dependencies,
+compiled assets, runtime, datasets, geography, references or experiment history.
+Scenario A installs/builds from scratch and shows aggregate analytics with honest
+missing replay/training. B imports 16 exact-hash raw snapshots and verified
+geography locally, reconstructs all five processed datasets, runs real 2019-01-02
+and 2020-02-29 replay, all K/details/CSV, Model Lab and fresh official reproduction.
+The 727,938-row reproduction compares to the verified original artifact and saved
+aggregate reports because detailed references are absent. Separately, 1,332 HTTP
+rows match external registered references. No fresh official-source acquisition
+is claimed. Repeated bootstrap reuses environment/dependencies/build, has no data
+events and preserves completed history. C leaves a controlled foreign listener
+alive, stops only owned backend/workers, and checks normal shutdown plus supervisor
+failure/restart without phantom jobs or false completion. New jobs remain possible.
+
+The initial development browser failure identified Windows classifying `.mjs` as
+text/plain under nosniff. Explicit JavaScript module MIME fixes static serving;
+the final fresh candidate includes this regression assertion. Production Explorer,
+ML Core/math, nine ML pins, historical lock and frontend lock are unchanged.
+Full suite counts, timings, basemap live/fallback distinction and protected-file
+before/after hashes are in [APP-09 audit](audit/app09_verification.json). Private
+screenshots/traces/process logs remain excluded from Git.
+
+See [Quick Start](QUICK_START.md) and [Full Research Reproduction](FULL_RESEARCH_REPRODUCTION.md).
+The full notebook/raw-to-report sequence and calibrator refit were not executed.
+AC-20 passes the documented Windows local-import workflow; AC-21 remains unverified
+without macOS/Apple Silicon, and AC-18/19/22/23 remain PARTIAL overall. Publication/
+redistribution review, contemporary geometry, missing ignored data/references after
+clone, calibration drift/fixed cohort/geographic-generalization limits remain.
+APP-06's original two-of-six all-666-row TOP-K samples over 200 ms remain PARTIAL,
+without repair. APP-10 prerequisites are ready; APP-10/11 are not started.
+The APP-09 trace-free warm run measured inference 1.194 s, cached details 20.1 ms
+and all-row TOP-K UI 180.7–393.9 ms (four of six samples over 200 ms). This is
+additional evidence for the unchanged PARTIAL performance acceptance.

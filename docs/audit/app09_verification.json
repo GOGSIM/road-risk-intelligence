@@ -1,0 +1,676 @@
+{
+  "stage": "APP-09",
+  "status": "VERIFIED",
+  "verification_date": "2026-12-10",
+  "timezone": "Europe/Moscow",
+  "recorded_at_utc": "2026-12-10T07:59:44.984320+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "adf07c5433033c6e99e92b32ae3b5c9b7d9a07be",
+    "initial_worktree": "clean",
+    "prerequisites": "APP-01–08 VERIFIED; actual upstream and remote main checked"
+  },
+  "scope": "Quick Launch & Integration only; APP-10/11 not started",
+  "environment": {
+    "cpu": {
+      "Name": "12th Gen Intel(R) Core(TM) i7-1255U",
+      "NumberOfCores": 10,
+      "NumberOfLogicalProcessors": 12
+    },
+    "os": {
+      "Caption": "Майкрософт Windows 11 Домашняя",
+      "Version": "10.0.26300",
+      "TotalVisibleMemorySize": 16454388
+    },
+    "python": "3.11.7",
+    "architecture": "AMD64",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "platform_verified": true
+  },
+  "dependency_versions": {
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "asttokens": "3.0.2",
+    "certifi": "2026.11.20",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "colorama": "0.4.6",
+    "comm": "0.2.3",
+    "contourpy": "1.3.3",
+    "cycler": "0.12.1",
+    "debugpy": "1.8.22",
+    "executing": "2.3.0",
+    "fastapi": "0.165.2",
+    "fonttools": "4.69.1",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "idna": "3.21",
+    "ipykernel": "7.4.0",
+    "ipython": "9.17.1",
+    "ipython-pygments-lexers": "1.2.0",
+    "jedi": "0.20.1",
+    "joblib": "1.6.0",
+    "jupyter-client": "8.10.0",
+    "jupyter-core": "5.9.1",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "matplotlib-inline": "0.2.2",
+    "narwhals": "2.30.0",
+    "nest-asyncio2": "1.7.4",
+    "numpy": "2.4.6",
+    "opentelemetry-api": "1.46.1",
+    "packaging": "26.4",
+    "pandas": "3.0.6",
+    "parso": "0.8.7",
+    "pillow": "13.0.0",
+    "pip": "23.2.1",
+    "platformdirs": "4.14.9",
+    "prompt-toolkit": "3.0.53",
+    "psutil": "7.2.2",
+    "pure-eval": "0.2.4",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pygments": "2.21.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "pyzmq": "27.3.0",
+    "road-risk-intelligence": "0.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "setuptools": "68.0.0",
+    "stack-data": "0.6.3",
+    "starlette": "1.10.0",
+    "threadpoolctl": "3.7.0",
+    "tornado": "6.6.2",
+    "traitlets": "5.16.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "tzdata": "2026.6",
+    "uvicorn": "0.56.0",
+    "wcwidth": "0.9.6",
+    "wheel": "0.45.1"
+  },
+  "implementation": {
+    "entrypoints": [
+      "python scripts/bootstrap.py",
+      "python scripts/run_app.py"
+    ],
+    "openapi_paths": 31,
+    "same_origin": true,
+    "vite_runtime": false,
+    "original_ml_pins_and_historical_lock_unchanged": true,
+    "frontend_lock_unchanged": true,
+    "no_fit_in_bootstrap_or_launcher": true,
+    "additional_manifests": [
+      "requirements-application-constraints.txt",
+      "requirements-application-build.txt"
+    ],
+    "ml_core_changed": false
+  },
+  "candidate": {
+    "baseline": "adf07c5433033c6e99e92b32ae3b5c9b7d9a07be",
+    "tree": "e93e494e04c2099ac864e4941a43c909fad50d34",
+    "tracked_files": 365,
+    "ignored_inputs_absent_before_bootstrap": true,
+    "exact_tested_code_files": [
+      "backend/app.py",
+      "backend/application_build.py",
+      "backend/frontend.py",
+      "backend/integrated_server.py",
+      "frontend/e2e/integrated-services.ts",
+      "frontend/e2e/integrated.spec.ts",
+      "frontend/e2e/services.ts",
+      "frontend/playwright.config.ts",
+      "requirements-application-build.txt",
+      "requirements-application-constraints.txt",
+      "scripts/application_data.py",
+      "scripts/application_setup.py",
+      "scripts/bootstrap.py",
+      "scripts/run_app.py",
+      "scripts/verify_candidate.py",
+      "tests/test_application_setup.py"
+    ],
+    "code_sha256": {
+      "backend/app.py": "74b820d1bc3f746dd661e25fe24c7a68bd6730fd021ae8e8ef3b7f256dcf72c3",
+      "backend/application_build.py": "1b140d3751c179c50c72ff6ecca2584cebd7f93c183913e273887b2e0683f8ba",
+      "backend/frontend.py": "ee9f11959f7626de4c9b9e5535f6f2035ec8c2fbeabd68e7bd1bf03c15b5b20e",
+      "backend/integrated_server.py": "7616cf40eaa4a7c27f7c07c59b9e4ca81a18feebfac2b7aff3ffa9b91946f5e3",
+      "frontend/e2e/integrated-services.ts": "e9adb361c0a5585d2d680eb3ddd82922123fad2dd84628c9429c67965f5118b6",
+      "frontend/e2e/integrated.spec.ts": "aed6e4a69100ce7abd788f7695135a954b190fdd7cfd9e98200d9ba0659d33ad",
+      "frontend/e2e/services.ts": "a08fd258b72e2ad1fd1b673cc7d7c5e316758c4fbe4c9db5c667952ee1060823",
+      "frontend/playwright.config.ts": "a2192cc0c71f26378b4b04e7741cc167bf97ff8c6f523f435a0961a7fe17831c",
+      "requirements-application-build.txt": "82205ad51cc5e26563124b21ec4ef4b1f7b5e9469185cdaca60738666099f07d",
+      "requirements-application-constraints.txt": "f52f8fde9dbc5b098c5b930c474f83c8b99bffb7859e17f7e1f4d01fa3c42539",
+      "scripts/application_data.py": "e2923f81fbcaea3dd4b91643a97d6356792efa8ef68a04ce9092ffe60eac8d5a",
+      "scripts/application_setup.py": "d1b2da7682548c40244e8dc358d81503ef4bcd308e52c4ad880cf85a7255be4c",
+      "scripts/bootstrap.py": "3329ab58efe4b6f053fb30e8ac13fcead9fea1de1ee2d71efc178854e45ace73",
+      "scripts/run_app.py": "0864307c4f102ad394af933496fcfe6002940eddbf94530aee0e9f3a48369146",
+      "scripts/verify_candidate.py": "feb52c5c4021fa58f12d2ee763a532d8118d83b38c3eba556fa62ff0a13c3477",
+      "tests/test_application_setup.py": "c0fe42e4bf5da6ac1bb19a09e4031f0e96ef2ab0a045b2a11a6cb1bf1d7799ae"
+    },
+    "source_manifest_sha256": "f64ef68e46080a7a4d3dd417f22990c1e2d244a6e6168d2f4b3b268022c85ca6",
+    "no_ignored_environment_or_data_copied": true,
+    "documentation_finalized_after_test_snapshot": true
+  },
+  "clean_clone": {
+    "A": {
+      "status": "PASSED",
+      "bootstrap": {
+        "code": 2,
+        "elapsedMs": 449837
+      },
+      "startup_ms": 9072,
+      "installed_partial": true,
+      "aggregate_analytics": true,
+      "missing_data_and_training_explained": true,
+      "no_hidden_acquisition_or_fit": true,
+      "openapi_paths": 31
+    },
+    "B": {
+      "status": "PASSED",
+      "bootstrap": {
+        "code": 0,
+        "elapsedMs": 139487
+      },
+      "network_raw_downloads": 0,
+      "verified_local_raw_imports": 16,
+      "source_ids": [
+        "OTT-COLL-2013",
+        "OTT-COLL-2014",
+        "OTT-COLL-2015",
+        "OTT-COLL-2016",
+        "OTT-COLL-2017",
+        "OTT-COLL-2018",
+        "OTT-COLL-2019",
+        "OTT-COLL-2020",
+        "OTT-INTERSECTIONS",
+        "OTT-TRAFFIC-2015",
+        "OTT-TRAFFIC-2016",
+        "ECCC-WEATHER-2016",
+        "ECCC-WEATHER-2017",
+        "ECCC-WEATHER-2018",
+        "ECCC-WEATHER-2019",
+        "ECCC-WEATHER-2020"
+      ],
+      "exact_hash_processed_reconstructions": 5,
+      "verified_local_geography_points": 666,
+      "detailed_references_absent": true,
+      "direct_http_reference_rows": 1332,
+      "comparisons": [
+        {
+          "date": "2019-01-02",
+          "rows": 666,
+          "aligned_ids": true,
+          "exact_ranks": true,
+          "max_abs_differences": {
+            "raw_logit": 4.440892098500626e-16,
+            "raw_probability": 1.1102230246251565e-16,
+            "calibrated_probability": 9.952975943416931e-17
+          }
+        },
+        {
+          "date": "2020-02-29",
+          "rows": 666,
+          "aligned_ids": true,
+          "exact_ranks": true,
+          "max_abs_differences": {
+            "raw_logit": 4.440892098500626e-16,
+            "raw_probability": 1.1102230246251565e-16,
+            "calibrated_probability": 9.974659986866641e-17
+          }
+        }
+      ],
+      "same_port_ui_api": true,
+      "development_port_requests": 0,
+      "live_basemap_state": "ready",
+      "approved_basemap_http_statuses": [
+        200
+      ],
+      "repeat": {
+        "code": 0,
+        "elapsedMs": 37978
+      },
+      "repeat_reuses_environment_dependencies_build": true,
+      "repeat_data_events": [],
+      "completed_experiment_retained": true
+    },
+    "C": {
+      "status": "PASSED",
+      "occupied_port": {
+        "code": 3,
+        "elapsedMs": 6559
+      },
+      "lifecycle": {
+        "normal": {
+          "elapsedMs": 10644,
+          "status": "FAILED",
+          "code": "BACKEND_SHUTDOWN",
+          "owned_processes_before": 2
+        },
+        "crash": {
+          "elapsedMs": 38576,
+          "status": "FAILED",
+          "code": "BACKEND_INTERRUPTED",
+          "owned_processes_before": 2
+        },
+        "foreign_listener_survived": true,
+        "owned_processes_after": [],
+        "fresh_job_completed": true
+      }
+    }
+  },
+  "official_reproduction": {
+    "observations": 727938,
+    "registered_reference_observations": 0,
+    "elapsed_ms": 94696,
+    "fit_seconds": 5.129590600001393,
+    "verification": {
+      "periods": [
+        {
+          "year": 2018,
+          "observations": 242424,
+          "positives": 2354,
+          "max_abs_difference_raw_logit": 7.713829575095588e-12,
+          "max_abs_difference_raw_probability": 6.393774398816277e-13,
+          "max_abs_difference_calibrated_probability": 1.2377598945789714e-12,
+          "full_daily_ranking_equal": true,
+          "top_k_equal": [
+            5,
+            10,
+            20,
+            50,
+            100
+          ],
+          "historical_baseline_equal": true,
+          "metrics_equal": true,
+          "raw_probability_metrics_equal": true,
+          "historical_ranking_metrics_equal": true,
+          "metric_max_abs_differences": {
+            "prevalence": 1.0408340855860843e-17,
+            "average_precision": 5.551115123125783e-17,
+            "ap_lift": 0,
+            "roc_auc": 0,
+            "mean_probability": 6.95971058561895e-15,
+            "brier_score": 2.0122792321330962e-16,
+            "log_loss": 4.85722573273506e-16,
+            "calibration_bias": 6.949302244763089e-15,
+            "expected_to_observed_ratio": 7.156497616733759e-13
+          },
+          "reliability_bins_equal": true,
+          "interpretation": null,
+          "comparison_source": "verified_official_artifact_inference_plus_registered_aggregate_reports"
+        },
+        {
+          "year": 2019,
+          "observations": 242424,
+          "positives": 2521,
+          "max_abs_difference_raw_logit": 8.633094239485217e-12,
+          "max_abs_difference_raw_probability": 7.002176616310862e-13,
+          "max_abs_difference_calibrated_probability": 1.581845765485923e-12,
+          "full_daily_ranking_equal": true,
+          "top_k_equal": [
+            5,
+            10,
+            20,
+            50,
+            100
+          ],
+          "historical_baseline_equal": true,
+          "metrics_equal": true,
+          "raw_probability_metrics_equal": true,
+          "historical_ranking_metrics_equal": true,
+          "metric_max_abs_differences": {
+            "prevalence": 9.8879238130678e-17,
+            "average_precision": 2.7755575615628914e-17,
+            "ap_lift": 0,
+            "roc_auc": 0,
+            "mean_probability": 1.2569806306927944e-14,
+            "brier_score": 3.139849491518021e-16,
+            "log_loss": 1.0894063429134349e-15,
+            "calibration_bias": 1.2470927068797266e-14,
+            "expected_to_observed_ratio": 1.198596777385319e-12
+          },
+          "reliability_bins_equal": true,
+          "interpretation": null,
+          "comparison_source": "verified_official_artifact_inference_plus_registered_aggregate_reports"
+        },
+        {
+          "year": 2020,
+          "observations": 243090,
+          "positives": 1560,
+          "max_abs_difference_raw_logit": 1.0657252857981803e-11,
+          "max_abs_difference_raw_probability": 8.500977699554824e-13,
+          "max_abs_difference_calibrated_probability": 1.7679746555643305e-12,
+          "full_daily_ranking_equal": true,
+          "top_k_equal": [
+            5,
+            10,
+            20,
+            50,
+            100
+          ],
+          "historical_baseline_equal": true,
+          "metrics_equal": true,
+          "raw_probability_metrics_equal": true,
+          "historical_ranking_metrics_equal": true,
+          "metric_max_abs_differences": {
+            "prevalence": 7.892991815694472e-17,
+            "average_precision": 0,
+            "ap_lift": 0,
+            "roc_auc": 0,
+            "mean_probability": 1.803765470320684e-14,
+            "brier_score": 1.0694570229397016e-15,
+            "log_loss": 8.576472865229334e-15,
+            "calibration_bias": 1.8058471384918562e-14,
+            "expected_to_observed_ratio": 2.788436148648543e-12
+          },
+          "reliability_bins_equal": true,
+          "interpretation": null,
+          "comparison_source": "verified_official_artifact_inference_plus_registered_aggregate_reports"
+        }
+      ],
+      "observations": 727938,
+      "registered_reference_observations": 0,
+      "rtol": 1e-09,
+      "atol": 1e-10,
+      "official_artifact_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+      "frozen_calibration": {
+        "method": "sigmoid",
+        "input": "raw_logit",
+        "slope": 0.9409779249105468,
+        "intercept": -4.780606708634855,
+        "calibration_year": 2018
+      },
+      "fresh_unfitted_clone_checked": true,
+      "frozen_pipeline_preserved": true
+    },
+    "calibration": "restored frozen values; no calibrator fit",
+    "separate_artifact": true
+  },
+  "tests": {
+    "targeted": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 15.771
+    },
+    "backend-targeted": {
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 196.226
+    },
+    "training": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 674.574
+    },
+    "full": {
+      "tests": 239,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1364.26
+    }
+  },
+  "frontend_commands": [
+    {
+      "name": "ci",
+      "exit": 0,
+      "seconds": 59.203000000008615
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "seconds": 12.281000000002678
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "seconds": 11.546999999991385
+    },
+    {
+      "name": "test",
+      "exit": 0,
+      "seconds": 30.297000000005937
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "seconds": 18.936999999990803
+    }
+  ],
+  "vitest": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playwright": {
+    "startTime": "2026-12-10T07:17:25.365Z",
+    "duration": 2270659.653,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "commands": [
+    "npm ci",
+    "npm run typecheck",
+    "npm run lint",
+    "npm run test",
+    "npm run build",
+    "npm run test:browser",
+    "python -m pip check",
+    "python -m pytest -q tests/test_backend_api.py tests/test_backend_boundaries.py",
+    "python -m pytest -q tests/test_training_jobs.py",
+    "python -m pytest -q tests/test_application_setup.py",
+    "python -m pytest -q"
+  ],
+  "integrity": {
+    "current_app08_338_inventory": {
+      "files": 338,
+      "unchanged": 335,
+      "changes": {
+        "backend/app.py": {
+          "before": "16630a6325588b82000c4513b4110e8697e6e0f6ae8ec0d68a6aa655575126d4",
+          "after": "74b820d1bc3f746dd661e25fe24c7a68bd6730fd021ae8e8ef3b7f256dcf72c3"
+        },
+        "docs/BACKEND_API.md": {
+          "before": "4b1c23d58a62b25670b466a912352962179f93454bc43293a1a84d5266bfe3c2",
+          "after": "90302c566e07966cc42bed22753ba746e60bfc793ab71ffc0fbd2aab255c5a88"
+        },
+        "frontend/e2e/services.ts": {
+          "before": "bf8cda063c3a6e1a44f94eb523078a61afd375c16488e1428ef0420eff203329",
+          "after": "a08fd258b72e2ad1fd1b673cc7d7c5e316758c4fbe4c9db5c667952ee1060823"
+        }
+      },
+      "before_manifest_sha256": "856db7aa47de2d7110c470819cf4dc4b990df28b8b650e99001ee2ddb0e066b1"
+    },
+    "expanded_366_inventory": {
+      "files": 366,
+      "unchanged": 362,
+      "changes": {
+        "backend/app.py": {
+          "before": "16630a6325588b82000c4513b4110e8697e6e0f6ae8ec0d68a6aa655575126d4",
+          "after": "74b820d1bc3f746dd661e25fe24c7a68bd6730fd021ae8e8ef3b7f256dcf72c3"
+        },
+        "docs/BACKEND_API.md": {
+          "before": "4b1c23d58a62b25670b466a912352962179f93454bc43293a1a84d5266bfe3c2",
+          "after": "90302c566e07966cc42bed22753ba746e60bfc793ab71ffc0fbd2aab255c5a88"
+        },
+        "frontend/e2e/services.ts": {
+          "before": "bf8cda063c3a6e1a44f94eb523078a61afd375c16488e1428ef0420eff203329",
+          "after": "a08fd258b72e2ad1fd1b673cc7d7c5e316758c4fbe4c9db5c667952ee1060823"
+        },
+        "frontend/playwright.config.ts": {
+          "before": "03df5e803f6a440a9172cdb6490905065f16f33973fa5ba485d6e01eae58eac9",
+          "after": "a2192cc0c71f26378b4b04e7741cc167bf97ff8c6f523f435a0961a7fe17831c"
+        }
+      },
+      "before_manifest_sha256": "241a2ef30a4bfef4b207c81782c78c4ab741beff33391909435dd5bba8fd20d8"
+    },
+    "official_artifact_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+    "scientific_files_unchanged": true,
+    "core_adapters_unchanged": true,
+    "standalone_core_verifier_rerun": false,
+    "reason": "No ML/environment-pin/adapter changes; full existing reference/retraining regressions pass"
+  },
+  "acceptance": {
+    "AC-04": "PASSED; Windows integration with exact-hash local import/reconstruction",
+    "AC-20": "PASSED on observed Windows with documented verified-local-import mode; no fresh network acquisition claimed",
+    "AC-19": "PARTIAL overall; launch/missing/port/shutdown states verified",
+    "AC-21": "NOT_VERIFIED; no macOS/Apple Silicon execution",
+    "AC-23": "PARTIAL; quick-start/research boundary documented, release/README remain future",
+    "AC-18": "PARTIAL overall",
+    "AC-22": "PARTIAL overall; APP-09 automated suite passes",
+    "APP-06_TOP_K_PERFORMANCE": "PARTIAL; original two of six all-666-row samples >200ms; unchanged"
+  },
+  "limitations": [
+    "Publication/redistribution and layer-specific/ECCC obligations remain under review",
+    "Contemporary geometry does not establish historical continuity",
+    "Ignored datasets/geography/detailed reference predictions are absent after clone",
+    "Scenario B imported local original snapshots and geometry; no fresh official-source acquisition was performed in APP-09",
+    "Missing-reference reproduction used verified artifact and registered aggregate reports; direct saved-reference oracle checked 1332 HTTP rows separately",
+    "Full raw-to-report/calibrator notebook execution not performed",
+    "macOS/Apple Silicon and final release not certified",
+    "External basemap has no SLA; deterministic fallback is separate from live provider evidence",
+    "Existing large lazy chunks/Starlette HTTPX deprecation warning remain",
+    "Initial development browser run exposed Windows .mjs MIME rejection; fixed and regression-tested before final all-tests run"
+  ],
+  "private_evidence": ".runtime/verification/app09/; excluded from Git",
+  "delivery": {
+    "commit_message": "feat: provide repeatable local bootstrap and application launcher",
+    "commit_identity": "Resolve enclosing delivery commit with git log -1 --format=%H -- scripts/run_app.py",
+    "push_verification": "Recorded separately after commit; final response reports actual remote SHA"
+  },
+  "measurement_conditions": "Observed Windows hardware; some integration checks overlapped separate regression processes. These timings are evidence, not isolated latency/SLA acceptance.",
+  "regression_official_reproduction": {
+    "observations": 727938,
+    "registered_reference_observations": 727938,
+    "elapsed_ms": 49145,
+    "boundary": "Existing original workspace regression; not references inside clean clone"
+  },
+  "regression_kpi_independence": {
+    "kpi_visible_while_curves_held": true,
+    "held_response_released_at_proof": false,
+    "late_response_overwrote_graph": false,
+    "selected_period": 2020,
+    "selected_kind": "raw",
+    "normal": [
+      {
+        "condition": "cold backend report/curve cache",
+        "marks": {
+          "kpi": 10391.90000000596,
+          "chart": 14313.59999999404
+        },
+        "httpBodyBytes": 13986845,
+        "curveRequests": 1
+      },
+      {
+        "condition": "warm backend cache, fresh browser context",
+        "marks": {
+          "kpi": 752.5,
+          "chart": 2131.2000000029802
+        },
+        "httpBodyBytes": 13986845,
+        "curveRequests": 1
+      }
+    ]
+  },
+  "regression_performance": {
+    "conditions": "Windows AMD64, 1440x900, real Positron basemap, all 666 ranking rows, warm datasets/model/extended history, no concurrent training, trace off",
+    "warmInferenceMs": 1194,
+    "kUiMs": [
+      393.90000000596046,
+      313.90000000596046,
+      283.79999999701977,
+      183.3999999910593,
+      180.70000000298023,
+      332.1000000089407
+    ],
+    "kHttpMs": [
+      224.5,
+      126.90000000596046,
+      98.29999999701977,
+      59.599999994039536,
+      61.70000000298023,
+      134.8999999910593
+    ],
+    "cachedDetailsMs": 20.099999994039536,
+    "mapResponseMs": 155.5,
+    "kTargetMet": false
+  },
+  "default_port_http": {
+    "/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 640,
+      "seconds": 0.6720000000059372
+    },
+    "/health": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 46,
+      "seconds": 0.014999999999417923
+    },
+    "/api/v1/status": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 28779,
+      "seconds": 16.968999999997322
+    },
+    "/api/v1/models": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 654,
+      "seconds": 0.07800000000861473
+    },
+    "/api/v1/dates": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 10007,
+      "seconds": 4.437999999994645
+    },
+    "/docs": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1044,
+      "seconds": 0.0
+    },
+    "/openapi.json": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 78472,
+      "seconds": 0.3899999999994179
+    },
+    "/assets/maplibre-gl-worker-BIfDCW5g.mjs": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 524310,
+      "seconds": 0.031000000002677552
+    }
+  },
+  "default_port_ctrl_c": {
+    "port_closed": true,
+    "terminal_wrapper_exit": 1,
+    "ctrl_c_sent_to_owned_terminal": true,
+    "exclusive_port_rebind_succeeded": true,
+    "graceful_application_shutdown_log": true,
+    "owned_launcher_state": "STOPPED",
+    "stop_acknowledged": true
+  },
+  "final_typecheck_lint_after_harness_changes": "Both explicit commands returned zero; candidate and final bootstrap build also ran strict tsc",
+  "reviewed_inventory_changes": {
+    "backend/app.py": "Attach confined static routes after existing API routers",
+    "docs/BACKEND_API.md": "Document integrated serving; no scientific contract changed",
+    "frontend/e2e/services.ts": "Move private evidence to APP-09",
+    "frontend/playwright.config.ts": "Move private evidence to APP-09"
+  }
+}

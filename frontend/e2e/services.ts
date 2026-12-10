@@ -5,7 +5,7 @@ import { resolve, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 export const root = resolve(fileURLToPath(new URL("../..", import.meta.url)))
-export const evidence = join(root, ".runtime", "verification", "app08")
+export const evidence = join(root, ".runtime", "verification", "app09")
 const python = join(root, ".venv-backend", "Scripts", "python.exe")
 mkdirSync(evidence, { recursive: true })
 let logInstance = 0
@@ -95,7 +95,7 @@ from pathlib import Path
 import sys,shutil
 from road_risk.ottawa.configuration import load_context,verify_hash
 c=load_context(Path(sys.argv[1])); destination=Path(sys.argv[2]).resolve()
-assert destination.is_relative_to(c.root/'.runtime/verification/app08')
+assert destination.is_relative_to(c.root/'.runtime/verification/app09')
 for record in c.manifest['processed_data']:
     source=c.path(record['local_path']);verify_hash(source,record['sha256'])
     target=destination/record['local_path'] if sys.argv[3]=='canonical' else destination/'.runtime/preparation/generated/ottawa'/source.name

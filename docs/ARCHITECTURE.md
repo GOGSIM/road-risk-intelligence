@@ -374,3 +374,46 @@ introduced. See [MODEL_LAB_ANALYTICS.md](MODEL_LAB_ANALYTICS.md) for source mapp
 cache/loading behavior and boundaries, and [APP-07 evidence](audit/app07_verification.json)
 for the final actual verification record. APP-06's all-row TOP-K performance
 limitation remains unchanged and is not addressed by this stage.
+
+## Integrated local setup and launch — APP-09
+
+`scripts/bootstrap.py` starts with the Python standard library. The shared
+`application_setup.py` checks the frozen Python/architecture, Node/npm engines,
+venv prefix, installed pins and editable source identity. It creates only the
+application `.venv-backend`, combines existing dependency declarations with
+observed application transitive constraints, runs pip check and npm ci/build.
+`backend/application_build.py` fingerprints actual sources and compiled assets;
+the ignored build identity is invalidated on failed build and revalidated on reuse.
+Research `.venv`, original ML pins/historical lock and frontend lock are preserved.
+
+`scripts/application_data.py` runs in the prepared environment, using APP-03
+acquisition, reconstruction, generated verification, readiness, trusted model
+loading and geography validation. It adds orchestration and a documented local
+raw/geometry import mode; it duplicates no feature engineering or inference.
+Missing data may leave an installed partial application with usable aggregate
+analytics. Canonical corruption remains an error. Data and experiments are never
+deleted to repair setup. Existing runtime/experiment Settings boundaries remain.
+
+`scripts/run_app.py` supervises one fixed `backend.integrated_server` subprocess.
+The child owns an authoritative exclusive loopback socket and publishes a unique
+private token only after Uvicorn startup. It shares the existing application
+factory, resource caches, lifespan and training manager. The launcher never
+accepts a foreign health response as its own readiness, installs dependencies,
+acquires inputs or trains. An occupied/bind-race port fails without stopping its
+owner. Windows native Job Object ownership and actual-interpreter self-join reuse
+APP-08; graceful stop uses a private stop token and existing worker shutdown.
+Supervisor failure closes owned backend/worker trees on tested Windows; restart
+uses the original durable job recovery. POSIX behavior is not platform certified.
+
+`backend/frontend.py` adds excluded-from-OpenAPI GET/HEAD static routes after all
+API routers, serving only confined files under `frontend/dist`. It does not expose
+repository roots, runtime, datasets or experiments. Missing assets and unknown API
+routes are JSON 404; known direct page links redirect to current hash routes.
+The same origin serves UI/API/health/docs/schema and retains all 31 OpenAPI paths
+and localhost Host/Origin checks. Missing build does not break backend-only mode.
+Development Vite remains available separately; Quick Demo uses no Node server.
+
+See [QUICK_START.md](QUICK_START.md), [FULL_RESEARCH_REPRODUCTION.md](FULL_RESEARCH_REPRODUCTION.md)
+and [APP-09 evidence](audit/app09_verification.json). The research workflow uses an
+isolated copy because original notebooks write official relative paths. Its full
+raw-to-report/new-calibrator execution is not claimed by the application smoke.

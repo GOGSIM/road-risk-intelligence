@@ -310,3 +310,22 @@ already durable checked result. Exports retain raw/calibrated labels, source SHA
 versus selected-table identity, protocol, metadata and nulls; no estimator or
 dataset JSON. CSV escapes spreadsheet formula prefixes; JSON retains numeric
 types. A failed/interrupted fit/verification cannot become COMPLETED.
+
+## APP-09 integrated frontend serving
+
+`python scripts/bootstrap.py` prepares the application; `python scripts/run_app.py`
+starts one owned loopback Uvicorn origin, default `http://127.0.0.1:8000`.
+[Quick Start](QUICK_START.md) documents setup modes, actual toolchain, readiness,
+exit codes, port handling and shutdown. Existing backend-only `python -m backend`
+and Vite development remain available. No REST contract changed: all **31 paths**
+remain in OpenAPI. Static GET/HEAD routes are excluded from the schema.
+
+`/` and `/index.html` serve compiled same-origin React; `/assets/...` and public
+build files use their actual content types. Existing `#risk-explorer` and Model
+Lab hash links survive refresh. Recognized `/risk-explorer` and `/model-lab/{section}`
+links redirect to hash equivalents. Unknown API paths, missing assets and escaped/
+hidden/private paths return structured JSON 404, never an HTML fallback. Only
+`frontend/dist` is exposed; `.git`, `.env`, runtime, data and experiments are not.
+Host/Origin checks and validated storage settings are unchanged. Without a build,
+backend API/health/docs still work and the UI root returns 404; integrated launch
+requires a successfully fingerprinted build.

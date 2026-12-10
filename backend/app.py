@@ -19,6 +19,7 @@ from .schemas import ErrorResponse, Health
 from .settings import Settings
 from .training import Training
 from .training_routes import router as training_router
+from .frontend import attach_frontend
 
 
 def error_response(error):
@@ -92,4 +93,5 @@ def create_app(settings:Settings|None=None):
 
     app.include_router(router)
     app.include_router(training_router)
+    attach_frontend(app,settings)
     return app
