@@ -65,7 +65,7 @@ permission. Both registry attributes and the geographic layer retain REVIEW_REQU
 | OpenStreetMap | OSM contributors | Basemap data | [OSMF legal FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ) | Under ODbL/attribution | Data/derived databases/produced works differ | © OpenStreetMap contributors | Review proposed image and combined-layer use; no clearance of Ottawa overlays |
 | OpenMapTiles | OpenMapTiles/contributors | Basemap components | [Upstream notice](https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md), configured credits | Existing provider-backed use | Component-specific conditions | © OpenMapTiles | Licence contents not retrievable in this web pass; independently check schema/data/style notices |
 | OpenFreeMap Positron | OpenFreeMap/upstream owners | Live style/fonts/sprites/tiles | [Provider](https://openfreemap.org/), [terms](https://openfreemap.org/tos/), [config](../configs/application/basemap.json) | Existing live integration | No project grant to package tiles/all visual content | OpenFreeMap/OpenMapTiles/OSM | Current as-is/no-SLA service terms; review captures/third-party content; no bulk download implemented |
-| Application screenshots | Composite app/data content; map frames still withheld | Three local aggregate-only Model Lab captures | [Provenance](portfolio/README.md), [capture plan](DEMO_SCENARIO.md) | Created locally at owner request; no map/raw/prediction/user records | Not cleared for publication | Preserve applicable source/third-party notices | Independent aggregate/content-rights and owner publication review; no blanket grant inferred |
+| Application screenshots | Composite app/map/data content; credits retained | Three initial aggregate captures plus four explicitly requested map/control frames | [Provenance](portfolio/README.md), [capture plan](DEMO_SCENARIO.md) | Created locally at owner request; no map/raw/prediction/user records | Not cleared for publication | Preserve applicable source/third-party notices | Independent aggregate/content-rights and owner publication review; no blanket grant inferred |
 | Notebook outputs/Git objects | Project plus embedded sources | Toronto01–16/Ottawa17–31 | Current and historical notebook scan | Existing research preserved | Source examples in 17–18 block publication clearance | Original source notices | Owner-authorized rights/exposure/disposition plan; history unchanged |
 | Local experiments/logs | Owner/user plus source-derived outputs | Durable records | [Training storage](MODEL_LAB_TRAINING.md) | Local only | No permission inferred | Protocol/library/source identity | Owner permission, private metadata and upstream rights |
 | Toronto V1 legacy inputs | Original Toronto providers/project | Earlier separate KSI pilot | Notebooks 01–16 / original modules | Historical local research | Not cleared by Ottawa review | Original provider notices | Separate legacy-source/output rights review |
@@ -137,3 +137,15 @@ or close TOP-K performance acceptance. Earlier no-delivery statements describe
 the preparation phase; its evidence and limitations are retained. Raw datasets,
 geography, detailed predictions, local experiments, logs and runtime backups
 remain excluded from Git.
+
+## Explicit map-gallery follow-up — 2026-12-13
+
+The owner requested additional real application/map screenshots and automatic Git
+delivery. Four new frames show historical replay, details/history, opt-in observed
+outcomes and actual experiment controls. Map credits are preserved and live
+provider responses were successful. This authorizes sharing the reviewed draft,
+not a legal clearance finding. Layer-specific REVIEW_REQUIRED and upstream
+source/derived-content conditions remain unresolved. No standalone geometry,
+source snapshots, detailed CSV exports or user results are included. The earlier
+aggregate-only capture statements refer to that earlier pass. See updated
+[asset scope and identities](portfolio/README.md).

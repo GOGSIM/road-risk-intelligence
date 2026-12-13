@@ -147,3 +147,13 @@ or close TOP-K performance acceptance. Earlier no-delivery statements describe
 the preparation phase; its evidence and limitations are retained. Raw datasets,
 geography, detailed predictions, local experiments, logs and runtime backups
 remain excluded from Git.
+
+## Visual-presentation follow-up — 2026-12-13
+
+Centered mastheads, a local intersection mark, ten technology badges and a shared
+seven-image English/Russian gallery now include actual live-map replay, details,
+observed outcomes and experiment controls. Separate initial/refined capture runs
+each pass 1/1; no new fit or performance investigation occurred. Map attribution
+is retained and the asset provenance records the expanded derived-content scope.
+Owner Git authorization remains in effect; rights/platform/performance acceptance
+statuses are unchanged. Documentation polish is not final release certification.

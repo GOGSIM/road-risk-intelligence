@@ -1,12 +1,37 @@
-# Road Accident Risk Intelligence
+<a id="road-accident-risk-intelligence"></a>
+<div align="center">
 
-[English overview](README.md) · **Русская версия** · **[Подробный ML-разбор →](README-ml.md)**
+<img src="docs/portfolio/brand/intersection-mark.svg" alt="Road Accident Risk Intelligence intersection mark" width="88" height="88">
+<h1>Road Accident Risk Intelligence</h1>
+<p><strong>От исторических данных о ДТП к интерактивному ML-приложению</strong></p>
+<p>Ottawa V2 · Риск на следующий день · Валидация по времени · Локальное приложение</p>
 
-### От исторических данных о ДТП к интерактивному ML-приложению
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" height="28">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=white" alt="scikit-learn" height="28">
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&amp;logo=pandas&amp;logoColor=white" alt="pandas" height="28">
+  <img src="https://img.shields.io/badge/NumPy-4D77CF?style=for-the-badge&amp;logo=numpy&amp;logoColor=white" alt="NumPy" height="28">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" height="28">
+  <img src="https://img.shields.io/badge/React-087EA4?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React" height="28">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" height="28">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/MapLibre-396CB2?style=for-the-badge&amp;logo=maplibre&amp;logoColor=white" alt="MapLibre" height="28">
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&amp;logo=plotly&amp;logoColor=white" alt="Plotly" height="28">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0F766E?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" height="28">
+</p>
 
-Приоритизация риска на перекрёстках Оттавы на следующий день: проверяемые данные, валидация по времени, калиброванные вероятности и работающий локальный интерфейс аналитика.
+<p>
+  <a href="README.md">English</a> · <strong>Русский</strong> · <a href="README-ml.md"><strong>Подробный ML-разбор →</strong></a>
+</p>
+<p>
+  <a href="#quick-start"><strong>Быстрый запуск</strong></a> · <a href="#screenshots">Смотреть приложение</a> · <a href="README-ml.md">Изучить исследование</a>
+</p>
+</div>
 
-**Python · scikit-learn · FastAPI · React · TypeScript · MapLibre · Plotly**
+---
 
 [О проекте](#overview) · [Скриншоты](#screenshots) · **[Быстрый запуск](#quick-start)** · [Путь проекта](#journey) · [Возможности](#features) · [Результаты](#results) · [Структура](#structure) · [Архитектура](#architecture) · [Воспроизводимость](#reproducibility) · [Применение](#applications) · [Статус](#status) · [Документация](#documentation)
 
@@ -24,26 +49,63 @@
 <a id="screenshots"></a>
 ## Работающее приложение
 
-Реальные экраны локального приложения с данными из проверенных отчётов, а не дизайн-макеты.
+Реальные экраны работающего приложения с проверенными историческими данными и отчётами.
 
-![Model Lab Overview: реальные метрики 2019, PR и calibration curves, coefficients и сравнение с baseline](docs/portfolio/screenshots/model-lab-overview.png)
+### Risk Explorer · Оттава на карте
 
-*Model Lab Overview · 2019 Independent Test. Целостность артефакта и отложенная загрузка модели — разные состояния; агрегированная аналитика не требует инференса.*
+[![Живая карта Оттавы с реальными историческими прогнозами 2019, рейтингом перекрёстков и контурами TOP-20](docs/portfolio/screenshots/risk-explorer-map.png)](docs/portfolio/screenshots/risk-explorer-map.png)
+
+*Исторический прогноз на 2019-01-02 · Когорта из 666 перекрёстков · Calibrated LR · TOP-20. Цвет показывает относительный ранг, а не абсолютную безопасность.*
+
+Картографические источники: [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://www.openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · City of Ottawa. Attribution сохранена и на каждом скриншоте карты.
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Карточка перекрёстка и история риска</strong><br><br>
+<a href="docs/portfolio/screenshots/risk-explorer-details.png"><img src="docs/portfolio/screenshots/risk-explorer-details.png" alt="Реальная карточка перекрёстка, история вероятностей за 30 дней и выбранная точка карты" width="100%"></a>
+<p><sub>2020-02-29 · Применённая вероятность, ранг и фактическая история за 30 дней.</sub></p>
+</td>
+<td width="50%" align="center">
+<strong>Model Lab и диагностика исследования</strong><br><br>
+<a href="docs/portfolio/screenshots/model-lab-overview.png"><img src="docs/portfolio/screenshots/model-lab-overview.png" alt="Реальные KPI 2019, precision-recall, calibration, коэффициенты и сравнение моделей" width="100%"></a>
+<p><sub>2019 Independent Test · Реальные метрики и кривые из проверенных источников.</sub></p>
+</td>
+</tr>
+</table>
+
+*Нажмите на скриншот, чтобы рассмотреть его в полном разрешении.*
 
 <details>
-<summary><strong>Другие реальные экраны: дрейф калибровки и коэффициенты модели</strong></summary>
+<summary><strong>Ещё четыре экрана: наблюдаемые исходы, эксперименты, калибровка и признаки</strong></summary>
+
+#### Наблюдаемые исходы · только после явного включения
+
+![Фактические положительные исходы поверх живой карты, найденные и пропущенные наблюдения, precision и recall за день](docs/portfolio/screenshots/risk-explorer-outcomes.png)
+
+*2020-02-29 · Семь положительных наблюдений «перекрёсток-день»; два выявлены и пять пропущены при TOP-20. Исходы выключены до явного включения.*
+
+#### Эксперименты · реальные настройки без постановочного результата обучения
+
+![Реальные формы воспроизведения официальной модели и настройки пользовательского эксперимента](docs/portfolio/screenshots/model-lab-experiments.png)
+
+*Воспроизведение зафиксированной модели и настраиваемое обучение используют существующий локальный менеджер заданий. Для этих кадров обучение не запускалось.*
+
+#### Калибровка · видимый дрейф
 
 ![Calibration с реальными reliability и temporal overprediction за 2020](docs/portfolio/screenshots/model-lab-calibration.png)
 
-*Calibration · 2020 Stress Test. Predicted/observed positives = 1.815; интерфейс показывает это ограничение.*
+*2020 Stress Test · Predicted/observed positives = 1.815; интерфейс показывает это ограничение.*
+
+#### Признаки · все коэффициенты модели
 
 ![Features со всеми 37 signed transformed coefficients модели](docs/portfolio/screenshots/model-lab-features.png)
 
-*Features · все 37 transformed coefficients. Знаковые коэффициенты — диагностика, а не мера причинного влияния.*
+*Все 37 transformed coefficients. Знаковые коэффициенты — диагностика, а не мера причинного влияния.*
 
 </details>
 
-На скриншотах показана агрегированная аналитика: без картографической подложки, географических слоёв, отдельных строк прогнозов и пользовательских экспериментов. Изображения входят в **локальный черновик документации**; права на публичное распространение ещё не подтверждены. [Происхождение изображений](docs/portfolio/README.md) · [Права на данные](docs/DATA_USAGE_AND_RIGHTS.md).
+Семь реальных экранов приложения: без макетов, вымышленных заданий и метрик. Кадры карты содержат современную геометрию и исторические производные прогнозы; attribution сохранена. Исходные файлы, детализированные выгрузки прогнозов и пользовательские результаты не включены. Права на публикацию содержимого остаются предметом проверки. [Происхождение изображений](docs/portfolio/README.md) · [Права на данные](docs/DATA_USAGE_AND_RIGHTS.md).
 
 <a id="quick-start"></a>
 ## Быстрый запуск

@@ -1,9 +1,12 @@
 <a id="ml-top"></a>
-# Ottawa V2 — Machine Learning Deep Dive
+<div align="center">
+<img src="docs/portfolio/brand/intersection-mark.svg" alt="Road Accident Risk Intelligence intersection mark" width="64" height="64">
+<h1>Ottawa V2 — Machine Learning Deep Dive</h1>
+<p><strong>A reproducible study of next-day reported collision risk at 666 Ottawa intersections.</strong></p>
+<p><a href="README.md">← Application overview</a> · <a href="README-ru.md">Русская версия</a> · <strong>ML deep dive</strong></p>
+</div>
 
-[← Application overview](README.md) · [Русская версия обзора](README-ru.md) · **ML deep dive**
-
-**A reproducible study of next-day reported collision risk at 666 Ottawa intersections.**
+---
 
 [Research question](#question) · [Target and data](#data) · [Temporal protocol](#temporal) · [Features](#features) · [Preprocessing](#preprocessing) · [Model selection](#selection) · [Calibration](#calibration) · [Results](#results) · [TOP-K](#top-k) · [Interpretation](#interpretation) · [Error analysis](#errors) · [Reproducibility](#reproduction) · [Limitations](#limitations) · [Evidence index](#evidence)
 
@@ -502,7 +505,7 @@ The backend permits one owned training subprocess, bounded hyperparameters, one 
 
 ### Application verification is a separate boundary
 
-Recorded Windows evidence includes **242 full Pytest**, **105 Vitest**, and separately scoped **18 functional live + two performance** browser scenarios followed by a later **four-scenario targeted run**. They are not added into a fictitious single browser run. The current README task adds a separate **one-test real production browser capture** over aggregate analytics, without acquisition, fit, predictions, geography or tile requests.
+Recorded Windows evidence includes **242 full Pytest**, **105 Vitest**, and separately scoped **18 functional live + two performance** browser scenarios followed by a later **four-scenario targeted run**. They are not added into a fictitious single browser run. An earlier README refresh added a separate **one-test real production browser capture** over aggregate analytics. A later visual-presentation pass adds separately passing real replay/map/detail/outcome and experiment-form captures; no training was started. [Image provenance](docs/portfolio/README.md) distinguishes those scopes.
 
 The latest untraced fit TOP-K benchmark had median **195.6 ms**, maximum **251.7 ms**, with **7/18** samples above the 200 ms target. A bounded trace recorded no exceedances but did not reproduce that tail; the diagnostic conclusion is **INCONCLUSIVE**, not a performance fix. TOP-K performance remains **PARTIAL**. macOS/Apple Silicon remains **NOT_VERIFIED**, and **APP-10 remains BLOCKED**. These engineering limits do not invalidate the registered reference comparison, but they prevent declaring final application acceptance.
 

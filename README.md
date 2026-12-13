@@ -1,12 +1,37 @@
-# Road Accident Risk Intelligence
+<a id="road-accident-risk-intelligence"></a>
+<div align="center">
 
-**English** · [Русская версия](README-ru.md) · **[ML deep dive →](README-ml.md)**
+<img src="docs/portfolio/brand/intersection-mark.svg" alt="Road Accident Risk Intelligence intersection mark" width="88" height="88">
+<h1>Road Accident Risk Intelligence</h1>
+<p><strong>From historical collision data to an interactive ML application</strong></p>
+<p>Ottawa V2 · Next-day risk · Temporal validation · Local analyst application</p>
 
-### From historical collision data to an interactive ML application
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" height="28">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=white" alt="scikit-learn" height="28">
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&amp;logo=pandas&amp;logoColor=white" alt="pandas" height="28">
+  <img src="https://img.shields.io/badge/NumPy-4D77CF?style=for-the-badge&amp;logo=numpy&amp;logoColor=white" alt="NumPy" height="28">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" height="28">
+  <img src="https://img.shields.io/badge/React-087EA4?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React" height="28">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" height="28">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/MapLibre-396CB2?style=for-the-badge&amp;logo=maplibre&amp;logoColor=white" alt="MapLibre" height="28">
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&amp;logo=plotly&amp;logoColor=white" alt="Plotly" height="28">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0F766E?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" height="28">
+</p>
 
-Next-day intersection risk prioritization for Ottawa: auditable data, temporal validation, calibrated probabilities and a working local analyst interface.
+<p>
+  <strong>English</strong> · <a href="README-ru.md">Русский</a> · <a href="README-ml.md"><strong>ML deep dive →</strong></a>
+</p>
+<p>
+  <a href="#quick-start"><strong>Quick start</strong></a> · <a href="#screenshots">Explore the app</a> · <a href="README-ml.md">Read the research</a>
+</p>
+</div>
 
-**Python · scikit-learn · FastAPI · React · TypeScript · MapLibre · Plotly**
+---
 
 [Overview](#overview) · [Screenshots](#screenshots) · **[Quick start](#quick-start)** · [Project journey](#journey) · [Features](#features) · [Results](#results) · [Structure](#structure) · [Architecture](#architecture) · [Reproducibility](#reproducibility) · [Applications](#applications) · [Status](#status) · [Documentation](#documentation)
 
@@ -24,26 +49,63 @@ This project combines rare-event classification, deterministic ranking and proba
 <a id="screenshots"></a>
 ## The application in action
 
-Actual local application screens backed by verified reports—not design mockups.
+Real screens from the running application, using verified historical inputs and reports.
 
-![Model Lab Overview: actual 2019 metrics, PR and calibration curves, coefficients and baseline comparison](docs/portfolio/screenshots/model-lab-overview.png)
+### Risk Explorer · Ottawa on the map
 
-*Model Lab Overview · 2019 Independent Test. Artifact integrity and lazy model loading are separate states; aggregate analytics do not require inference.*
+[![Live Ottawa map with real 2019 historical predictions, ranked intersections and TOP-20 outlines](docs/portfolio/screenshots/risk-explorer-map.png)](docs/portfolio/screenshots/risk-explorer-map.png)
+
+*2019-01-02 historical replay · 666-intersection cohort · Calibrated LR · TOP-20. Colors show relative rank, not absolute safety.*
+
+Map credits: [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://www.openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · City of Ottawa. Attribution is also retained in each map screenshot.
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Intersection details &amp; risk history</strong><br><br>
+<a href="docs/portfolio/screenshots/risk-explorer-details.png"><img src="docs/portfolio/screenshots/risk-explorer-details.png" alt="Actual intersection details, 30-day probability history and selected map point" width="100%"></a>
+<p><sub>2020-02-29 · Applied probability, rank and actual 30-day history.</sub></p>
+</td>
+<td width="50%" align="center">
+<strong>Model Lab &amp; research diagnostics</strong><br><br>
+<a href="docs/portfolio/screenshots/model-lab-overview.png"><img src="docs/portfolio/screenshots/model-lab-overview.png" alt="Actual 2019 KPI, precision-recall, calibration, coefficients and model comparisons" width="100%"></a>
+<p><sub>2019 Independent Test · Real metrics and curves from verified sources.</sub></p>
+</td>
+</tr>
+</table>
+
+*Click any screenshot to inspect it at full resolution.*
 
 <details>
-<summary><strong>More real screens: calibration drift and model coefficients</strong></summary>
+<summary><strong>Explore four more screens: outcomes, experiments, calibration and features</strong></summary>
+
+#### Observed outcomes · explicit opt-in
+
+![Actual observed positives over the live map, captured/missed counts and daily precision/recall](docs/portfolio/screenshots/risk-explorer-outcomes.png)
+
+*2020-02-29 · Seven observed positive intersection-days; two captured and five missed at TOP-20. Outcomes are off until explicitly enabled.*
+
+#### Experiments · real controls, no staged training result
+
+![Actual official reproduction and custom-experiment configuration forms](docs/portfolio/screenshots/model-lab-experiments.png)
+
+*Frozen-model reproduction and configurable custom training share the existing local job manager. No training was launched for these captures.*
+
+#### Calibration · show the drift
 
 ![Real 2020 reliability and temporal overprediction on the Calibration page](docs/portfolio/screenshots/model-lab-calibration.png)
 
-*Calibration · 2020 Stress Test. Predicted/observed positives = 1.815; the interface exposes this limitation.*
+*2020 Stress Test · Predicted/observed positives = 1.815; the interface exposes this limitation.*
+
+#### Features · inspect all coefficients
 
 ![Features page displaying all 37 signed transformed model coefficients](docs/portfolio/screenshots/model-lab-features.png)
 
-*Features · all 37 transformed coefficients. Signed coefficients are diagnostics, not causal importance.*
+*All 37 transformed coefficients. Signed coefficients are diagnostics, not causal importance.*
 
 </details>
 
-Capture scope: aggregate analytics, without map imagery, geographic layers, individual prediction records or user experiments. These images belong to the **local documentation draft**; public redistribution clearance is still pending. [Image provenance](docs/portfolio/README.md) · [Data rights](docs/DATA_USAGE_AND_RIGHTS.md).
+Seven actual UI captures; no mockups, invented jobs or fabricated metrics. Map frames include contemporary geometry and historical derived predictions, with credits preserved. Source files, detailed prediction exports and user results are not bundled. Publication/content rights remain under review. [Image provenance](docs/portfolio/README.md) · [Data rights](docs/DATA_USAGE_AND_RIGHTS.md).
 
 <a id="quick-start"></a>
 ## Quick start

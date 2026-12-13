@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+<title id="title">Road Accident Risk Intelligence</title><desc id="desc">Four roads meet at an intersection, in the application's terracotta palette.</desc>
+<rect x="1" y="1" width="118" height="118" rx="27" fill="#F7F1EB" stroke="#E2D4C8" stroke-width="2"/>
+<g fill="none" stroke="#A34E32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 20v24a4 4 0 0 1-4 4H20M72 20v24a4 4 0 0 0 4 4h24M100 72H76a4 4 0 0 0-4 4v24M48 100V76a4 4 0 0 0-4-4H20"/>
+<path d="M60 20v15m0 50v15M20 60h15m50 0h15" stroke-width="3"/>
+</g><circle cx="60" cy="60" r="5" fill="#A34E32"/>
+</svg>

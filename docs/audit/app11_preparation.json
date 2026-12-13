@@ -1221,5 +1221,159 @@
     "tag_or_release_authorized": false,
     "acceptance_statuses_unchanged": true,
     "third_party_rights_clearance_inferred": false
+  },
+  "visual_presentation_followup": {
+    "date": "2026-12-13",
+    "timezone": "Europe/Moscow",
+    "baseline_commit": "7697e2b2cacaa6b26a0cc8031698567d78c87fba",
+    "authorization": "Explicit request to beautify READMEs with centered title, colorful technology badges and more real screenshots including the map; standing commit/push rule applies",
+    "layout": {
+      "centered_mastheads": 3,
+      "original_local_intersection_svg": true,
+      "technology_badges": 10,
+      "badge_service": "Shields.io static badges / Simple Icons",
+      "overview_languages_parallel": true,
+      "screenshots_total": 7,
+      "new_real_screenshots": 4,
+      "full_resolution_links": true,
+      "collapsible_gallery": true
+    },
+    "capture": {
+      "mode": "Real production build through existing integrated launcher; live provider, no fixtures or altered responses",
+      "viewport": [
+        1680,
+        1050
+      ],
+      "browser": "159.0.8154.6",
+      "dates": [
+        "2019-01-02",
+        "2020-02-29"
+      ],
+      "rows_per_prediction": 666,
+      "model_version": "ottawa_v2_lr_01",
+      "observed_outcomes": {
+        "explicit_opt_in": true,
+        "positive_intersection_days": 7,
+        "captured_at_20": 2,
+        "missed_at_20": 5
+      },
+      "final_provider_responses": 23,
+      "provider_http_statuses": [
+        200
+      ],
+      "attribution_visible": true,
+      "training_started": false,
+      "page_errors": [],
+      "initial_run": {
+        "startTime": "2026-12-13T16:54:22.632Z",
+        "duration": 19764.577,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "refined_framing_run": {
+        "startTime": "2026-12-13T16:56:23.565Z",
+        "duration": 23499.333,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "owned_launcher_normal_stop": true,
+      "final_process_check": {
+        "matching_owned_processes": 0,
+        "port_8022_listeners": 0
+      }
+    },
+    "preview": {
+      "scope": "Local masthead HTML preview, not full GitHub renderer certification",
+      "ten_remote_badges_loaded": true,
+      "logo_and_map_image_loaded": true,
+      "text_centering_geometrically_checked": true,
+      "initial_harness_run": {
+        "failed": 1,
+        "reason": "Test expected center literal; Chromium correctly reports -webkit-center. No product defect."
+      },
+      "corrected_harness": {
+        "startTime": "2026-12-13T16:59:44.086Z",
+        "duration": 1239.322,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "validation": {
+      "status": "PASS",
+      "local_references_checked": 356,
+      "broken_local_links": [],
+      "overview_section_ids": 13,
+      "parallel_overview_images": 18,
+      "technology_badges": 10,
+      "application_screenshots": 7,
+      "commands_mermaid_metrics_equal": true,
+      "source_metrics_unchanged": true,
+      "protected_inventory_count": 436,
+      "unchanged_inventory_count": 429,
+      "authorized_document_changes": [
+        "README-ml.md",
+        "README-ru.md",
+        "README.md",
+        "docs/DATA_USAGE_AND_RIGHTS.md",
+        "docs/PORTFOLIO_READINESS.md",
+        "docs/audit/app11_preparation.json",
+        "docs/portfolio/README.md"
+      ],
+      "production_scientific_dependency_files_unchanged": true,
+      "secrets_and_private_path_findings": [],
+      "assets": [
+        {
+          "path": "docs/portfolio/brand/intersection-mark.svg",
+          "sha256": "4c2c48156d585f74a721ae7d17b631a3b624261bc9d33104f1d3d03cedd2b0da",
+          "bytes": 725
+        },
+        {
+          "path": "docs/portfolio/screenshots/risk-explorer-map.png",
+          "sha256": "6c7425851ab0a083c940ad21c6f456cbe77163611fa121e0207b3ba00a0271f0",
+          "bytes": 697788
+        },
+        {
+          "path": "docs/portfolio/screenshots/risk-explorer-details.png",
+          "sha256": "604af9597aeb7db941fbe7217a78a0968762d6936930158eff9a30d91981e093",
+          "bytes": 638369
+        },
+        {
+          "path": "docs/portfolio/screenshots/risk-explorer-outcomes.png",
+          "sha256": "de032ad0d658ea48cd9c91ba8194e9f3fc7a8abe36051b9559191c34049f0e75",
+          "bytes": 694898
+        },
+        {
+          "path": "docs/portfolio/screenshots/model-lab-experiments.png",
+          "sha256": "adf3ec01e2c74e418560d9e4ed8c04d62050e1f6cf14bfa8bf3d29756e7436c5",
+          "bytes": 110429
+        }
+      ]
+    },
+    "additional_asset_sha256": {
+      "docs/portfolio/brand/intersection-mark.svg": "4c2c48156d585f74a721ae7d17b631a3b624261bc9d33104f1d3d03cedd2b0da",
+      "docs/portfolio/screenshots/risk-explorer-map.png": "6c7425851ab0a083c940ad21c6f456cbe77163611fa121e0207b3ba00a0271f0",
+      "docs/portfolio/screenshots/risk-explorer-details.png": "604af9597aeb7db941fbe7217a78a0968762d6936930158eff9a30d91981e093",
+      "docs/portfolio/screenshots/risk-explorer-outcomes.png": "de032ad0d658ea48cd9c91ba8194e9f3fc7a8abe36051b9559191c34049f0e75",
+      "docs/portfolio/screenshots/model-lab-experiments.png": "adf3ec01e2c74e418560d9e4ed8c04d62050e1f6cf14bfa8bf3d29756e7436c5"
+    },
+    "readme_sha256": {
+      "README.md": "464f9a8047c4468010403f40333e7af9ee7a7d96876abf15bc01b4a4f67fcff8",
+      "README-ru.md": "fcf3a3017dde84880b41c3aa9da5cd8c56cdc6c9ef653ffe7cfdfdc60634df5f",
+      "README-ml.md": "54c5b1042b490c4cba850707f5b38e470809e9d4094417b53cf275f8d0452ca0"
+    },
+    "private_evidence": ".runtime/verification/readme/style-1797180779536260800",
+    "research_or_production_or_dependency_changes": false,
+    "acceptance_or_rights_status_upgrades": false,
+    "APP-10": "BLOCKED",
+    "TOP-K performance": "PARTIAL",
+    "macOS Apple Silicon": "NOT_VERIFIED",
+    "publication_rights_clearance_inferred": false,
+    "git_delivery": "Authorized normal commit/push; no tag/release; raw datasets/GeoJSON/detailed exports/user artifacts/runtime evidence excluded"
   }
 }
