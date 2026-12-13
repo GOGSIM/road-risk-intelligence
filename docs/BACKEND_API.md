@@ -3,7 +3,7 @@
 APP-04 backend with APP-07 analytics and APP-08 local training, Application V1.0,
 official model `ottawa_v2_lr_01`. The backend exposes historical replay and
 research analytics. Risk Explorer and Model Lab analytics now use these contracts;
-local training/jobs and durable user experiments are implemented. The integrated launcher remains future work.
+local training/jobs and durable user experiments are implemented. APP-09 supplies the integrated launcher; see [Quick Start](QUICK_START.md) for the current single-origin workflow.
 [Architecture](ARCHITECTURE.md), [status](IMPLEMENTATION_STATUS.md),
 [verification evidence](audit/app04_verification.json).
 

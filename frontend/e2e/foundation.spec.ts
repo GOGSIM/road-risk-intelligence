@@ -1,7 +1,7 @@
 import { test, expect, chromium, type Page, type Browser } from "@playwright/test"
 import { writeFileSync, unlinkSync } from "node:fs"
 import { join } from "node:path"
-import { Services, evidence, emptyCheckout } from "./services"
+import { Services, evidence, uiOrigin, emptyCheckout } from "./services"
 import { liveBasemap } from "./basemap-transport"
 
 test.describe.configure({ mode: "serial" })
@@ -68,6 +68,9 @@ test.afterAll(async () => { await fresh?.close(); await services.close(); writeF
 test("real backend: both pages, shared controls and three desktop layouts", async ({ page }) => {
   const events = observe(page); const layouts = []
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const) {
+    // End the previous document before measuring fresh Risk Explorer startup.
+    // Its lazy Model Lab request can otherwise begin during viewport resize.
+    await page.goto("about:blank")
     const firstRequest = events.requests.length
     await page.setViewportSize({ width, height }); await openWorkspace(page, "/")
     await expect(page.getByRole("button", { name: "View readiness: Ready to load" })).toBeVisible()
@@ -111,7 +114,7 @@ test("real backend: both pages, shared controls and three desktop layouts", asyn
 
 test("fresh browser session: owned backend outage and Retry recovery without reload", async () => {
   fresh = await chromium.launch(); const context = await fresh.newContext({ viewport: { width: 1440, height: 900 } }); const page = await context.newPage()
-  const events = observe(page); await openWorkspace(page, "http://127.0.0.1:5173")
+  const events = observe(page); await openWorkspace(page, uiOrigin)
   await expect(page.getByRole("button", { name: "View readiness: Ready to load" })).toBeVisible()
   await keyboardNavigation(page)
   await page.getByRole("link", { name: "Risk Explorer", exact: true }).click()
@@ -139,7 +142,7 @@ test("fresh browser session: owned backend outage and Retry recovery without rel
 test("real tracked-only checkout: partial readiness and missing model remain independent", async ({ browser }) => {
   await services.stopBackend(); const checkout = emptyCheckout(); await services.startBackend(checkout)
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } }); const page = await context.newPage(); const events = observe(page)
-  await openWorkspace(page, "http://127.0.0.1:5173")
+  await openWorkspace(page, uiOrigin)
   await expect(page.getByRole("button", { name: "View readiness: Data missing" })).toBeVisible()
   await expect(page.getByText("Partial readiness")).toBeVisible()
   await expect(page.getByText(/Aggregate analytics inputs are available/)).toBeVisible()
@@ -158,7 +161,7 @@ test("real tracked-only checkout: partial readiness and missing model remain ind
   await services.stopBackend(); unlinkSync(join(checkout, "artifacts", "ottawa", "ottawa_v2_lr_01.joblib")); await services.startBackend(checkout)
   const missingContext = await browser.newContext({ viewport: { width: 1280, height: 720 } })
   const missingPage = await missingContext.newPage(); const missingEvents = observe(missingPage)
-  await openWorkspace(missingPage, "http://127.0.0.1:5173")
+  await openWorkspace(missingPage, uiOrigin)
   await expect(missingPage.getByRole("button", { name: "View readiness: Model unavailable" })).toBeVisible()
   const missing = await (await missingPage.request.get("/api/v1/status")).json()
   expect(missing.readiness.model_artifact.status).toBe("MISSING"); expect(missing.readiness.workflows.model_lab_analytics.status).toBe("READY")

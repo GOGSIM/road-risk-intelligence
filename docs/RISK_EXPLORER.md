@@ -27,7 +27,7 @@ npm run dev
 
 Open `http://127.0.0.1:5173`. Vite and FastAPI retain their localhost bindings and
 the existing proxy/Host/Origin checks. This is the two-process development setup;
-the APP-09 integrated launcher is not implemented.
+the APP-09 production launcher is documented in [Quick Start](QUICK_START.md).
 
 1. Select the evaluation period, an available target date and ranking method.
    Dates/bounds come from `/api/v1/dates`. The preferred default is 2019-01-02

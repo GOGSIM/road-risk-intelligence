@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process"
+import { execFile, execFileSync } from "node:child_process"
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
 import type { Schemas } from "../src/api/types"
 import { evidence, root } from "./services"
 
-export function referenceComparison(prediction: Schemas["Prediction"]) {
+export async function referenceComparison(prediction: Schemas["Prediction"]) {
   const path = join(evidence, `http-${prediction.prediction_id}-${prediction.target_date}.json`)
   writeFileSync(path, JSON.stringify(prediction))
   const code = String.raw`
@@ -25,7 +25,15 @@ for name in ['raw_logit','raw_probability','calibrated_probability']:
 assert 'target' not in actual and 'positive_ids' not in payload
 print(json.dumps(dict(date=payload['target_date'],rows=666,aligned_ids=True,exact_ranks=True,max_abs_differences=differences,positive_ids=sorted(day.loc[day.target.eq(1),'intersection_id'].tolist()))))
 `
-  return JSON.parse(execFileSync(join(root, ".venv-backend/Scripts/python.exe"), ["-c", code, root, path], { cwd: root, encoding: "utf8", windowsHide: true })) as { date: string; rows: number; aligned_ids: boolean; exact_ranks: boolean; max_abs_differences: Record<string, number>; positive_ids: string[] }
+  // Keep Playwright's routing/event loop alive while the independent Python
+  // oracle validates the full registered reference file. Blocking it can strand
+  // genuine in-flight UI requests until their unchanged client timeout expires.
+  const output = await new Promise<string>((resolve, reject) => {
+    execFile(join(root, ".venv-backend/Scripts/python.exe"), ["-c", code, root, path], { cwd: root, encoding: "utf8", windowsHide: true, timeout: 120000 }, (error, stdout) => {
+      if (error) reject(error); else resolve(stdout)
+    })
+  })
+  return JSON.parse(output) as { date: string; rows: number; aligned_ids: boolean; exact_ranks: boolean; max_abs_differences: Record<string, number>; positive_ids: string[] }
 }
 
 export function specialDays() {

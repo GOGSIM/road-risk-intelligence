@@ -38,5 +38,5 @@ test.afterAll(async () => { await services.close(); writeFileSync(join(evidence,
     const mapResponseMs=timings.map_selection.at(-1)!
     const kUi=timings.k_ui.slice(kStart); const kHttp=timings.k_http.slice(kStart)
     expect(warmInferenceMs).toBeLessThanOrEqual(2000); expect(cachedDetailsMs).toBeLessThanOrEqual(200)
-    performanceResults={conditions:"Windows AMD64, 1440x900, real Positron basemap, all 666 ranking rows, warm datasets/model/extended history, no concurrent training, trace off",warmInferenceMs,kUiMs:kUi,kHttpMs:kHttp,cachedDetailsMs,mapResponseMs,kTargetMet:kUi.every(value=>value<=200),reference:referenceComparison(warm)}
+    performanceResults={basemapMode:process.env.ROAD_RISK_BASEMAP_TEST_MODE??"live",conditions:`Windows AMD64, 1440x900, ${process.env.ROAD_RISK_BASEMAP_TEST_MODE === "fixture" ? "neutral fixture (not live basemap)" : "real Positron basemap"}, all 666 ranking rows, warm datasets/model/extended history, no concurrent training, trace off`,warmInferenceMs,kUiMs:kUi,kHttpMs:kHttp,cachedDetailsMs,mapResponseMs,kTargetMet:kUi.every(value=>value<=200),reference:await referenceComparison(warm)}
   })

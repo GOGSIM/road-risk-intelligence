@@ -1,202 +1,220 @@
 # Road Accident Risk Intelligence
 
-## Project Overview
+**English** · [Русская версия](README-ru.md) · **[ML deep dive →](README-ml.md)**
 
-An applied machine learning research project for ranking Ottawa intersections by the probability of at least one reported eligible collision on the next day. It studies rare-event classification, temporal validation, probability calibration and daily risk prioritization for analysts conducting road-safety review. Predictions support human investigation; they do not establish causal risk factors or guarantee accident prevention.
+### From historical collision data to an interactive ML application
 
-The current research model is **Calibrated Logistic Regression**, version `ottawa_v2_lr_01`. All Ottawa modelling experiments were developed in Jupyter notebooks. The earlier Toronto V1 research remains in the repository.
+Next-day intersection risk prioritization for Ottawa: auditable data, temporal validation, calibrated probabilities and a working local analyst interface.
 
-## Project Status
+**Python · scikit-learn · FastAPI · React · TypeScript · MapLibre · Plotly**
 
-The Ottawa V2 modelling phase is complete: data preparation, feature engineering, baseline and ensemble comparisons, temporal optimization, ablation, sigmoid calibration, independent evaluation, stress testing, error analysis, model serialization, Windows environment verification and data provenance are present.
+[Overview](#overview) · [Screenshots](#screenshots) · **[Quick start](#quick-start)** · [Project journey](#journey) · [Features](#features) · [Results](#results) · [Structure](#structure) · [Architecture](#architecture) · [Reproducibility](#reproducibility) · [Applications](#applications) · [Status](#status) · [Documentation](#documentation)
 
-The repository includes research code, aggregate reports, a frozen configuration, a fitted model and a read-only [artifact verification script](scripts/verify_ottawa_artifact.py). Local data is required for verification and experiment reproduction.
+<a id="overview"></a>
+## At a glance
 
-An interactive local application, geographic visualization, reusable training and inference commands, a simplified local launch and Model Lab are **planned**. There is currently no application, API or deployment.
+| 666 intersections | 20 → 37 features | 727,938 reference observations | One local origin |
+| --- | --- | --- | --- |
+| Fixed Ottawa cohort | Engineered inputs → transformed inputs | Verified separately for loaded and retrained models | Compiled React UI + FastAPI API |
 
-**Publication status:** datasets and eight detailed prediction/intersection reports are excluded from Git. New notebooks 19–31 have cleared outputs. Source-data samples were also found in the existing history of notebooks 17–18; pushing this history is on hold pending resolution. See the [repository audit](reports/ottawa/audit/REPOSITORY_AUDIT.md).
+**The question:** with limited review capacity, which intersections should an analyst inspect first for the next day's reported collision risk?
 
-## Data & Prediction Task
+This project combines rare-event classification, deterministic ranking and probability calibration with an actual application. It supports historical investigation and human review; it is not a live accident-prediction service or evidence that collisions were prevented.
 
-| Property | Ottawa V2 contract |
+<a id="screenshots"></a>
+## The application in action
+
+Actual local application screens backed by verified reports—not design mockups.
+
+![Model Lab Overview: actual 2019 metrics, PR and calibration curves, coefficients and baseline comparison](docs/portfolio/screenshots/model-lab-overview.png)
+
+*Model Lab Overview · 2019 Independent Test. Artifact integrity and lazy model loading are separate states; aggregate analytics do not require inference.*
+
+<details>
+<summary><strong>More real screens: calibration drift and model coefficients</strong></summary>
+
+![Real 2020 reliability and temporal overprediction on the Calibration page](docs/portfolio/screenshots/model-lab-calibration.png)
+
+*Calibration · 2020 Stress Test. Predicted/observed positives = 1.815; the interface exposes this limitation.*
+
+![Features page displaying all 37 signed transformed model coefficients](docs/portfolio/screenshots/model-lab-features.png)
+
+*Features · all 37 transformed coefficients. Signed coefficients are diagnostics, not causal importance.*
+
+</details>
+
+Capture scope: aggregate analytics, without map imagery, geographic layers, individual prediction records or user experiments. These images belong to the **local documentation draft**; public redistribution clearance is still pending. [Image provenance](docs/portfolio/README.md) · [Data rights](docs/DATA_USAGE_AND_RIGHTS.md).
+
+<a id="quick-start"></a>
+## Quick start
+
+**Observed toolchain:** Windows AMD64, 64-bit **CPython 3.11.7**, **Node.js 26.13.0**, **npm 11.20.0**. Install these prerequisites first. No manual environment activation or notebook execution is needed.
+
+```bash
+git clone https://github.com/GOGSIM/road-risk-intelligence.git
+cd road-risk-intelligence
+python scripts/bootstrap.py
+python scripts/run_app.py
+```
+
+Open **http://127.0.0.1:8000**. FastAPI serves the production frontend and API on one origin; no separate Vite terminal is required. Ordinary launch never trains a model.
+
+| Setup mode | Command | What it does |
+| --- | --- | --- |
+| Environment/UI only | `python scripts/bootstrap.py --skip-data` | No dataset acquisition/reconstruction; available aggregate analytics work with partial readiness |
+| Verified local originals | `python scripts/bootstrap.py --local-data "C:\path to\verified research checkout"` | Exact-hash local import and reconstruction; not fresh network acquisition |
+| Full local preparation | `python scripts/bootstrap.py` | Prepare dependencies/build and acquire missing approved inputs through the existing data workflow |
+
+**Data are not bundled.** A clone excludes raw/processed snapshots, geography, detailed references and user results. Exact historical snapshots and provider availability are prerequisites; changed bytes are rejected. Default bootstrap cannot guarantee that every original snapshot remains available. It never silently retrains the official model.
+
+```bash
+python scripts/run_app.py --no-browser --port 8018
+python scripts/run_app.py --stop --port 8018
+```
+
+Ctrl+C stops the owned application normally. An occupied port is reported; its process is not terminated. [Complete setup, exit codes and troubleshooting](docs/QUICK_START.md).
+
+[↑ Back to top](#road-accident-risk-intelligence)
+
+<a id="journey"></a>
+## From historical data to a usable ML system
+
+The documented journey starts with **Ottawa V2**:
+
+1. **Define the decision unit.** A fixed cohort of 666 intersections and a binary next-day reported-collision target.
+2. **Make data auditable.** Register 16 source snapshots, schemas and SHA-256 identities; reconstruct five processed datasets without silently replacing changed originals.
+3. **Engineer as-of features.** Collision histories, historical traffic, target-date calendar and lagged weather; 20 final inputs with explicit availability/missingness rules.
+4. **Validate in time.** Expanding-window folds within 2017, development/model selection in 2018, independent evaluation in 2019 and stress evaluation in 2020.
+5. **Freeze and verify.** Select interpretable LR, calibrate its raw logit on 2018, preserve the artifact/config and check exact prediction/ranking equivalence.
+6. **Extract reusable computation.** Move notebook computations into a framework-independent ML Core, with typed API contracts and validated resource loading.
+7. **Build the analyst workflow.** Risk Explorer, Model Lab, explicit outcomes, CSV and isolated training jobs with real cancellation/recovery.
+8. **Make launch repeatable.** Bootstrap, a single-origin launcher, partial readiness and separately recorded scientific/browser/platform checks.
+
+The research is recorded in Ottawa notebooks **17–31**. Application engineering used **AI-assisted tooling**; verification supports actual behavior, not a claim that every application line was written manually.
+
+<a id="features"></a>
+## What you can do
+
+| Workspace | Implemented capabilities |
 | --- | --- |
-| Geography | Ottawa, Canada |
-| Prediction unit | Intersection-day |
-| Cohort | 666 fixed historical intersections |
-| Horizon | One day: `target_date = prediction_date + 1 day` |
-| Target | At least one reported eligible intersection collision on `target_date` |
-| Eligibility | Source location categories `02 - Intersection related` and `03 - At intersection`, matched to cohort identifiers |
-| Collision history | 2013–2020 |
-| Traffic snapshots | 2015–2016 measurements |
-| Weather | OTTAWA INTL A, station 49568, Climate ID 6106001; 2016–2019 snapshots |
-| Final inputs | 20 original features; 37 transformed features |
+| Risk Explorer | Historical 2019/2020 replay; calibrated LR or 365-day count baseline; complete ranking; TOP-5/10/20/50/100; synchronized map/list/card and search |
+| Intersection details | Raw features/N/A, four history windows, collision/traffic/weather context, logit contributions and separate calibration |
+| Outcomes and export | Outcomes off by default; captured/missed positives and daily metrics; CSV all/TOP-K/selected with separate outcomes opt-in |
+| Model Lab | Actual reports, PR/ROC/reliability curves, coefficients, temporal validation and fixed TOP-20 diagnostic slices |
+| Reproduction and experiments | Fresh frozen-classifier fit with restored calibration; four custom families, optional temporal CV, one owned subprocess, cancellation/recovery and isolated durable history |
 
-Feature groups cover calendar variables, historical and rolling collision counts, traffic volumes and measurement age, lagged weather, missingness/freezing indicators, and logarithmic traffic/history transforms. The [feature registry](reports/ottawa/provenance/final_feature_registry.csv) specifies the exact contract, units and availability rules.
+Requested settings and the applied result are separate. Changing K reuses the ranking; custom models never replace the frozen Risk Explorer artifact. Missing datasets/model/geography/curves have independent actionable states. [Demo walkthrough](docs/DEMO_SCENARIO.md).
 
-Collision history precedes the prediction date. Calendar variables describe the known next target date. Weather uses a two-day lag; traffic is fixed from earlier measurements. These are historical availability assumptions: actual publication delays have not been verified. A historical event date does not prove that the record was operationally available that day.
+<a id="results"></a>
+## Real results, including the difficult parts
 
-## Methodology
+Official model: **Calibrated Logistic Regression · `ottawa_v2_lr_01`**. Rounded from the [verified scorecard](reports/ottawa/final/final_model_scorecard.csv). Probability metrics are calibrated; AP is Average Precision, not PR-AUC. **2018 is development/in-sample calibration evaluation, not independent testing.**
 
-| Period | Role | Evaluated rows |
-| --- | --- | ---: |
-| 2013–2016 | Historical warm-up and earlier traffic measurements | — |
-| 2017 | Fit preprocessing and the final classifier | 242,424 |
-| 2018 | Development validation, model selection and sigmoid calibration | 242,424 |
-| 2019 | Independent final test of the frozen model | 242,424 |
-| 2020 | Temporal stress test | 243,090 |
-
-The [temporal protocol](reports/ottawa/provenance/temporal_data_protocol.csv) records exact boundaries. Evaluation prediction dates run from January 1 through December 30; targets run from January 2 through December 31. Training excludes the 2017-12-31 prediction boundary to keep its next-day target outside development validation.
-
-Optimization uses expanding temporal training windows with validation windows July–August, September–October and November–December 2017. Preprocessing is fitted within training folds. Hyperparameter tuning, feature engineering and ablation compare constant/Dummy, historical collision risk, Logistic Regression, Decision Tree, Random Forest and Histogram Gradient Boosting models.
-
-Logistic Regression was selected using development results and temporal CV, considering simplicity and interpretability alongside performance. Its classifier uses `C=0.1`, balanced class weights and the frozen preprocessing contract. Sigmoid calibration maps its raw logit using parameters fitted on 2018. Positive calibration slope preserves ranking. Exact settings are in [frozen_model_config_v2.json](configs/ottawa/frozen_model_config_v2.json).
-
-**2018 is development data and in-sample calibration evaluation, not an independent test.** Neither 2019 nor 2020 was used for additional model tuning. Those holdouts have now been inspected; future decisions informed by their results require fresh independent confirmation.
-
-Evaluation emphasizes Average Precision (AP), AP/prevalence lift, ROC-AUC, daily TOP-K precision and recall, Brier score and log loss. TOP-20 selects 20 of 666 intersections each day (3.003% coverage). Micro Recall@20 pools captured positives across all days; macro recall averages daily recall and is a different quantity.
-
-## Results
-
-Values are rounded from the saved [final model scorecard](reports/ottawa/final/final_model_scorecard.csv).
-
-| Metric | Development / calibration 2018 | Independent test 2019 | Stress test 2020 |
+| Metric | 2018 Development / Calibration | 2019 Independent Test | 2020 Stress Test |
 | --- | ---: | ---: | ---: |
 | Average Precision | 0.051825 | 0.056418 | 0.043150 |
 | ROC-AUC | 0.837184 | 0.838782 | 0.844720 |
-| AP lift vs prevalence | 5.337× | 5.425× | 6.724× |
 | Micro Recall@20 | 21.62% | 21.98% | 25.64% |
 | Precision@20 | 6.99% | 7.61% | 5.48% |
-| Brier score | 0.009390 | 0.010027 | 0.006327 |
-| Log loss | 0.046578 | 0.049048 | 0.034410 |
+| Brier score · calibrated | 0.009390 | 0.010027 | 0.006327 |
 
-On 2019, historical-risk baseline AP is 0.051851 versus 0.056418 for the selected model. TOP-20 captures 554 of 2,521 positives, compared with 548 for historical risk. The improvement in daily capture is modest despite the AP gain. See the [independent comparison](reports/ottawa/final/final_independent_model_comparison.csv).
+In 2019, TOP-20 reviews **3.003%** of intersections daily and captures **554 of 2,521** positive intersection-days. Historical risk captures **548**; the extra capture is modest despite LR's higher AP (0.056418 versus 0.051851). A positive observation is not a count of crashes.
 
-Calibration improves the raw class-balanced probabilities, but drifts over time: predicted/observed positive ratios are approximately 1.069 in 2019 and 1.815 in 2020. A lower 2020 Brier score also reflects lower prevalence; it does not establish better calibration across periods.
+In 2020, the mean predicted rate is **1.815×** the observed rate. Lower Brier under lower prevalence does not prove better calibration. The full scientific story—data/missingness, baselines, all K values and concentration—is in **[README-ml.md](README-ml.md)**.
 
-Ranking is concentrated: only 27 intersections in 2019 and 29 in 2020 are ever selected in TOP-20. Common daily calendar/weather effects do not change within-day ordering in this additive logistic model. See [coverage](reports/ottawa/error_analysis/intersection_coverage_analysis.csv) and [ranking invariance](reports/ottawa/error_analysis/daily_ranking_invariance.csv).
-
-![Ottawa temporal evaluation](reports/ottawa/figures/final_temporal_model_performance.png)
-
-## Repository Structure
+<a id="structure"></a>
+## Repository guide
 
 ```text
-notebooks/                 Toronto V1 (01–16), Ottawa V2 (17–31)
-src/road_risk/             Existing Toronto data preparation package
-scripts/                   Read-only Ottawa artifact verification
-configs/ottawa/             Selected/frozen model, environment and data manifests
-artifacts/ottawa/           Fitted joblib pipeline and model metadata
-reports/ottawa/             Aggregate modelling, calibration and holdout reports
-  error_analysis/           Segment, ranking and interpretation diagnostics
-  final/                    Experiment archive, scorecard, artifact/environment checks
-  provenance/               Source registry, attribution, schemas and fingerprints
-  audit/                    Finalization audit and publication inventory
-data/raw/                  Official source snapshots, local only
-data/processed/             Reconstructed datasets, local only
-requirements-ottawa.txt     Nine pinned direct dependencies
-requirements-ottawa-lock-win32-py311.txt
-                           Recorded Windows dependency lock
+backend/                    FastAPI, resource validation, analytics, local job manager
+frontend/                   React/TypeScript UI, typed client, MapLibre and Plotly
+src/road_risk/ottawa/        Features, inference, ranking, evaluation and training
+notebooks/                  Research; Ottawa V2 is documented in notebooks 17–31
+configs/ottawa/             Frozen scientific configuration and manifests
+configs/application/        Approved data-source and basemap decisions
+artifacts/ottawa/           Trusted official model and metadata
+reports/ottawa/             Aggregate reports, figures and provenance
+scripts/bootstrap.py        Prepare application environment/assets/requested inputs
+scripts/run_app.py          Start/stop one owned local application
+scripts/verify_ottawa_core.py
+                            Scientific equivalence and frozen retraining verifier
+tests/                      Scientific/backend/data/job/launch tests
+docs/                       Contracts, setup, methodology, ethics and evidence
+docs/portfolio/             Actual aggregate-only UI captures and report figures
+data/ · .runtime/ · experiments/user/
+                            Local inputs/evidence/user results; ignored
 ```
 
-The [report guide](reports/ottawa/README.md) explains report ownership and caveats. Existing paths are retained so notebooks and fingerprints remain valid.
+<a id="architecture"></a>
+## Architecture and trust boundaries
 
-## Getting Started
-
-### Environment
-
-The verified environment is **CPython 3.11.7 on Windows**. `pyproject.toml` declares a broader package range, but Ottawa reproducibility has only been verified on the recorded Python/Windows combination. The lock is platform specific; macOS and Linux still require testing.
-
-From the repository root in PowerShell:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-ottawa-lock-win32-py311.txt
-.\.venv\Scripts\python.exe -m pip check
+```mermaid
+flowchart LR
+    UI[React / TypeScript / MapLibre / Plotly] -->|same-origin localhost HTTP| API[FastAPI + compiled frontend]
+    API --> Core[Ottawa ML Core]
+    Core --> Frozen[Read-only artifact / config / validated data]
+    API --> Reports[Verified read-only reports]
+    API --> Worker[One local Python training subprocess]
+    Worker --> Core
+    Worker --> Store[Isolated local experiments]
+    Prepare[Explicit data preparation] --> Frozen
 ```
 
-Use the 3.11.7 interpreter for an exact match; `py -3.11` alone may select a different patch version. The alternative `requirements-ottawa.txt` pins nine direct packages, but does not freeze every transitive dependency. Do not upgrade packages before attempting the recorded reproduction.
+The backend orchestrates existing ML computation; the frontend does not recalculate scores/metrics. Official research inputs are read-only and user artifacts live separately. Startup supports partial readiness and lazy loading. Browser basemap requests contain viewport resources, not research datasets. [Architecture](docs/ARCHITECTURE.md) · [REST API](docs/BACKEND_API.md).
 
-### Required local data
+<a id="reproducibility"></a>
+## Reproduce and verify
 
-Obtain snapshots from the source links in the [data source registry](reports/ottawa/provenance/data_source_registry.csv), subject to their terms. It includes catalogue references and direct climate download endpoints; no automated setup downloader exists.
-
-Expected files under `data/raw/ottawa/`:
-
-- `collisions/collisions_2013.csv` through `collisions/collisions_2020.csv`;
-- `intersections/intersections.csv`;
-- `traffic/traffic_2015.csv` and `traffic/traffic_2016.csv`;
-- `weather/weather_2016.csv` through `weather/weather_2019.csv`.
-
-Compare exact sizes and SHA-256 values with the [raw manifest](reports/ottawa/provenance/raw_data_manifest.csv). An updated official download may differ from the original historical snapshot. Do not silently replace a fingerprinted local snapshot or claim exact reproduction from a different download.
-
-The five generated files under `data/processed/ottawa/` are `ottawa_historical_cohort.csv`, `ottawa_development_2017_2018.csv`, `ottawa_development_2017_2018_extended.csv`, `ottawa_test_2019.csv` and `ottawa_stress_2020.csv`. See the [processed manifest](reports/ottawa/provenance/processed_data_manifest.csv). Reference predictions are local-only CSVs generated by notebooks 23–24 and 26. A fresh clone alone cannot perform data-backed verification.
-
-### Verify the existing model
-
-With local processed data and reference predictions in place:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/verify_ottawa_artifact.py
-.\.venv\Scripts\python.exe scripts/verify_ottawa_artifact.py --full
-```
-
-The default verifies trusted artifact/config fingerprints, one row, one complete 2019 day and TOP-20 against saved references. `--full` also checks dataset/reference fingerprints and all 727,938 evaluation rows from 2018–2020. Both commands only read project files. Load only the trusted project joblib artifact: deserialization reconstructs Python objects.
-
-### Reproduce research experiments
-
-Open notebooks in a Jupyter-capable editor and select the `.venv` kernel. Set the working directory to `notebooks/`; earlier notebooks use relative `../data` and `../reports` paths. The pinned environment includes `ipykernel`, not a standalone JupyterLab frontend.
-
-| Notebooks | Purpose / generated outputs |
+| Boundary | What is established |
 | --- | --- |
-| 17–18 | Feasibility, cohort and original development table |
-| 19–20 | Baselines, ensembles, initial tuning and ablation |
-| 21–22 | Temporal optimization and extended feature table |
-| 23–24 | Final selection, development predictions and calibration |
-| 25–26 | Independent datasets, frozen evaluation and stress test |
-| 27 | Error analysis, interpretation and report restoration checks |
-| 28–29 | Experiment archive, scorecard and model serialization |
-| 30–31 | Clean environment verification and data provenance |
+| Load frozen model | Trusted artifact/config/environment identities; no fit during normal inference |
+| Verify predictions | Recorded comparisons over 727,938 aligned 2018–2020 observations per loaded/retrained model; original tolerances, exact daily order and all five K |
+| Reproduce classifier training | Fresh 2017 preprocessing/classifier fit, restored frozen sigmoid, separate saved artifact and verification |
+| Full raw-to-report research | Documented isolated workflow with calibrator refit; complete end-to-end execution/equivalence not verified |
 
-Use this dependency order in a separate research checkout with copies of the required snapshots. Notebooks write reports, and several reconstruct and fit the frozen model. Notebook 29 overwrites the artifact; notebook 30 installs a temporary clean environment and retrains the fixed pipeline. These are research reproduction steps. Preserve the existing artifact and manifests before running them. Historical notebooks 13 and 21 had saved kernel-crash outputs; a fresh complete Run All has not been certified.
+With the required local inputs, inspect the verifier before running it:
 
-## Reproducibility
+```powershell
+.\.venv-backend\Scripts\python.exe scripts/verify_ottawa_core.py --help
+.\.venv-backend\Scripts\python.exe scripts/verify_ottawa_core.py --skip-retraining
+```
 
-Pinned requirements, the platform lock, frozen configuration, fitted model metadata and [data manifest](configs/ottawa/data_manifest_v2.json) record the environment and snapshot fingerprints. `.gitattributes` preserves fingerprinted Ottawa CSV/JSON/dependency bytes across Git line-ending settings.
+The second command checks references/metrics, not a new training run. Saved-reference comparison and missing-reference artifact/aggregate fallback are different claims. [ML Core](docs/ML_CORE.md) · [Training](docs/MODEL_LAB_TRAINING.md) · [Full research workflow](docs/FULL_RESEARCH_REPRODUCTION.md).
 
-Saved reports from notebooks 29–30 record a serialization round-trip and 727,938 reference rows, plus 1,455,876 loaded-artifact/retrained-pipeline row comparisons in a clean Windows environment. Nine direct dependencies are documented. These are historical recorded checks; clean installation and retraining were not repeated during finalization.
+<a id="applications"></a>
+## Where this project is useful
 
-The finalization audit independently rechecked all 50 registered fingerprint checks, 12 provenance report hashes, artifact/config agreement, single-row and 666-row daily inference, and all 727,938 saved predictions. It also checked notebook 27 metadata normalization and notebook 31 deterministic CSV byte export on local copies. See the [audit](reports/ottawa/audit/REPOSITORY_AUDIT.md) for scope and limitations.
+- **Retrospective road-safety analysis:** explore how a fixed review budget changes the capture of reported positive intersection-days.
+- **ML engineering education and portfolio review:** inspect temporal leakage prevention, probability calibration, frozen contracts and a real application over the research.
+- **A template for a future decision-support study:** reuse data validation, ML Core, API and controlled experiments with properly licensed, newly validated data.
 
-**A full raw-to-report run has not been performed or certified.** Exact raw snapshot reacquisition, notebook Run All, clean installation in this audit, and macOS/Linux compatibility remain unverified.
+These are research/learning uses and potential directions—not verified municipal deployment, operational safety, fairness or geographic transfer. A new city or live operation needs fresh availability evidence and independent validation. Rankings alone should not drive automated consequential decisions.
 
-## Data Sources & Licensing
+<a id="status"></a>
+## Verification status and limitations
 
-Contains information licensed under the Open Government Licence – City of Ottawa. Based on Environment and Climate Change Canada data. This independent research project is not endorsed by either provider.
+**Implemented locally; final acceptance is still open.** Recorded Windows evidence includes 242 full Pytest and 105 Vitest, separately scoped 18 live functional + two performance browser scenarios and a later four-scenario targeted run. Those runs are not combined into a fictional single pass. These screenshots come from a separate real-browser capture check.
 
-Source references and dataset-specific evidence are in [DATA_SOURCES_AND_ATTRIBUTION.md](reports/ottawa/provenance/DATA_SOURCES_AND_ATTRIBUTION.md) and the [source registry](reports/ottawa/provenance/data_source_registry.csv). Read the [Ottawa licence reference](https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data/open-data-licence-version-20) and [ECCC data licence](https://climate.weather.gc.ca/prods_servs/attachment1_e.html) alongside specific dataset terms. The Ottawa URL did not resolve through the audit web reader; its applicability to the exact historical intersection layer remains unresolved.
+- **APP-10: BLOCKED.** TOP-K latency remains PARTIAL: 7/18 samples above 200 ms in the latest untraced fit benchmark; a single trace had 0/18 but was INCONCLUSIVE for the slow tail.
+- **macOS/Apple Silicon: NOT_VERIFIED.** Windows evidence is not cross-platform certification.
+- **Scientific limits:** fixed cohort, old traffic, one weather station, unknown operational reporting delays, calibration drift, concentrated selection, no proven causal/prevention effects or geographic generalization.
+- **Publication limits:** source/layer/ECCC/derived-content rights and owner code-licence decisions remain unresolved. Source examples in notebooks 17–18 remain in current files/reachable history; existing public visibility is not clearance. The owner authorized publishing this documentation draft to Git; that does not constitute a release or resolve these rights questions.
 
-Public access alone is not redistribution permission. ECCC redistribution has attribution and downstream agreement conditions. Raw files should be obtained from official sources. Processed data and detailed row-level reports remain local pending licensing/privacy review. Provenance completion does not grant publication approval: the saved [publication review](reports/ottawa/provenance/publication_review.csv) remains a historical pending-review snapshot, supplemented by the [finalization review](reports/ottawa/audit/REPOSITORY_AUDIT.md#data-licensing--publication-review).
+[Verification](docs/TESTING_AND_VERIFICATION.md) · [Portfolio readiness](docs/PORTFOLIO_READINESS.md) · [Ethics & Privacy](docs/ETHICS_AND_PRIVACY.md) · [Data rights](docs/DATA_USAGE_AND_RIGHTS.md).
 
-No source-code `LICENSE` has been selected in this repository. No third-party dataset is relicensed by the project, and this README does not grant dataset redistribution rights.
+<a id="documentation"></a>
+## Choose your next read
 
-## Limitations
+| Reader goal | Start here |
+| --- | --- |
+| Review the ML research deeply | **[README-ml.md](README-ml.md)** |
+| Read this overview in Russian | **[README-ru.md](README-ru.md)** |
+| Run the application | [Quick Start](docs/QUICK_START.md) |
+| Walk through a short demo | [Demo scenario](docs/DEMO_SCENARIO.md) |
+| Inspect contracts/computation | [Backend API](docs/BACKEND_API.md) / [ML Core](docs/ML_CORE.md) |
+| Review data/geometry preparation | [Data Bootstrap](docs/DATA_BOOTSTRAP.md) / [Geography](docs/GEOGRAPHIC_DATA.md) |
+| Review evidence and future work | [Portfolio readiness](docs/PORTFOLIO_READINESS.md) / [Backlog](docs/PRODUCTIONIZATION_BACKLOG.md) |
 
-- The fixed historical cohort does not represent every Ottawa intersection; contemporary identifiers do not prove historical continuity.
-- Coverage ends in 2020. Live operation requires updated, validated inputs.
-- Traffic measurements are old, and weather comes from a single station.
-- Operational publication delays are unverified; lag rules are assumptions.
-- Calibration drifts, especially in the 2020 stress period.
-- TOP-K is concentrated on a small subset; many positive locations are missed.
-- Common calendar/weather contributions do not change within-day ranking.
-- Independent generalization to unseen intersections or another city is unproven.
-- Predictions do not establish causality or accident prevention effects.
-- Local data, redistribution review and platform testing limit reproduction from a fresh clone.
+Source snapshots and detailed records are not redistributed here. Contains information licensed under the Open Government Licence – City of Ottawa. Based on Environment and Climate Change Canada data. No provider endorsement is implied; the linked rights review records unresolved questions.
 
-## Development History
-
-Toronto V1 (notebooks 01–16) established the initial KSI pilot, data preparation, baseline modelling, temporal validation and 2019 evaluation. Ottawa V2 (17–18) introduced a new reported-collision task and cohort. Notebooks 19–31 expanded research through optimization, independent temporal evaluation, interpretation, serialization, environment verification and provenance. Toronto and Ottawa targets and results should not be pooled.
-
-## Future Development
-
-The next phase is a downloadable local ML application. A proposed **Risk Explorer** would provide an Ottawa map, historical date selection, risk scores, TOP-K, intersection details, risk history and historical-baseline comparison. A proposed **Model Lab** would support controlled training experiments, model comparison, evaluation and calibration diagnostics.
-
-Streamlit, PyDeck and Plotly are candidates, not an approved or implemented stack. All 666 cohort members have finite coordinate attributes, but their CRS has not been verified. The current ArcGIS service geometry CRS does not establish the CRS of saved coordinate attributes. Data redistribution, coordinate validation, reusable ML interfaces and Windows/macOS testing must precede a simple cross-platform application launch.
+[↑ Back to top](#road-accident-risk-intelligence) · [Русская версия](README-ru.md) · [ML deep dive](README-ml.md)

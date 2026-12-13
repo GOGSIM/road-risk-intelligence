@@ -9,15 +9,15 @@ import { section, graph, assertKpi, sourceReports } from "./lab-helpers"
 import { referenceComparison } from "./references"
 import type { Schemas } from "../src/api/types"
 
-const candidate = join(root, ".runtime/app09", `final candidate ${Date.now()}`)
+const candidate = join(root, ".runtime/app10", `final candidate ${Date.now()}`)
 const app = new Integrated(candidate)
-const proof: Record<string, unknown> = {}
+const proof: Record<string, unknown> = {basemapMode:process.env.ROAD_RISK_BASEMAP_TEST_MODE??"live"}
 let reproductionId = ""
 test.use({ baseURL: "http://127.0.0.1:8018" })
 test.describe.configure({ mode: "serial" })
 test.beforeAll(async () => {
   test.setTimeout(900000)
-  proof.snapshot = await command([join(root, "scripts/verify_candidate.py"), "--destination", candidate, "--report", join(evidence, "candidate-final.json")], "candidate-final")
+  proof.snapshot = await command([join(root, "scripts/verify_candidate.py"), "--stage","app10","--destination", candidate, "--report", join(evidence, "candidate-final.json")], "candidate-final")
   proof.freshInstall = await command([join(candidate, "scripts/bootstrap.py"), "--skip-data"], "candidate-bootstrap-a", [2])
   proof.partialReport = app.report()
 })
@@ -74,7 +74,7 @@ test("B: verified local raw import, reconstruction, real replay, analytics, repr
   const liveBasemapState = await page.locator(".map-warning").count() ? await page.locator(".map-warning").textContent() : "ready"
   const comparisons = []
   for (const date of ["2019-01-02", "2020-02-29"]) {
-    const prediction = await run(page, date); comparisons.push(referenceComparison(prediction))
+    const prediction = await run(page, date); comparisons.push(await referenceComparison(prediction))
     const before = requests.filter(url => url.startsWith("POST ") && url.includes("/predictions")).length
     for (const k of [5, 10, 20, 50, 100]) {
       const ranked = await setK(page, k); expect(ranked.prediction_id).toBe(prediction.prediction_id)

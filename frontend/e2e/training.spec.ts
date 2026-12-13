@@ -62,7 +62,7 @@ test("real official fit, concurrent prediction, cancellation, durable restart an
   await expect(page.getByRole("button", { name: "Run prediction", exact: true })).toBeEnabled()
   const inferenceStart = Date.now(); const prediction = await run(page, "2019-01-02"); const inferenceMs = Date.now() - inferenceStart
   expect(prediction.model_version).toBe("ottawa_v2_lr_01")
-  const aligned = referenceComparison(prediction)
+  const aligned = await referenceComparison(prediction)
   expect((await job(page, long.id)).status).toBe("RUNNING")
   expect((await page.request.get("/api/v1/evaluation?period=2019")).status()).toBe(200)
   await page.screenshot({ path: join(evidence, "prediction-during-real-training.png") })

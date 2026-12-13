@@ -4,6 +4,7 @@ import { join } from "node:path"
 import { root, evidence } from "./services"
 
 export const basePython = execFileSync(join(root, ".venv-backend/Scripts/python.exe"), ["-c", "import sys;print(sys._base_executable)"], { encoding: "utf8", windowsHide: true }).trim()
+let instance=0
 export async function command(args: string[], name: string, accepted = [0]) {
   const began = Date.now(), log = createWriteStream(join(evidence, `${name}.log`))
   return new Promise<{ code: number; elapsedMs: number }>((done, reject) => {
@@ -16,16 +17,17 @@ export async function command(args: string[], name: string, accepted = [0]) {
   })
 }
 export class Integrated {
+  private readonly identity=`${process.pid}-${++instance}`
   child: ChildProcess | undefined
   sequence = 0
   readonly startups: number[] = []
-  constructor(readonly candidate: string, readonly port = 8018) {}
+  constructor(readonly candidate: string, readonly port = 8018,readonly environment: Record<string,string> = {}) {}
   get url() { return `http://127.0.0.1:${this.port}` }
   async start() {
     const began=Date.now()
     if (this.child) throw new Error("Owned launcher is already active")
-    const child = this.child = spawn(basePython, [join(this.candidate, "scripts/run_app.py"), "--no-browser", "--port", String(this.port)], { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] })
-    const log = createWriteStream(join(evidence, `integrated-launch-${++this.sequence}.log`))
+    const child = this.child = spawn(basePython, [join(this.candidate, "scripts/run_app.py"), "--no-browser", "--port", String(this.port)], { cwd: root, env:{...process.env,...this.environment},windowsHide: true, stdio: ["ignore", "pipe", "pipe"] })
+    const log = createWriteStream(join(evidence, `integrated-${this.identity}-launch-${++this.sequence}.log`))
     child.stdout?.pipe(log); child.stderr?.pipe(log); child.once("close", () => log.end())
     await new Promise<void>((done, reject) => {
       let output = ""
@@ -38,7 +40,8 @@ export class Integrated {
   }
   async stop() {
     const child = this.child; if (!child) return
-    await command([join(this.candidate, "scripts/run_app.py"), "--stop", "--port", String(this.port)], `integrated-stop-${this.sequence}`)
+    if(child.exitCode!==null){this.child=undefined;return}
+    await command([join(this.candidate, "scripts/run_app.py"), "--stop", "--port", String(this.port)], `integrated-${this.identity}-stop-${this.sequence}`)
     if (child.exitCode === null) await new Promise<void>((done, reject) => { const timer = setTimeout(() => reject(new Error("Owned supervisor survived graceful stop")), 10000); child.once("exit", () => { clearTimeout(timer); done() }) })
     if (child.exitCode !== 0) throw new Error(`Owned launcher shutdown exit ${child.exitCode}`)
     this.child = undefined

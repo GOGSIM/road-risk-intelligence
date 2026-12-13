@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { ChartColumn, CloudSun, Layers3, LocateFixed, TrafficCone, X } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
@@ -19,14 +19,17 @@ export function DetailsPanel({ explorer: e, onCenter, onClose }: { explorer: Exp
   const [sections, setSections] = useState<string[]>([])
   const [loadedIdentity, setLoadedIdentity] = useState<string | null>(null)
   const id = applied?.prediction_id ?? ""; const k = applied?.top_k
+  const appliedRef = useRef(applied); appliedRef.current = applied
   const readinessEpoch = e.readiness.checkedAt; const geographicIdentity = e.geography?.fingerprint
   const method = applied?.ranking_method
   const key = id && selected && !e.stale ? `${id}:${selected}` : null
   const loadDetails = useCallback(async (signal: AbortSignal) => {
-    const { ranking, ...raw } = await api.details(id, selected ?? "", { top_k: k }, signal)
+    const { ranking, ...raw } = await api.details(id, selected ?? "", { top_k: appliedRef.current?.top_k }, signal)
     void ranking // current applied.ranking is the sole source of rank/selection
     return raw
-  }, [api, id, selected, k])
+  }, [api, id, selected])
+  // Raw features belong to applied identity/selection, not K. Read the current
+  // K when an actual load/retry starts; a K-only update must not refetch them.
   const loadHistory = useCallback((signal: AbortSignal) => api.appliedHistory(id, selected ?? "", { days }, signal), [api, id, selected, days])
   const loadExplanation = useCallback((signal: AbortSignal) => api.explanation(id, selected ?? "", signal), [api, id, selected])
   const detailsKey = key ? `${key}:${readinessEpoch}:${geographicIdentity ?? "no-geography"}` : null

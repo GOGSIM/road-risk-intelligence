@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test"
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { Services, evidence } from "./services"
+import { Services, evidence, uiOrigin } from "./services"
 import { assertCurveInputs, graph, kpi, marks, observeLab, period } from "./lab-helpers"
 
 test.use({ trace: "off" })
@@ -15,7 +15,7 @@ test("fresh contexts measure normal cold/warm KPI and chart timings, body/transf
   const runs = []
   for (const condition of ["cold backend report/curve cache", "warm backend cache, fresh browser context"] as const) {
     const context = await browser.newContext({ viewport:{width:1440,height:900} }), page = await context.newPage(), events=observeLab(page)
-    await events.ready; await marks(page); await page.goto("http://127.0.0.1:5173/#model-lab/overview")
+    await events.ready; await marks(page); await page.goto(`${uiOrigin}/#model-lab/overview`)
     await expect(kpi(page)).toHaveAttribute("data-kpi-period","2019",{timeout:30000}); await graph(page,"pr",2019,"calibrated"); await events.settled()
     const timings=await page.evaluate(()=>({marks:(window as Window & Partial<Marks>).__labMarks!,origin:performance.timeOrigin,resources:performance.getEntriesByType("resource").filter(entry=>new URL(entry.name).pathname.endsWith("/evaluation/curves")).map(entry=>{const r=entry as PerformanceResourceTiming;return{url:r.name,startTimeMs:r.startTime,durationMs:r.duration,responseEndMs:r.responseEnd,transferSizeBytes:r.transferSize,encodedBodySizeBytes:r.encodedBodySize,decodedBodySizeBytes:r.decodedBodySize}})}))
     expect(timings.marks.kpi).not.toBeNull(); expect(timings.marks.chart).not.toBeNull()
@@ -46,7 +46,7 @@ test("KPI is visible while the real curve response is held; a late 2019 body can
     await held;released=true;await route.fulfill({response:real,body})
   })
   try{
-    await page.goto("http://127.0.0.1:5173/#model-lab/overview")
+    await page.goto(`${uiOrigin}/#model-lab/overview`)
     await expect(kpi(page)).toHaveAttribute("data-kpi-period","2019",{timeout:30000})
     await expect.poll(()=>upstream!==null).toBe(true)
     expect(released).toBe(false);await expect(page.getByRole("img",{name:"pr chart · 2019 · calibrated",exact:true})).toHaveCount(0)

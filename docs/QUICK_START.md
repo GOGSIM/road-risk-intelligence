@@ -1,5 +1,11 @@
 # Local application launch
 
+Updated 2026-12-13 for local portfolio preparation. APP-10 remains BLOCKED; this
+guide describes implemented Windows behavior, not final release certification.
+Read [portfolio readiness](PORTFOLIO_READINESS.md) and [data rights](DATA_USAGE_AND_RIGHTS.md)
+before sharing this public repository or any demo content. The new documentation
+does not clear historical notebook outputs, map imagery or dataset redistribution.
+
 APP-09 integrates the existing Risk Explorer, Model Lab and local training jobs.
 It does not run research notebooks or train a model during setup or launch.
 See [verification](audit/app09_verification.json) for the observed platform and
@@ -148,3 +154,23 @@ separate durable user storage. Full raw-to-report/calibrator reproduction is the
 independent [research workflow](FULL_RESEARCH_REPRODUCTION.md); none of these
 commands executes it automatically. APP-06's all-row TOP-K performance limitation
 remains PARTIAL and unchanged.
+
+## Choose the intended workflow
+
+| Workflow | Scope | Required inputs |
+| --- | --- | --- |
+| Quick Demo | Frozen-model historical replay and read-only analytics; no automatic fit | Verified model; replay additionally requires prepared datasets and geography for the map |
+| Local Experiments | Explicit APP-08 training jobs; autosaved local results | Valid development inputs; official reproduction has additional model/reference prerequisites |
+| Full Research Reproduction | Separate isolated raw-to-report and calibrator-refit workflow | Original permitted snapshots, notebook environment and independent output verification |
+
+A tracked-only installation can launch and show available aggregate reports. It
+cannot promise replay, detailed curves or training without their inputs. Default
+bootstrap may acquire missing approved sources; this is a network operation under
+source-specific terms, not permission to redistribute. The APP-09 verified-data
+clone imported local originals; it was not fresh automatic acquisition.
+
+For an interview, follow [DEMO_SCENARIO.md](DEMO_SCENARIO.md). It separates the
+short replay/analytics demonstration from potentially long training and withholds
+portfolio images until content rights are resolved. No CLI command here publishes
+or certifies the project. For current limited checks and the complete AC matrix,
+see [PORTFOLIO_READINESS.md](PORTFOLIO_READINESS.md).

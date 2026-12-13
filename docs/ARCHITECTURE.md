@@ -1,13 +1,13 @@
 # Application architecture
 
 Decision date: 2026-12-07. Target: Application V1.0, local modular monolith.
-Official model: `ottawa_v2_lr_01`. This document specifies future implementation;
+Official model: `ottawa_v2_lr_01`. This document records the implemented local architecture; historical stage notes are retained;
 APP-01 introduced documentation and ignore rules. APP-02 implements the reusable
 Ottawa ML Core. APP-03 implements data acquisition/reconstruction, readiness and
 official WGS84 geometry. APP-04 implements the local backend and REST API;
 APP-05 implements the React frontend foundation and actual local readiness.
 APP-06 implements historical Risk Explorer with a real MapLibre map and Plotly
-history. APP-07 implements read-only analytics; APP-08 adds isolated local training/jobs and durable experiments. The integrated launcher remains planned.
+history. APP-07 implements read-only analytics; APP-08 adds isolated local training/jobs and durable experiments. APP-09 supplies verified bootstrap and single-origin compiled frontend/API launch. APP-10 verifies the integrated product; platform acceptance is recorded separately from implementation.
 See the [repository audit](REPOSITORY_AUDIT.md), [implementation status](IMPLEMENTATION_STATUS.md),
 [specification](APPLICATION_SPEC.md) and [roadmap](IMPLEMENTATION_ROADMAP.md).
 
@@ -29,7 +29,7 @@ and verified report services. [BACKEND_API.md](BACKEND_API.md) records real
 contracts/commands and [APP-04 evidence](audit/app04_verification.json) records
 actual checks. `frontend/` now implements the APP-05 shell, adapted shared
 components and typed boundary; APP-06 extends it with applied Risk Explorer.
-No experiment manager exists. See
+The APP-08 experiment manager owns isolated local jobs and durable results. See
 [FRONTEND_FOUNDATION.md](FRONTEND_FOUNDATION.md).
 
 ## Layers and dependency direction
@@ -49,7 +49,7 @@ flowchart LR
 The ML Core, data bootstrap, geographic metadata, local backend, research storage
 and verification scripts exist. The frontend foundation and Risk Explorer map,
 applied replay, ranking/details/outcomes/CSV workflows exist. Model Lab
-analytical dashboards exist; durable job/runtime management and the worker remain planned. The worker will be a
+analytical dashboards exist; APP-08 implements durable job/runtime management and a
 local child process within one product;
 no queue service, database, container or public hosting is required.
 
@@ -417,3 +417,43 @@ See [QUICK_START.md](QUICK_START.md), [FULL_RESEARCH_REPRODUCTION.md](FULL_RESEA
 and [APP-09 evidence](audit/app09_verification.json). The research workflow uses an
 isolated copy because original notebooks write official relative paths. Its full
 raw-to-report/new-calibrator execution is not claimed by the application smoke.
+
+## Portfolio architecture overview — local preparation, 2026-12-13
+
+Application functionality is implemented; APP-10 remains BLOCKED. This diagram
+shows existing components, not a production deployment or platform certificate.
+
+```mermaid
+flowchart TB
+    subgraph Local[Local machine / loopback boundary]
+      UI[React + TypeScript / MapLibre + lazy Plotly] -->|same-origin HTTP| API[FastAPI factory / validated settings / resource caches]
+      Launch[run_app.py owned launcher] --> API
+      API --> Static[Confined frontend/dist static assets]
+      API --> Core[Framework-independent Ottawa ML Core]
+      API --> Reports[Hash-verified aggregate research reports]
+      Core --> Official[Read-only frozen config / Joblib / validated snapshots]
+      Setup[bootstrap.py + explicit APP-03 preparation] --> Official
+      API --> Jobs[Atomic one-job manager / durable state]
+      Jobs --> Worker[Trusted Python subprocess / native threads=1]
+      Worker --> Core
+      Worker --> User[Isolated experiments/user storage]
+    end
+    UI -. viewport tile requests / no research payload .-> Tiles[OpenFreeMap Positron]
+```
+
+API orchestration reuses the core for features, inference, calibration, ranking,
+metrics and fitting. Canonical snapshots take precedence; corruption is rejected
+rather than hidden by a generated copy. Setup and launch are separate: launch
+installs/acquires/fits nothing. Official artifact loading is lazy and hash-checked;
+Joblib is never accepted from an arbitrary API path. Training writes only local
+user storage and never replaces the Risk Explorer model. Windows ownership,
+shutdown/recovery and one-active-job enforcement retain their recorded APP-08/09
+boundaries. No database, remote training, hosted deployment or monitoring stack
+is implemented.
+
+Verification has four boundaries: artifact loading; direct reference prediction
+comparison; frozen-classifier fit with restored calibration; and the broader
+raw-to-report/new-calibrator workflow. Only the first three have recorded Windows
+execution evidence; the fourth is documented, not certified end to end. Partial
+readiness, missing references, external map failure, TOP-K latency and unverified
+macOS remain explicit. [Readiness](PORTFOLIO_READINESS.md), [rights](DATA_USAGE_AND_RIGHTS.md).

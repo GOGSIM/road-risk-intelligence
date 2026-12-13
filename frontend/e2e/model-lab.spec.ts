@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test"
 import { copyFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { Services, evidence, emptyCheckout, preparedCheckout, root } from "./services"
+import { Services, evidence, uiOrigin, emptyCheckout, preparedCheckout, root } from "./services"
 import { assertCurveInputs, assertKpi, graph, layout, observeLab, period, section, sourceReports } from "./lab-helpers"
 import { applied, csv, map, open, run, selectRow, setK } from "./explorer-helpers"
 
@@ -166,7 +166,7 @@ test("missing curves and report fixtures preserve KPI; generated data supplies g
   const checkout = emptyCheckout(), coeffPath = "reports/ottawa/error_analysis/final_model_coefficients.csv"
   unlinkSync(join(checkout, "artifacts/ottawa/ottawa_v2_lr_01.joblib")); unlinkSync(join(checkout, coeffPath)); await services.startBackend(checkout)
   const context = await browser.newContext(), page = await context.newPage(), events = observeLab(page)
-  await events.ready; await page.goto("http://127.0.0.1:5173/#model-lab/overview"); await assertKpi(page,2019,sources["final/final_model_scorecard.csv"]!)
+  await events.ready; await page.goto(`${uiOrigin}/#model-lab/overview`); await assertKpi(page,2019,sources["final/final_model_scorecard.csv"]!)
   await expect(page.getByRole("heading",{name:"Curves unavailable",exact:true})).toBeVisible()
   await expect(page.getByRole("heading",{name:"Coefficients unavailable",exact:true})).toBeVisible()
   await expect(page.getByText("Artifact not verified",{exact:true})).toBeVisible()
@@ -178,7 +178,7 @@ test("missing curves and report fixtures preserve KPI; generated data supplies g
   await context.close(); await services.stopBackend()
   const generated = preparedCheckout("generated"); await services.startBackend(generated)
   const next = await browser.newContext(), fresh = await next.newPage(), fallback = observeLab(fresh)
-  await fallback.ready; await fresh.goto("http://127.0.0.1:5173/#model-lab/overview"); await assertKpi(fresh,2019,sources["final/final_model_scorecard.csv"]!); await graph(fresh,"pr",2019,"calibrated"); await fallback.settled()
+  await fallback.ready; await fresh.goto(`${uiOrigin}/#model-lab/overview`); await assertKpi(fresh,2019,sources["final/final_model_scorecard.csv"]!); await graph(fresh,"pr",2019,"calibrated"); await fallback.settled()
   const curves = fallback.curves.at(-1)!.value; expect(curves.provenance).toBe("inference_on_verified_prepared_features")
   const exact = await assertCurveInputs(fresh,"pr",curves)
   await fresh.screenshot({path:join(evidence,"lab-generated-curves.png"),fullPage:true}); expect(fallback.errors).toEqual([]); expect(fallback.consoleErrors).toEqual([])

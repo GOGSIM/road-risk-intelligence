@@ -1,7 +1,7 @@
 import { test, expect, type Page, type Route, type APIResponse } from "@playwright/test"
 import { readFileSync, writeFileSync, unlinkSync } from "node:fs"
 import { join } from "node:path"
-import { Services, evidence, preparedCheckout } from "./services"
+import { Services, evidence, uiOrigin, preparedCheckout } from "./services"
 import { referenceComparison, specialDays } from "./references"
 import { liveBasemap } from "./basemap-transport"
 import type { Schemas } from "../src/api/types"
@@ -18,7 +18,7 @@ test.afterAll(async () => { await services.close(); writeFileSync(output, JSON.s
 test("real 666-row predictions, reference equivalence, all K, map synchronization and retained navigation", async ({ page }) => {
   const events = observe(page); await page.setViewportSize({ width: 1440, height: 900 }); await open(page)
   const canvas = await page.locator(".maplibregl-canvas").elementHandle(); if (!canvas) throw new Error("Map canvas missing")
-  const first = await run(page, "2019-01-02"); const firstRef = referenceComparison(first)
+  const first = await run(page, "2019-01-02"); const firstRef = await referenceComparison(first)
   expect(events.requests.filter(request => request.path.endsWith("/outcomes"))).toHaveLength(0)
   const posts = events.requests.filter(request => request.method === "POST").length
   for (const k of [5, 50, 20, 10, 100, 20]) {
@@ -74,7 +74,7 @@ test("real 666-row predictions, reference equivalence, all K, map synchronizatio
   await setDate(page, "2019-01-03"); await expect(page.getByText("Pending changes", { exact: true })).toBeVisible()
   await expect(applied(page)).toHaveAttribute("data-applied-target", "2019-01-02")
   expect(events.requests.filter(request => request.method === "POST")).toHaveLength(posts)
-  const leap = await run(page, "2020-02-29"); const leapRef = referenceComparison(leap)
+  const leap = await run(page, "2020-02-29"); const leapRef = await referenceComparison(leap)
   await expect(page.getByRole("complementary", { name: `Intersection details ${rank30}` })).toHaveAttribute("data-target-date", "2020-02-29")
   await expect(page.locator(".map-attribution")).toContainText("OpenStreetMap contributors")
   await expect(page.locator(".map-attribution")).toContainText("OpenMapTiles"); await expect(page.locator(".map-attribution")).toContainText("City of Ottawa")
@@ -91,7 +91,7 @@ test("real details, all history windows, logit reconstruction, outcomes and appl
     URL.revokeObjectURL=url=>{if(stats.created.includes(url))stats.revoked.push(url);revoke(url)}
   })
   const events = observe(page); await page.setViewportSize({ width: 1440, height: 900 }); await open(page)
-  const prediction = await run(page, "2020-02-29"); const reference = referenceComparison(prediction)
+  const prediction = await run(page, "2020-02-29"); const reference = await referenceComparison(prediction)
   const selected = prediction.ranking[0]!.intersection_id; const details = await selectRow(page, selected)
   expect(details.weather_date).toBe("2020-02-26"); expect(details.feature_values_are_imputed).toBe(false)
   const panel = page.getByRole("complementary", { name: `Intersection details ${selected}` })
@@ -189,8 +189,15 @@ test("delayed real HTTP responses cannot overwrite newer prediction, K, selectio
   const historyHold = hold(); const historyPattern = `**/intersections/${first}/history?days=365`
   await page.route(historyPattern,historyHold.handler)
   await panel.getByRole("radiogroup",{name:"History window"}).getByRole("radio",{name:"365d",exact:true}).click(); await historyHold.captured
-  const detailHold = hold(); const detailPattern = `**/intersections/${first}?top_k=10`
-  await page.route(detailPattern,detailHold.handler); await setK(page,10); await detailHold.captured
+  const rawDetailsBeforeK=events.requests.filter(request=>new RegExp(`/intersections/${first}$`).test(request.path)).length
+  await setK(page,10)
+  expect(events.requests.filter(request=>new RegExp(`/intersections/${first}$`).test(request.path))).toHaveLength(rawDetailsBeforeK)
+  // A genuinely new selection still fetches raw details with the current K.
+  // Hold that response, then select another ID to exercise the same stale guard.
+  const delayedId=latest.ranking[2]!.intersection_id
+  const detailHold = hold(); const detailPattern = `**/intersections/${delayedId}?top_k=10`
+  await page.route(detailPattern,detailHold.handler)
+  await page.locator(`.ranking-row[data-intersection="${delayedId}"]`).click(); await detailHold.captured
   await selectRow(page,second)
   const newPanel = page.getByRole("complementary",{name:`Intersection details ${second}`})
   await expect(newPanel.getByText("Actual raw logit")).toBeVisible()
@@ -234,7 +241,7 @@ test("blocked basemap keeps real local points, baseline, selection and export; r
   await page.getByRole("button",{name:"Toggle map fullscreen"}).click(); await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true)
   await page.evaluate(()=>document.exitFullscreen()); await page.getByRole("button",{name:"Fit all intersections"}).click()
   await page.getByRole("combobox",{name:"Ranking method"}).click(); await page.getByRole("option",{name:"Ottawa V2 · Calibrated LR"}).click()
-  const modelAgain=await run(page,"2019-01-02"); expect(modelAgain.score_kind).toBe("probability"); referenceComparison(modelAgain)
+  const modelAgain=await run(page,"2019-01-02"); expect(modelAgain.score_kind).toBe("probability"); await referenceComparison(modelAgain)
   await expect(panel.getByText("Estimated next-day risk")).toBeVisible()
   const edges = specialDays(); const checks=[]
   for (const edge of edges) {
@@ -277,7 +284,14 @@ test("owned backend outage recovers through Retry and explicitly invalidates the
   expect(reapplied.prediction_id).not.toBe(old.prediction_id); expect(reapplied.ranking).toEqual(old.ranking)
   await expect(applied(page)).toHaveAttribute("data-prediction-id",reapplied.prediction_id)
   expect(await page.evaluate(()=>performance.timeOrigin)).toBe(origin); expect(events.errors).toEqual([])
-  expect(events.consoleErrors.every(error=>error.text.includes("502") || error.text.includes("404"))).toBe(true)
+  expect(events.consoleErrors.every(error=> {
+    const url=new URL(error.url)
+    if(url.origin!==uiOrigin) return false
+    // Vite reports 502; an actually stopped same-origin production listener
+    // reports connection refused. Only the deliberately exercised resources
+    // may fail, and the recovered stale applied ID must still return 404.
+    return (url.pathname==="/health" && (error.text.includes("502") || error.text.includes("net::ERR_CONNECTION_REFUSED"))) || (url.pathname.startsWith("/api/v1/predictions/") && error.text.includes("404"))
+  })).toBe(true)
   result.recovery={withoutReload:true,oldIdentityRejected:true,explicitReapply:true,identicalRankingAfterReapply:true,...events}
 })
 
@@ -291,7 +305,7 @@ test("isolated canonical/generated layouts: missing geography, baseline without 
     await page.route("https://tiles.openfreemap.org/**",route=>route.abort("failed"))
     await liveBasemap(page)
     const initialStatus=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/v1/status" && response.status()===200,{timeout:30000})
-    await page.goto("http://127.0.0.1:5173"); await (await initialStatus).finished()
+    await page.goto(uiOrigin); await (await initialStatus).finished()
     if (variant==="no-model") {
       await expect(page.getByRole("button",{name:"View readiness: Model unavailable"})).toBeVisible()
       await expect(page.getByRole("button",{name:"Run prediction",exact:true})).toBeDisabled()
@@ -301,7 +315,7 @@ test("isolated canonical/generated layouts: missing geography, baseline without 
     if (variant==="no-geography") await expect(page.getByRole("heading",{name:"Geography unavailable",exact:true})).toBeVisible()
     const prediction=await run(page,"2019-01-02")
     const comparisons=[]
-    if (variant!=="no-model") comparisons.push(referenceComparison(prediction))
+    if (variant!=="no-model") comparisons.push(await referenceComparison(prediction))
     else { expect(prediction.score_kind).toBe("count"); const status=await (await page.request.get("/api/v1/status")).json(); expect(status.model_load_state).toBe("UNAVAILABLE"); expect(status.readiness.model_artifact.status).toBe("MISSING") }
     const id=prediction.ranking[0]!.intersection_id; const details=await selectRow(page,id)
     if (variant==="no-geography") {
@@ -314,7 +328,7 @@ test("isolated canonical/generated layouts: missing geography, baseline without 
         expect((await conflict).status()).toBe(409); await expect(page.getByText("Prediction identity expired",{exact:true})).toBeVisible()
       } finally { writeFileSync(path,original) }
     }
-    if (variant==="generated") { const leap=await run(page,"2020-02-29"); comparisons.push(referenceComparison(leap)); expect(readFileSync(join(fixture,".runtime/preparation/generated/ottawa/ottawa_stress_2020.csv")).length).toBeGreaterThan(1000) }
+    if (variant==="generated") { const leap=await run(page,"2020-02-29"); comparisons.push(await referenceComparison(leap)); expect(readFileSync(join(fixture,".runtime/preparation/generated/ottawa/ottawa_stress_2020.csv")).length).toBeGreaterThan(1000) }
     expect(events.errors).toEqual([])
     expect(events.consoleErrors.every(error=>error.url.startsWith("https://tiles.openfreemap.org/") && error.text.includes("Failed to load resource") || variant==="no-geography" && (error.text.includes("503") || error.text.includes("409")))).toBe(true)
     checks.push({variant,rows:prediction.ranking.length,scoreKind:prediction.score_kind,geographicAvailable:details.geographic_available,referenceComparisons:comparisons,...events})

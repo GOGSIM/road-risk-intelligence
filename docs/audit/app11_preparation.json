@@ -1,0 +1,1225 @@
+{
+  "schema_version": 1,
+  "stage": "APP-11",
+  "scope": "LOCAL_ONLY_PORTFOLIO_PREPARATION",
+  "date": "2026-12-13",
+  "timezone": "Europe/Moscow",
+  "status": "PARTIAL",
+  "portfolio_materials": "PREPARED_LOCALLY",
+  "final_release_readiness": "BLOCKED",
+  "authorization": "Explicit local preparation despite APP-10 BLOCKED; no acceptance relaxation, production changes, publication or Git delivery.",
+  "starting_state": {
+    "head": "20b4227a8238455fb3074c1330762b9a4cd09630",
+    "branch": "main",
+    "upstream": "origin/main",
+    "modified": 19,
+    "new": 6,
+    "staged": 0,
+    "backup": ".runtime/verification/app11/preparation-1797169050001724100",
+    "recoverable_binary_diff": "starting.patch",
+    "all_changed_new_files_backed_up": true
+  },
+  "remote_observation": {
+    "method": "Connected GitHub fetch_commit(main) and get_repo reads",
+    "sha": "20b4227a8238455fb3074c1330762b9a4cd09630",
+    "visibility": "public",
+    "default_branch": "main",
+    "matches_local_head": true,
+    "ssh_attempt": "ls-remote failed publickey; no credentials/configuration changed",
+    "no_files_uploaded": true,
+    "historical_exposure": "Current notebook source examples remain in reachable ancestry; public visibility is not rights clearance; actual third-party access unknown."
+  },
+  "materials": {
+    "updated": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/QUICK_START.md"
+    ],
+    "created": [
+      "docs/DEMO_SCENARIO.md",
+      "docs/ETHICS_AND_PRIVACY.md",
+      "docs/DATA_USAGE_AND_RIGHTS.md",
+      "docs/PRODUCTIONIZATION_BACKLOG.md",
+      "docs/RESUME_BULLETS.md",
+      "docs/PORTFOLIO_READINESS.md",
+      "docs/audit/app11_preparation.json"
+    ],
+    "screenshots": "INITIAL_PASS_NONE; subsequent explicit README follow-up created three real aggregate-only local draft captures; publication clearance pending",
+    "video": "NONE_RECORDED_OR_UPLOADED",
+    "resume_bullets": 3,
+    "authorship": "Independent owner notebook research distinguished from AI-assisted application engineering; no production/commercial/manual-only claim",
+    "current_readme_files": [
+      "README.md",
+      "README-ru.md",
+      "README-ml.md"
+    ],
+    "new_figures": "Two local visualizations of saved report aggregates; no model fit, changed arrays or scientific experiment"
+  },
+  "sources_reviewed": [
+    {
+      "path": "README.md",
+      "sha256_at_review": "b9cd422133b36c244c6f83c6aad08d3adbf73a126abcf64ed69e0753a039e2d6"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_ROADMAP.md",
+      "sha256_at_review": "4c1284d979dfe8095840b81eade3904e1efb7f7d17c27c547666dcac04439db8"
+    },
+    {
+      "path": "docs/APPLICATION_SPEC.md",
+      "sha256_at_review": "eafe430b4ea69ae4655c80c80c155958bf2d3194fb8b75acaf6827e1aab7eab3"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256_at_review": "d20b09ffdbdce00ff41c0ff319722a66b1fa7e250b74b98f6ce109d355d2261c"
+    },
+    {
+      "path": "docs/TESTING_AND_VERIFICATION.md",
+      "sha256_at_review": "bdd313540d3fc9287e43d2736d2a42d1a3bb38e7daa82f8e527480f86dde61cb"
+    },
+    {
+      "path": "docs/audit/app10_verification.json",
+      "sha256_at_review": "036f93d9c02043ea5d72b98e7cc4fbf8e5b95ee29919f4808baa346e49a8d412"
+    },
+    {
+      "path": "docs/audit/app08_verification.json",
+      "sha256_at_review": "bad5d352fd7c82118a768d63312b306938a60cdf620e61cf485060feb5c7684b"
+    },
+    {
+      "path": "docs/audit/app09_verification.json",
+      "sha256_at_review": "26b9bf7e7a1a58186c64a6b216a46097cc4c3a061b751d87ccd8eae10ece6430"
+    },
+    {
+      "path": "docs/QUICK_START.md",
+      "sha256_at_review": "e74d099ac51d67823cc950d32f2eedba143c19e8e7f50b0179693f15836e4771"
+    },
+    {
+      "path": "docs/FULL_RESEARCH_REPRODUCTION.md",
+      "sha256_at_review": "84b69d0a15b071812ae97a578d111337c2dd48c785f8a6ddb9eaa376c5f5363d"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256_at_review": "6b093cb293e7acf83d688865b9a2e4c378c36adb7c85e3424dcffa7004955045"
+    },
+    {
+      "path": "docs/ML_CORE.md",
+      "sha256_at_review": "3b8aed62c279fb899dc1db6fb391967c3e92e400c2dec3378f9fabb78f0626eb"
+    },
+    {
+      "path": "docs/DATA_BOOTSTRAP.md",
+      "sha256_at_review": "1770a13bf4f22cfc291170ad6cf27e5b5ce253c8c4ba343e6c19dc1370029dba"
+    },
+    {
+      "path": "docs/GEOGRAPHIC_DATA.md",
+      "sha256_at_review": "3b716ec8622059c78f98fccea06ce3a663fec8682287a9a5a23bcfab29249a08"
+    },
+    {
+      "path": "docs/BACKEND_API.md",
+      "sha256_at_review": "c517405c97d61630a48c84a0be1b928f04ec63dd2febefee735f879412700c8c"
+    },
+    {
+      "path": "docs/FRONTEND_FOUNDATION.md",
+      "sha256_at_review": "5a80380b143f57e0d7f69426c066add53c46313b2a9bacda272b9a98ff6e3734"
+    },
+    {
+      "path": "docs/RISK_EXPLORER.md",
+      "sha256_at_review": "cf9de8ea2a18a3120939146f9d4f738a85f0b46c14984a0174c650c537240ef6"
+    },
+    {
+      "path": "docs/MODEL_LAB_ANALYTICS.md",
+      "sha256_at_review": "ee6a057150709dfe0d3dbdb69d048609228e4fd4867bd3902e6fb7ba72f11208"
+    },
+    {
+      "path": "docs/MODEL_LAB_TRAINING.md",
+      "sha256_at_review": "958f5affaa5eb7d4d5d6247ac26d42de2d1cc0a9aa145966cdd60a10329aa437"
+    },
+    {
+      "path": "reports/ottawa/audit/REPOSITORY_AUDIT.md",
+      "sha256_at_review": "0b001880dee53b1f77c8e4d8768efb6e6da53e1190300c3ae6e84ff8b0b5ba8e"
+    },
+    {
+      "path": "configs/ottawa/frozen_model_config_v2.json",
+      "sha256_at_review": "2edf624e65c86d15cc97be52a371509a4077ce3fb3c013211699c7c7c98d6b20"
+    },
+    {
+      "path": "artifacts/ottawa/ottawa_v2_lr_01_metadata.json",
+      "sha256_at_review": "90391dce7b42669ca6cb0e157acfdb42fd7e30142f66c7402a65dbc922b4272f"
+    },
+    {
+      "path": "configs/ottawa/data_manifest_v2.json",
+      "sha256_at_review": "c24bd83c8e5d2790472924a5f5118ab16ba990a2781c4857ae0ffc2759b95d6d"
+    },
+    {
+      "path": "reports/ottawa/final/final_development_model_comparison.csv",
+      "sha256_at_review": "ce5a04982346f719c1d3407f65f0ae041c3864c1909cce0dd6007a216bf55818"
+    },
+    {
+      "path": "reports/ottawa/final/final_independent_model_comparison.csv",
+      "sha256_at_review": "f8be2115c41efe0cd033f99d6d19838b15f4dd16a7d2c5ed36984426c34cfcf9"
+    },
+    {
+      "path": "reports/ottawa/provenance/final_feature_registry.csv",
+      "sha256_at_review": "fb845f9a7314603dcf81af1ad4d72f8eadefeaf1023eeeac16c9e12293efc52d"
+    },
+    {
+      "path": "reports/ottawa/provenance/temporal_data_protocol.csv",
+      "sha256_at_review": "7f38c5b176a9ccf38d073a8fdb348821f4eda500b6ad94d0e4210e930bcfbff4"
+    }
+  ],
+  "metrics": {
+    "scorecard_source": "reports/ottawa/final/final_model_scorecard.csv",
+    "scorecard_sha256": "20b75e100f57600c98aa6303969a3adc14cb430a2305323589c6c90a681b452f",
+    "source_rows": [
+      {
+        "period": "Development 2018",
+        "observations": "242424",
+        "positive_observations": "2354",
+        "prevalence": "0.0097102597102597",
+        "average_precision": "0.0518245097089937",
+        "ap_lift": "5.337087910659771",
+        "roc_auc": "0.8371836287200148",
+        "mean_probability": "0.0097102597054951",
+        "brier_score": "0.0093902217598761",
+        "log_loss": "0.0465780455624929",
+        "evaluation_year": "2018",
+        "model_version": "ottawa_v2_lr_01",
+        "model": "LogisticRegression_Calibrated",
+        "feature_count": "20",
+        "training_year": "2017",
+        "calibration_year": "2018",
+        "cohort_size": "666",
+        "prediction_horizon_days": "1",
+        "evaluation_protocol": "Development / in-sample calibration",
+        "precision_at_20": "0.06991758241758242",
+        "macro_recall_at_20": "0.22323439172667578",
+        "micro_recall_at_20": "0.21622769753610874",
+        "captured_positives_at_20": "509",
+        "precision_lift_at_20": "7.200382327952421",
+        "top_k": "20",
+        "daily_coverage": "0.03003003003003003",
+        "missed_positives_at_20": "1845",
+        "calibration_bias": "-4.764600172735278e-12",
+        "expected_to_observed_ratio": "0.9999999995093231",
+        "relative_calibration_bias_pct": "-4.9067694352089575e-08"
+      },
+      {
+        "period": "Independent Test 2019",
+        "observations": "242424",
+        "positive_observations": "2521",
+        "prevalence": "0.0103991353991353",
+        "average_precision": "0.0564176150530856",
+        "ap_lift": "5.425221702351936",
+        "roc_auc": "0.8387824132867214",
+        "mean_probability": "0.0111167377665872",
+        "brier_score": "0.010027278097209",
+        "log_loss": "0.0490479473610563",
+        "evaluation_year": "2019",
+        "model_version": "ottawa_v2_lr_01",
+        "model": "LogisticRegression_Calibrated",
+        "feature_count": "20",
+        "training_year": "2017",
+        "calibration_year": "2018",
+        "cohort_size": "666",
+        "prediction_horizon_days": "1",
+        "evaluation_protocol": "Independent test",
+        "precision_at_20": "0.076098901098901",
+        "macro_recall_at_20": "0.2202301200524239",
+        "micro_recall_at_20": "0.2197540658468861",
+        "captured_positives_at_20": "554",
+        "precision_lift_at_20": "7.3178103927013085",
+        "top_k": "20",
+        "daily_coverage": "0.03003003003003003",
+        "missed_positives_at_20": "1967",
+        "calibration_bias": "0.0007176023674519",
+        "expected_to_observed_ratio": "1.0690059644296552",
+        "relative_calibration_bias_pct": "6.900596442965523"
+      },
+      {
+        "period": "Stress Test 2020",
+        "observations": "243090",
+        "positive_observations": "1560",
+        "prevalence": "0.0064173762803899",
+        "average_precision": "0.043150378068339",
+        "ap_lift": "6.723990643995209",
+        "roc_auc": "0.8447203431755039",
+        "mean_probability": "0.0116471750356201",
+        "brier_score": "0.0063265122796987",
+        "log_loss": "0.0344100312225974",
+        "evaluation_year": "2020",
+        "model_version": "ottawa_v2_lr_01",
+        "model": "LogisticRegression_Calibrated",
+        "feature_count": "20",
+        "training_year": "2017",
+        "calibration_year": "2018",
+        "cohort_size": "666",
+        "prediction_horizon_days": "1",
+        "evaluation_protocol": "Temporal stress test",
+        "precision_at_20": "0.0547945205479452",
+        "macro_recall_at_20": "0.2794928830502951",
+        "micro_recall_at_20": "0.2564102564102564",
+        "captured_positives_at_20": "400",
+        "precision_lift_at_20": "8.538461538461538",
+        "top_k": "20",
+        "daily_coverage": "0.03003003003003003",
+        "missed_positives_at_20": "1160",
+        "calibration_bias": "0.0052297987552301995",
+        "expected_to_observed_ratio": "1.8149434483390543",
+        "relative_calibration_bias_pct": "81.49434483390543"
+      }
+    ],
+    "display_rounding": {
+      "Observations": {
+        "column": "observations",
+        "format": "int"
+      },
+      "Positive intersection-days": {
+        "column": "positive_observations",
+        "format": "int"
+      },
+      "Average Precision (AP)": {
+        "column": "average_precision",
+        "format": "num"
+      },
+      "AP / prevalence": {
+        "column": "ap_lift",
+        "format": "lift"
+      },
+      "ROC-AUC": {
+        "column": "roc_auc",
+        "format": "num"
+      },
+      "Micro Recall@20": {
+        "column": "micro_recall_at_20",
+        "format": "pct"
+      },
+      "Precision@20": {
+        "column": "precision_at_20",
+        "format": "pct"
+      },
+      "Brier score — calibrated": {
+        "column": "brier_score",
+        "format": "num"
+      },
+      "Log loss — calibrated": {
+        "column": "log_loss",
+        "format": "num"
+      },
+      "Predicted / observed positives": {
+        "column": "expected_to_observed_ratio",
+        "format": "ratio"
+      }
+    },
+    "probability_metrics": "Calibrated; AP/ranking preserved by positive sigmoid slope; AP is not PR-AUC; micro and macro separate",
+    "coverage": 0.03003003003003003,
+    "independent2019": {
+      "captured_positive_intersection_days": 554,
+      "positives": 2521,
+      "historical_captured": 548,
+      "historical_AP": 0.0518506666387631
+    },
+    "calibration_limit": "2020 expected/observed1.8149434483390543; lower Brier with lower prevalence is not superior calibration",
+    "research_reproduction": "727938 direct-reference observations per loaded/retrained model retained; APP-11 performs no full verifier/retraining/calibrator-refit run"
+  },
+  "limited_checks": {
+    "environment": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "architecture": "AMD64",
+      "python": "3.11.7",
+      "node": "26.13.0",
+      "npm": "11.20.0"
+    },
+    "pip_check": "PASS",
+    "original_nine_ML_pins": {
+      "ipykernel": {
+        "expected": "7.4.0",
+        "installed": "7.4.0"
+      },
+      "ipython": {
+        "expected": "9.17.1",
+        "installed": "9.17.1"
+      },
+      "joblib": {
+        "expected": "1.6.0",
+        "installed": "1.6.0"
+      },
+      "matplotlib": {
+        "expected": "3.11.2",
+        "installed": "3.11.2"
+      },
+      "numpy": {
+        "expected": "2.4.6",
+        "installed": "2.4.6"
+      },
+      "pandas": {
+        "expected": "3.0.6",
+        "installed": "3.0.6"
+      },
+      "scikit-learn": {
+        "expected": "1.9.1",
+        "installed": "1.9.1"
+      },
+      "scipy": {
+        "expected": "1.17.1",
+        "installed": "1.17.1"
+      },
+      "threadpoolctl": {
+        "expected": "3.7.0",
+        "installed": "3.7.0"
+      }
+    },
+    "frontend": {
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS",
+      "warning": "Existing large chunks retained; no dependency install/change"
+    },
+    "build_identity": "PASS; existing publish_build/check_build after direct frontend build; ignored assets only",
+    "cli_help": {
+      "bootstrap": [
+        "--skip-data",
+        "--local-data",
+        "--allow-unverified-platform",
+        "--dev",
+        "--rebuild-frontend"
+      ],
+      "run_app": [
+        "--no-browser",
+        "--stop",
+        "--port",
+        "--startup-timeout"
+      ],
+      "prepare_data": [
+        "--check",
+        "--download",
+        "--build",
+        "--geography",
+        "--verify",
+        "--all",
+        "--import-source",
+        "--file",
+        "--source",
+        "--refresh-geography",
+        "--json",
+        "--report"
+      ]
+    },
+    "smoke": {
+      "browser": "159.0.8154.6",
+      "origin": "http://127.0.0.1:8019",
+      "uiStatus": 200,
+      "health": 200,
+      "status": 200,
+      "evaluation": 200,
+      "prediction": {
+        "rows": 666,
+        "target_date": "2019-01-02",
+        "prediction_date": "2019-01-01",
+        "model_version": "ottawa_v2_lr_01",
+        "selected": 20
+      },
+      "modelLab2019": {
+        "average_precision": 0.0564176150530856,
+        "micro_recall_at_20": 0.2197540658468861,
+        "brier_score": 0.010027278097209,
+        "roc_auc": 0.8387824132867214
+      },
+      "developmentPortRequests": 0,
+      "pageErrors": [],
+      "screenshots": false,
+      "video": false,
+      "trainingStarted": false,
+      "dataAcquisition": false,
+      "fullRegression": false
+    },
+    "browser_stats": {
+      "startTime": "2026-12-13T13:43:20.830Z",
+      "duration": 22808.977,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "browser_command": "frontend/node_modules/.bin/playwright.cmd test --config .runtime/verification/app11/preparation-1797169050001724100/smoke.config.ts (invoked from frontend with relative config path)",
+    "not_run": [
+      "fullPytest",
+      "Vitest",
+      "fullPlaywright",
+      "cleanClone",
+      "dataAcquisition",
+      "training",
+      "performanceInvestigation",
+      "macOS",
+      "fullRawToReportCalibratorRefit"
+    ],
+    "owned_cleanup": {
+      "MatchedProcesses": 0,
+      "TestListeners": 0
+    },
+    "documentation_review": {
+      "local_links": "PASS",
+      "anchors": "PASS",
+      "metric_table_all_cells_vs_scorecard": "PASS",
+      "readme_embedded_images": 0,
+      "new_material_secret_pattern_matches": [],
+      "new_material_private_path_matches": [],
+      "external_link_scope": "Selected primary terms/metadata reads recorded in rights section; no assertion that all external URLs are reachable",
+      "external_links_count": 7,
+      "git_diff_check": "PASS",
+      "ignored_boundaries": {
+        ".runtime/verification/app11/active-preparation.txt": true,
+        "frontend/dist/index.html": true,
+        "frontend/node_modules/.package-lock.json": true,
+        "experiments/user/app11-smoke": true,
+        "data/raw/ottawa/collisions/collisions_2013.csv": true,
+        ".runtime/geography/ottawa/intersections.geojson": true
+      }
+    },
+    "commands": [
+      {
+        "cwd": "repository",
+        "command": "python -m pip check (existing .venv-backend)",
+        "exit": 0
+      },
+      {
+        "cwd": "repository",
+        "command": "python scripts/bootstrap.py --help; python scripts/run_app.py --help; python scripts/prepare_data.py --help (read-only CLI help)",
+        "exit": 0
+      },
+      {
+        "cwd": "frontend",
+        "command": "npm run typecheck",
+        "exit": 0
+      },
+      {
+        "cwd": "frontend",
+        "command": "npm run lint",
+        "exit": 0
+      },
+      {
+        "cwd": "frontend",
+        "command": "npm run build",
+        "exit": 0
+      },
+      {
+        "cwd": "frontend",
+        "command": ".\\node_modules\\.bin\\playwright.cmd test --config ..\\.runtime\\verification\\app11\\preparation-1797169050001724100\\smoke.config.ts",
+        "exit": 0
+      }
+    ]
+  },
+  "repository_review": {
+    "tracked_files": 366,
+    "largest_committed_files": [
+      {
+        "path": "notebooks/13_gradient_boosting.ipynb",
+        "bytes": 601643
+      },
+      {
+        "path": "notebooks/15_final_model_evaluation.ipynb",
+        "bytes": 312307
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "bytes": 311884
+      },
+      {
+        "path": "notebooks/05_traffic_signals_dataset.ipynb",
+        "bytes": 293160
+      },
+      {
+        "path": "notebooks/06_categorical_pipeline.ipynb",
+        "bytes": 219768
+      },
+      {
+        "path": "notebooks/12_random_forest.ipynb",
+        "bytes": 202108
+      },
+      {
+        "path": "docs/design/risk_explorer.png",
+        "bytes": 170810
+      },
+      {
+        "path": "docs/audit/app08_verification.json",
+        "bytes": 138970
+      },
+      {
+        "path": "frontend/src/api/schema.generated.ts",
+        "bytes": 135537
+      },
+      {
+        "path": "reports/ottawa/figures/final_model_coefficients.png",
+        "bytes": 128333
+      },
+      {
+        "path": "reports/ottawa/figures/final_temporal_model_performance.png",
+        "bytes": 121223
+      },
+      {
+        "path": "notebooks/18_ottawa_dataset_construction.ipynb",
+        "bytes": 114610
+      }
+    ],
+    "tracked_over50MiB": [],
+    "historical_unique_blobs_scanned": 484,
+    "high_confidence_secret_matches": [],
+    "scan_limit": "Patterns only; no secret values exported; not proof of absence",
+    "notebook_count": 31,
+    "notebooks_with_current_outputs": 18,
+    "notebooks19to31_output_count": 0,
+    "historical_source_examples": {
+      "commit": "0ba38ce79303028232c2307c143ed2ba303b99cd",
+      "reachable_from_head": true,
+      "checks": [
+        {
+          "path": "notebooks/17_ottawa_dataset_feasibility.ipynb",
+          "cell_index": 3,
+          "ref": "0ba38ce79303028232c2307c143ed2ba303b99cd",
+          "outputs": 2,
+          "html_present": true,
+          "source_data_indicators": [
+            "GEO_ID",
+            "GLOBALID"
+          ],
+          "content_not_exported": true
+        },
+        {
+          "path": "notebooks/17_ottawa_dataset_feasibility.ipynb",
+          "cell_index": 3,
+          "ref": "HEAD",
+          "outputs": 2,
+          "html_present": true,
+          "source_data_indicators": [
+            "GEO_ID",
+            "GLOBALID"
+          ],
+          "content_not_exported": true
+        },
+        {
+          "path": "notebooks/18_ottawa_dataset_construction.ipynb",
+          "cell_index": 18,
+          "ref": "0ba38ce79303028232c2307c143ed2ba303b99cd",
+          "outputs": 3,
+          "html_present": true,
+          "source_data_indicators": [
+            "LONGITUDE",
+            "LATITUDE",
+            "Temp",
+            "Climate",
+            "Date/Time"
+          ],
+          "content_not_exported": true
+        },
+        {
+          "path": "notebooks/18_ottawa_dataset_construction.ipynb",
+          "cell_index": 18,
+          "ref": "HEAD",
+          "outputs": 3,
+          "html_present": true,
+          "source_data_indicators": [
+            "LONGITUDE",
+            "LATITUDE",
+            "Temp",
+            "Climate",
+            "Date/Time"
+          ],
+          "content_not_exported": true
+        }
+      ]
+    },
+    "source_rows_not_embedded_in_new_docs": true,
+    "full_private_review": "repository-review.json"
+  },
+  "rights": {
+    "status": "NOT_CLEARED",
+    "inventory": "docs/DATA_USAGE_AND_RIGHTS.md",
+    "raw_sources": 16,
+    "coverage": "collision2013–2020;traffic2015–2016;registry;weather2016–2020",
+    "layer": "LAYER_SPECIFIC_REVIEW_REQUIRED",
+    "ECCC": "Saved audit records attribution/no explicit underlying-data fee/downstream agreement conditions; current agreement URL redirected, applicability/recipient obligations not independently cleared",
+    "external_reads": [
+      {
+        "source": "Ottawa licence URL",
+        "result": "Unavailable via web reader"
+      },
+      {
+        "source": "ArcGIS layer metadata",
+        "result": "Readable; copyrightText blank; no clearance inferred"
+      },
+      {
+        "source": "ECCC agreement URL",
+        "result": "Redirected to historical search; current terms not reverified"
+      },
+      {
+        "source": "OpenFreeMap provider/terms",
+        "result": "Readable; attribution references and as-is/no-SLA terms; no blanket composite-image grant"
+      },
+      {
+        "source": "OSMF legal FAQ",
+        "result": "ODbL/attribution/produced-work distinctions consulted; Ottawa overlays separate"
+      },
+      {
+        "source": "OpenMapTiles licence reference",
+        "result": "Contents not retrievable in this web pass; review remains open"
+      }
+    ],
+    "owner_decisions": [
+      "project source-code licence",
+      "source/history exposure and separately authorized disposition/remediation",
+      "permitted screenshot/result sharing",
+      "future publication/release authorization"
+    ],
+    "no_provider_contact": true,
+    "no_new_legal_clearance": true
+  },
+  "acceptance": {
+    "AC-01": {
+      "name": "Research Integrity",
+      "status": "PASSED",
+      "evidence": "APP-10 protected inventory/scientific; current APP-11 fingerprint check",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Keep official research identity; no publication grant",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-02": {
+      "name": "Prediction Equivalence",
+      "status": "PASSED",
+      "evidence": "APP-10 scientific:727938 aligned rows per loaded/retrained model; original tolerances/ranks/all K",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Other platforms require direct execution; no tolerance relaxation",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-03": {
+      "name": "Temporal Integrity",
+      "status": "PASSED",
+      "evidence": "APP-02/08/10 temporal split/folds,2017 fit/2018 calibration,666-row gap",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Operational reporting-delay assumptions remain; no live claim",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-04": {
+      "name": "Data Bootstrap",
+      "status": "PASSED",
+      "evidence": "APP-03 exact16 acquisition/five reconstruction; APP-09 import/partial workflows",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Source-specific publication rights remain unresolved; current acquisition not rerun",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-05": {
+      "name": "Geographic Data",
+      "status": "PASSED",
+      "evidence": "APP-03/06/10 exact666 WGS84 IDs, current layer/source provenance",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Contemporary geometry is not historical continuity; layer redistribution REVIEW_REQUIRED",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-06": {
+      "name": "Risk Explorer",
+      "status": "PASSED",
+      "evidence": "APP-06/10 real map/replay; APP-11 one real2019 replay smoke",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Scope observed Windows; no final platform acceptance",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-07": {
+      "name": "TOP-K",
+      "status": "PASSED",
+      "evidence": "APP-06/10 exactfiveK, unchanged scores/ranks/identity, no new inference",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Functional pass only; latency target remains PARTIAL",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-08": {
+      "name": "Ranking Synchronization",
+      "status": "PASSED",
+      "evidence": "APP-06/10 map/list/card/search/pending/navigation/stale response scenarios",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Future changed builds/platforms need regression",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-09": {
+      "name": "Historical Baseline",
+      "status": "PASSED",
+      "evidence": "APP-06/10 count-based baseline/history and no LR explanation",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Counts never interpreted as probability; other platforms pending",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-10": {
+      "name": "Intersection Details",
+      "status": "PASSED",
+      "evidence": "APP-06/10 raw missing values, lag/history cutoffs, additive logit reconstruction",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Associative explanation; historical traffic/weather limitations retained",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-11": {
+      "name": "Observed Outcomes",
+      "status": "PASSED",
+      "evidence": "APP-06/10 outcomes explicit opt-in, undefined recall/null and ranking unchanged",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "No target leakage or default outcome disclosure",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-12": {
+      "name": "Model Lab Metrics",
+      "status": "PASSED",
+      "evidence": "APP-07/10 report/curve input checks; APP-11 four actual2019 KPI match",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Development/calibration not independent; no new full chart validation here",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-13": {
+      "name": "Error Analysis",
+      "status": "PASSED",
+      "evidence": "APP-07/10 actual slices, fixedTOP20 labels, concentration and drift",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "No extrapolation to unavailable periods/K diagnostics",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-14": {
+      "name": "Official Model Reproduction",
+      "status": "PASSED",
+      "evidence": "APP-08/10 actual fresh fit/restored sigmoid and727938 reference verification",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Not full raw-to-report/calibrator refit; missing-reference fallback separately scoped",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-15": {
+      "name": "Custom Experiments",
+      "status": "PASSED",
+      "evidence": "APP-08/10 four genuine families, strict parameters/features,2017/2018/CV",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "No custom calibration or holdout model selection; no new training here",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-16": {
+      "name": "Training Job Management",
+      "status": "PASSED",
+      "evidence": "APP-08/09/10 concurrency409/owned subprocess/cancel/recovery/durable history",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Windows ownership observed; Mac lifecycle unverified",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-17": {
+      "name": "Export",
+      "status": "PASSED",
+      "evidence": "APP-06/08/10 CSV scopes/IDs/outcomes plus real experiment exports",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Export functionality is not permission to redistribute",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-18": {
+      "name": "Visual Acceptance",
+      "status": "PARTIAL",
+      "evidence": "APP-10 Windows three desktop sizes, focus, real screenshots as private evidence",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Final platform/visual acceptance and permitted portfolio images outstanding",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-19": {
+      "name": "Error States",
+      "status": "PARTIAL",
+      "evidence": "APP-10 missing/invalid resources, jobs, outage/retry and launcher errors",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Cross-platform failures/final acceptance unverified",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-20": {
+      "name": "Clean Clone Launch",
+      "status": "PASSED",
+      "evidence": "APP-09/10 Windows cloneA/B/C, exact local imports and no hidden fit; current launcher smoke",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Historical candidate scoped; not fresh network acquisition or new APP-11 clone",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-21": {
+      "name": "Cross-platform Verification",
+      "status": "NOT_VERIFIED",
+      "evidence": "Observed Windows evidence only; no authorized real Mac arm64 host",
+      "environment": "macOS/Apple Silicon unavailable; Windows does not substitute",
+      "remaining": "Actual macOS/Apple Silicon bootstrap/inference/retraining/jobs/browser tests required",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-22": {
+      "name": "Automated Tests",
+      "status": "PARTIAL",
+      "evidence": "Retained242Pytest/105Vitest; separately scoped18live+2performance/fourtargeted; current limited smoke",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Mac suites/final complete acceptance absent; no invented combined browser pass",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-23": {
+      "name": "Documentation",
+      "status": "PARTIAL",
+      "evidence": "APP-11 rewrittenREADME/QuickStart/architecture/demo/ethics/rights/backlog/resume/readiness; subsequent English/Russian/ML README set, three actual local aggregate UI captures, two report figures and checked navigation; subsequent English/Russian/ML README set, three actual local aggregate UI captures, two report figures and checked navigation",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "Permission for public use of specific captured/derived content, owner approval and final documentation/release acceptance",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    },
+    "AC-24": {
+      "name": "Final Repository Integrity",
+      "status": "BLOCKED",
+      "evidence": "APP-11 read-only sizes/history/secret patterns/dependencies/integrity/Git review",
+      "environment": "Observed Windows AMD64 / recorded toolchain; local docs review2026-12-13",
+      "remaining": "BLOCKED by source examples in public reachable history, unresolved rights and owner licence decisions; no autonomous history rewrite",
+      "scope": "Technical observed scope only; no rights or final-release certification"
+    }
+  },
+  "acceptance_totals": {
+    "PASSED": 18,
+    "PARTIAL": 4,
+    "BLOCKED": 1,
+    "NOT_VERIFIED": 1
+  },
+  "unchanged_APP10": {
+    "stage": "BLOCKED",
+    "TOP-K": "PARTIAL",
+    "untraced_fit": {
+      "median_ms": 195.6,
+      "maximum_ms": 251.7,
+      "over200": 7,
+      "samples": 18
+    },
+    "traced_fit": {
+      "median_ms": 127.15,
+      "maximum_ms": 137,
+      "over200": 0,
+      "samples": 18,
+      "result": "INCONCLUSIVE_FOR_OVER200_TAIL"
+    },
+    "macOS": "NOT_VERIFIED",
+    "all_prior_audit_and_verification_report_bytes_preserved": true,
+    "source_and_tests_preserved": true,
+    "recorded_regressions_retained_not_rerun": "242Pytest/105Vitest; separately scoped18live+2performance/fourtargeted; no combined pass claim"
+  },
+  "integrity": {
+    "original_APP10_inventory": 415,
+    "unchanged_since_original": 394,
+    "reviewed_existing_plus_docs_changes": 21,
+    "before_after_this_pass": {
+      "README.md": {
+        "before": "2d82a2718e6df794693c293f50000ab96ba5f6dc8d8131356d6e1a2c12e56b03",
+        "after": "b9cd422133b36c244c6f83c6aad08d3adbf73a126abcf64ed69e0753a039e2d6"
+      },
+      "docs/ARCHITECTURE.md": {
+        "before": "1446cf3fe4f44068238c3e60d5ddded3e79585cd2020606c4d0ed6fe98e611ec",
+        "after": "6b093cb293e7acf83d688865b9a2e4c378c36adb7c85e3424dcffa7004955045"
+      },
+      "docs/IMPLEMENTATION_STATUS.md": {
+        "before": "3928c1bb2ac3778b00e25af4475b3af9998015203d2e3c13572d24d5f6ba2785",
+        "after": "d20b09ffdbdce00ff41c0ff319722a66b1fa7e250b74b98f6ce109d355d2261c"
+      },
+      "docs/QUICK_START.md": {
+        "before": "b339e2856bad697e51dbe1a69eafa9aaffe7b72e7e56490f81bd91c9b15daf23",
+        "after": "e74d099ac51d67823cc950d32f2eedba143c19e8e7f50b0179693f15836e4771"
+      }
+    },
+    "critical_subset_count": 245,
+    "critical_unchanged": 244,
+    "authorized_critical_exception": "README.md documentation rewrite only",
+    "scientific_model_configs_datasets_notebooks_reports_core_pins_tolerances_spec_roadmap_design_unchanged": true,
+    "official_artifact_sha256": "4ddcab1db1c91ce3e74c2c92f426f9c74ffff7bd51b98e30c20aa723cbdd145b",
+    "private_before_manifest": "starting-inventory.json",
+    "private_after_manifest": "fingerprints-final.json"
+  },
+  "blockers": [
+    "APP-10 mandatory acceptance remains blocked",
+    "Untraced active-fitTOP-K7/18 over200ms; trace inconclusive",
+    "Real macOS/Apple Silicon unavailable",
+    "Unresolved source/layer/ECCC/derived/visual redistribution rights",
+    "Source examples in current and public reachable notebook history",
+    "Public screenshot/content approval pending; map/experiment frames withheld and owner code licence unset"
+  ],
+  "delivery": {
+    "commit": false,
+    "push": false,
+    "tag": false,
+    "release": false,
+    "publication": false,
+    "history_rewrite": false,
+    "dataset_or_user_artifact_upload": false,
+    "external_contact": false,
+    "power_settings_or_pc_shutdown_restart": false,
+    "head": "20b4227a8238455fb3074c1330762b9a4cd09630",
+    "branch": "main",
+    "upstream": "origin/main",
+    "staged": [],
+    "reason": "Explicit local-only user prohibition, even if materials prepared",
+    "working_tree": {
+      "modified": 21,
+      "new": 13,
+      "staged": 0,
+      "clean": false,
+      "files": [
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/BACKEND_API.md",
+        "docs/IMPLEMENTATION_STATUS.md",
+        "docs/QUICK_START.md",
+        "docs/RISK_EXPLORER.md",
+        "frontend/e2e/basemap-transport.ts",
+        "frontend/e2e/foundation.spec.ts",
+        "frontend/e2e/integrated-services.ts",
+        "frontend/e2e/integrated.spec.ts",
+        "frontend/e2e/lab-network.spec.ts",
+        "frontend/e2e/model-lab.spec.ts",
+        "frontend/e2e/performance.spec.ts",
+        "frontend/e2e/references.ts",
+        "frontend/e2e/risk-explorer.spec.ts",
+        "frontend/e2e/services.ts",
+        "frontend/e2e/training.spec.ts",
+        "frontend/playwright.config.ts",
+        "frontend/src/features/explorer/details-panel.tsx",
+        "frontend/src/styles/index.css",
+        "scripts/verify_candidate.py",
+        "docs/DATA_USAGE_AND_RIGHTS.md",
+        "docs/DEMO_SCENARIO.md",
+        "docs/ETHICS_AND_PRIVACY.md",
+        "docs/PORTFOLIO_READINESS.md",
+        "docs/PRODUCTIONIZATION_BACKLOG.md",
+        "docs/RESUME_BULLETS.md",
+        "docs/TESTING_AND_VERIFICATION.md",
+        "docs/audit/app10_verification.json",
+        "docs/audit/app11_preparation.json",
+        "frontend/e2e/application-performance.spec.ts",
+        "frontend/e2e/application-verification.spec.ts",
+        "frontend/src/features/explorer/details-panel.test.tsx",
+        "tests/test_application_verification.py"
+      ]
+    },
+    "scope": "Historical initial preparation phase; see subsequent_git_delivery_authorization"
+  },
+  "private_evidence": ".runtime/verification/app11/preparation-1797169050001724100",
+  "documented_limitations_without_new_acceptance_requirements": [
+    "Full raw-to-report/calibrator-refit execution unverified; not a new Quick Demo prerequisite or substitute for official frozen retraining",
+    "Fixed cohort/historical traffic/single weather station/reporting delays/calibration drift/geographic generalization limitations retained",
+    "Existing large frontend chunks and Starlette HTTPX warning retained"
+  ],
+  "readme_refresh": {
+    "date": "2026-12-13",
+    "timezone": "Europe/Moscow",
+    "scope": "LOCAL_ONLY_DOCUMENTATION_AND_REAL_AGGREGATE_UI_CAPTURES",
+    "user_confirmed_filenames": [
+      "README.md",
+      "README-ru.md",
+      "README-ml.md"
+    ],
+    "baseline_head": "20b4227a8238455fb3074c1330762b9a4cd09630",
+    "backup": ".runtime/verification/readme/refresh-1797171609482311700",
+    "prior_APP10_and_APP11_work_saved": true,
+    "layout_references": [
+      "https://github.com/GokuMohandas/Made-With-ML",
+      "https://github.com/evidentlyai/evidently",
+      "https://github.com/streamlit/streamlit"
+    ],
+    "copying_upstream_text_or_images": false,
+    "materials": {
+      "readmes": [
+        {
+          "path": "README.md",
+          "words": 1861,
+          "lines": 220
+        },
+        {
+          "path": "README-ru.md",
+          "words": 1873,
+          "lines": 220
+        },
+        {
+          "path": "README-ml.md",
+          "words": 6998,
+          "lines": 551
+        }
+      ],
+      "real_screenshots": 3,
+      "new_report_based_figures": 2,
+      "unchanged_original_report_figures_embedded": 4,
+      "starting_narrative": "Ottawa V2 only; earlier pilot narrative omitted without deleting research/history"
+    },
+    "capture": {
+      "command": "frontend/node_modules/.bin/playwright.cmd test --config .runtime/verification/readme/<run>/capture.config.ts",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "total_duration_ms": 30970.791999999998,
+      "summary": {
+        "browser": "159.0.8154.6",
+        "origin": "http://127.0.0.1:8020",
+        "viewport": [
+          1600,
+          1100
+        ],
+        "files": [
+          "model-lab-overview.png",
+          "model-lab-calibration.png",
+          "model-lab-features.png"
+        ],
+        "actualAggregateApi": true,
+        "overviewPeriod": 2019,
+        "calibrationPeriod": 2020,
+        "originalFeatures": 20,
+        "transformedCoefficients": 37,
+        "noGeometryOrTiles": true,
+        "noPredictionRecords": true,
+        "noUserExperiments": true,
+        "noTraining": true,
+        "pageErrors": [],
+        "localDraftOnly": true,
+        "publicationClearance": false
+      },
+      "own_launcher_stop_exit_code": 0,
+      "final_owned_process_check": {
+        "method": "read-only Windows CIM and TCP listener inventory",
+        "matching_processes": 0,
+        "listeners_8000_8019_8020_5173": 0
+      }
+    },
+    "documentation_validation": {
+      "status": "PASS",
+      "documents_checked": [
+        "README.md",
+        "README-ru.md",
+        "README-ml.md",
+        "docs/portfolio/README.md",
+        "docs/DEMO_SCENARIO.md",
+        "docs/DATA_USAGE_AND_RIGHTS.md",
+        "docs/PORTFOLIO_READINESS.md",
+        "docs/IMPLEMENTATION_STATUS.md"
+      ],
+      "local_links_and_images_checked": 339,
+      "broken_local_links_or_anchors": [],
+      "table_column_mismatches": 0,
+      "overview_parallel_structure": {
+        "sections": 12,
+        "images": 3,
+        "commands_and_mermaid_equal": true,
+        "metrics_equal_to_csv": true,
+        "translation_manually_reviewed": true
+      },
+      "ml_tables": {
+        "feature_count": 20,
+        "coefficient_count": 37,
+        "top_k_rows_per_holdout": 10,
+        "five_supported_k_each_method": true,
+        "numeric_tables_generated_from_verified_csv": true
+      },
+      "candidate_secret_or_private_path_matches": [],
+      "scientific_inventory_count": 415,
+      "inventory_unchanged": 413,
+      "authorized_inventory_changes": [
+        "README.md",
+        "docs/IMPLEMENTATION_STATUS.md"
+      ],
+      "prior_work_changed_only_authorized_docs": [
+        "README.md",
+        "docs/IMPLEMENTATION_STATUS.md",
+        "docs/DATA_USAGE_AND_RIGHTS.md",
+        "docs/DEMO_SCENARIO.md",
+        "docs/PORTFOLIO_READINESS.md",
+        "docs/audit/app11_preparation.json"
+      ],
+      "app10_source_tests_audit_verification_report_preserved": true,
+      "assets": [
+        {
+          "path": "docs/portfolio/figures/data-profile.png",
+          "bytes": 120637,
+          "width": 1980,
+          "height": 756,
+          "sha256": "f725a56237f3f3d64658a783dc1b61432fd6f940ca757d688dd0041fc2e9a261"
+        },
+        {
+          "path": "docs/portfolio/figures/top-k-tradeoff.png",
+          "bytes": 198327,
+          "width": 1980,
+          "height": 756,
+          "sha256": "937779fdfe5ef1f1fb050802a3db727cb44253e2405c08fcb0ef1970fc22dc68"
+        },
+        {
+          "path": "docs/portfolio/screenshots/model-lab-calibration.png",
+          "bytes": 110389,
+          "width": 1600,
+          "height": 1100,
+          "sha256": "088bbd67acea06ea42466014640caaa0e020538b742f51d868a06f78ce002a1b"
+        },
+        {
+          "path": "docs/portfolio/screenshots/model-lab-features.png",
+          "bytes": 84627,
+          "width": 1600,
+          "height": 1100,
+          "sha256": "ffc1e3219b8ffe71a189c64b454482b45b8248b269fd4baa9929167416a2b2a3"
+        },
+        {
+          "path": "docs/portfolio/screenshots/model-lab-overview.png",
+          "bytes": 121284,
+          "width": 1600,
+          "height": 1100,
+          "sha256": "d6d93e522b3762b23d48420d99c2bafb1985d30ebe0739ca58bcdd18bf50a793"
+        }
+      ],
+      "no_git_staging": true
+    },
+    "source_report_sha256": {
+      "reports/ottawa/final/final_model_scorecard.csv": "20b75e100f57600c98aa6303969a3adc14cb430a2305323589c6c90a681b452f",
+      "reports/ottawa/provenance/temporal_data_protocol.csv": "7f38c5b176a9ccf38d073a8fdb348821f4eda500b6ad94d0e4210e930bcfbff4",
+      "reports/ottawa/provenance/final_feature_registry.csv": "fb845f9a7314603dcf81af1ad4d72f8eadefeaf1023eeeac16c9e12293efc52d",
+      "reports/ottawa/final/final_development_model_comparison.csv": "ce5a04982346f719c1d3407f65f0ae041c3864c1909cce0dd6007a216bf55818",
+      "reports/ottawa/final/final_independent_model_comparison.csv": "f8be2115c41efe0cd033f99d6d19838b15f4dd16a7d2c5ed36984426c34cfcf9",
+      "reports/ottawa/calibration_metrics_2018.csv": "015b95989ef8e3827eaba294d42e2f0200d9e67df4c92cb3fb0c2440ab3d7e2e",
+      "reports/ottawa/final_test_top_k_2019.csv": "ffa5ae5457c04113acbe8a6c10c30bfbd266fcd57751994f07be5415787e6587",
+      "reports/ottawa/stress_test_top_k_2020.csv": "4ecc7aa04d04b6a113590990cf273a6d301cfd650277662b2225cea199a8a752",
+      "reports/ottawa/error_analysis/final_model_coefficients.csv": "6052c79199bdfcd6ffc3a911b43caf1a3a980d5da9fb330a72fc711125f51f23",
+      "reports/ottawa/error_analysis/final_model_feature_group_contributions.csv": "f55d0abd10fa917cbea8b84ec6321433d8ed4f9748bc33c428ed358c5c7428a5",
+      "reports/ottawa/error_analysis/intersection_coverage_analysis.csv": "19fb6544e526cc292f7b21e21908119a929e5e291e78745ee303016866387a63",
+      "reports/ottawa/error_analysis/error_summary.csv": "cb5c0aebbd6593e1916fada596254172b3bc09757883a3fa36d7a9ba01a624d4",
+      "reports/ottawa/error_analysis/missed_positive_rank_summary.csv": "b908dfa68b28b8b3d0d218950963342559b7459e159ce437a49e1b9a61aff321"
+    },
+    "material_sha256": {
+      "README.md": "d14917c6b2a6dedc9c2480137d4c14c26f7847a656fe7ac9fa98341ea831764c",
+      "README-ru.md": "626768ae10a5782e37c736c6542696a277a70fd7ff871cb04adf61cc2038bb80",
+      "README-ml.md": "7f60b4fcca568448f3d0505fbd09cced8fe38c0eaa6f05254c5924bad07d5897",
+      "docs/portfolio/README.md": "2709afc1f06127a0f42af3920ca54eaccdd76fe7cbf3a395e1acaa2bf0074409",
+      "docs/portfolio/figures/data-profile.png": "f725a56237f3f3d64658a783dc1b61432fd6f940ca757d688dd0041fc2e9a261",
+      "docs/portfolio/figures/top-k-tradeoff.png": "937779fdfe5ef1f1fb050802a3db727cb44253e2405c08fcb0ef1970fc22dc68",
+      "docs/portfolio/screenshots/model-lab-calibration.png": "088bbd67acea06ea42466014640caaa0e020538b742f51d868a06f78ce002a1b",
+      "docs/portfolio/screenshots/model-lab-features.png": "ffc1e3219b8ffe71a189c64b454482b45b8248b269fd4baa9929167416a2b2a3",
+      "docs/portfolio/screenshots/model-lab-overview.png": "d6d93e522b3762b23d48420d99c2bafb1985d30ebe0739ca58bcdd18bf50a793"
+    },
+    "scientific_and_production_changes": false,
+    "new_dependency_installs_or_acquisition_or_training": false,
+    "previous_regressions_retained_not_rerun": "APP-10 242 Pytest / 105 Vitest and separately scoped browser runs; initial APP-11 pip check/typecheck/lint/build and integrated smoke remain recorded evidence, not relabelled new tests",
+    "status_unchanged": {
+      "APP-10": "BLOCKED",
+      "APP-11": "PARTIAL_LOCAL_PREPARATION",
+      "TOP-K performance": "PARTIAL",
+      "AC-21": "NOT_VERIFIED",
+      "AC-23": "PARTIAL",
+      "AC-24": "BLOCKED"
+    },
+    "publication_clearance": false,
+    "delivery": {
+      "commit": false,
+      "push": false,
+      "tag": false,
+      "staged": false,
+      "reason": "Explicit local-only APP-11 scope still applies",
+      "scope": "Historical README preparation phase; see subsequent_git_delivery_authorization"
+    },
+    "working_tree_snapshot": {
+      "modified": 21,
+      "new_files": 21,
+      "scope": "Includes all preserved earlier unstaged APP-10/11 changes; no files staged"
+    }
+  },
+  "subsequent_git_delivery_authorization": {
+    "date": "2026-12-13",
+    "timezone": "Europe/Moscow",
+    "user_request": "запушь все",
+    "scope": "Commit/push all reviewed accumulated APP-10/11 changes and documentation assets, excluding ignored research/private/runtime files",
+    "state": "AUTHORIZED_FOR_DRAFT_PUBLICATION",
+    "previous_no_delivery_restriction_superseded": true,
+    "tag_or_release_authorized": false,
+    "acceptance_statuses_unchanged": true,
+    "third_party_rights_clearance_inferred": false
+  }
+}
